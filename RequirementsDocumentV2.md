@@ -10,56 +10,60 @@ Version: V1 - description of EZElectronics in FUTURE form (as proposed by the te
 
 # Contents
 
-- [Requirements Document - future EZElectronics](#requirements-document---future-ezelectronics)
-- [Contents](#contents)
-- [Informal description](#informal-description)
-- [Stakeholders](#stakeholders)
-- [Context Diagram and interfaces](#context-diagram-and-interfaces)
-  - [Context Diagram](#context-diagram)
-  - [Interfaces](#interfaces)
-- [Stories and personas](#stories-and-personas)
-- [Functional and non functional requirements](#functional-and-non-functional-requirements)
-  - [Functional Requirements](#functional-requirements)
-  - [Non Functional Requirements](#non-functional-requirements)
-- [Use case diagram and use cases](#use-case-diagram-and-use-cases)
-  - [Use case diagram](#use-case-diagram)
-    - [Use case 1, UC1](#use-case-1-uc1)
-      - [Scenario 1.1](#scenario-11)
-      - [Scenario 1.2](#scenario-12)
-      - [Scenario 1.x](#scenario-1x)
-    - [Use case 2, UC2](#use-case-2-uc2)
-    - [Use case x, UCx](#use-case-x-ucx)
-- [Glossary](#glossary)
-- [System Design](#system-design)
-- [Deployment Diagram](#deployment-diagram)
+-   [Requirements Document - future EZElectronics](#requirements-document---future-ezelectronics)
+-   [Contents](#contents)
+-   [Informal description](#informal-description)
+-   [Stakeholders](#stakeholders)
+-   [Context Diagram and interfaces](#context-diagram-and-interfaces)
+    -   [Context Diagram](#context-diagram)
+    -   [Interfaces](#interfaces)
+-   [Stories and personas](#stories-and-personas)
+-   [Functional and non functional requirements](#functional-and-non-functional-requirements)
+    -   [Functional Requirements](#functional-requirements)
+    -   [Non Functional Requirements](#non-functional-requirements)
+-   [Use case diagram and use cases](#use-case-diagram-and-use-cases)
+    -   [Use case diagram](#use-case-diagram)
+        -   [Use case 1, UC1](#use-case-1-uc1)
+            -   [Scenario 1.1](#scenario-11)
+            -   [Scenario 1.2](#scenario-12)
+            -   [Scenario 1.x](#scenario-1x)
+        -   [Use case 2, UC2](#use-case-2-uc2)
+        -   [Use case x, UCx](#use-case-x-ucx)
+-   [Glossary](#glossary)
+-   [System Design](#system-design)
+-   [Deployment Diagram](#deployment-diagram)
 
 # Informal description
 
 EZElectronics (read EaSy Electronics) is a software application designed to help managers of electronics stores to manage their products and offer them to customers through a dedicated website. Managers can assess the available products, record new ones, and confirm purchases. Customers can see available products, add them to a cart and see the history of their past purchases.
 
+The improved version allows customers to pay for their orders, and to receive them at home.
+
 # Stakeholders
 
-| Stakeholder name | Description |
-| :--------------: | :---------: |
-| Stakeholder x..  |             |
+| Stakeholder name |                                           Description                                           |
+| :--------------: | :---------------------------------------------------------------------------------------------: |
+|     Manager      |                                               V1                                                |
+|     Customer     |                                               V1                                                |
+|    Developer     |                                               V1                                                |
+|   Store owner    |                                               V1                                                |
+|  Payment system  | The system that allows customers to pay online, and allows the payment to reach the store owner |
+| Shipment company | Collects the customers' orders from the shop, and delievers them to the address of the customer |
 
 # Context Diagram and interfaces
 
 ## Context Diagram
 
-\<Define here Context diagram using UML use case diagram>
-
-\<actors are a subset of stakeholders>
+![Context diagram](RequirementsV2/Context%20diagram.png)
 
 ## Interfaces
 
-\<describe here each interface in the context diagram>
-
-\<GUIs will be described graphically in a separate document>
-
-|   Actor   | Logical Interface | Physical Interface |
-| :-------: | :---------------: | :----------------: |
-| Actor x.. |                   |                    |
+|     Actor      | Logical Interface |     Physical Interface     |
+| :------------: | :---------------: | :------------------------: |
+|    Manager     |      Website      | Screen, mouse and keyboard |
+|    Customer    |      Website      | Screen, mouse and keyboard |
+|  Store owner   |      Website      | Screen, mouse and keyboard |
+| Payment system |     Bank API      |       Internet link        |
 
 # Stories and personas
 
