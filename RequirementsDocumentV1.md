@@ -76,15 +76,27 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ## Functional Requirements
 
-\<In the form DO SOMETHING, or VERB NOUN, describe high level capabilities of the system>
+|  ID   |                                Description                                |
+|:-----:|:-------------------------------------------------------------------------:|
+|  FR1  |                              Manage products                              |
+| FR1.1 |                          Add or delete a product                          |
+| FR1.2 |                Retrieve specific product and all products                 |
+| FR1.3 | Retrieve products of a specific category and products of a specific model |
+| FR1.4 |              Increase or decrease products in the inventory               |
+| FR1.5 |                            Delete all products                            |
+|  FR2  |                           Manage user's account                           |
+| FR2.1 |                   Create or delete a user for each role                   |
+| FR2.2 |              Retrieve specific user information and session               |
+| FR2.3 |              Retrieve all users and users of a specific role              |
+| FR2.4 |                         Perform login and logout                          |
+| FR2.5 |                             Delete all users                              |
+|  FR3  |                            Manage user's cart                             |
+| FR3.1 |                  Add/remove product to/from user's cart                   |
+| FR3.2 |                 Retrieve history for all purchased carts                  |
+| FR3.3 |                  Compute cart cost and perform checkout                   |
+| FR3.4 |                       Retrieve current cart details                       |
+| FR3.5 |                             Delete all carts                              |
 
-\<they match to high level use cases>
-
-|  ID   | Description |
-| :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
 
 ## Non Functional Requirements
 
@@ -160,4 +172,4 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 # Deployment Diagram
 
-\<describe here deployment diagram >
+![DeploymentDiagram.png](RequirementsV1%2FDeploymentDiagram.png)
