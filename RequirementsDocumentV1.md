@@ -40,16 +40,18 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 # Stakeholders
 
 | Stakeholder name | Description |
-| :--------------: | :---------: |
-| Stakeholder x..  |             |
+|:----------------:|:-----------:|
+|     Customer     |             |
+|     Manager      |             |
+|   Store owner    |             |
+|    Developer     |             |
+
 
 # Context Diagram and interfaces
 
 ## Context Diagram
 
-\<Define here Context diagram using UML use case diagram>
-
-\<actors are a subset of stakeholders>
+![ContextDiagram.png](RequirementsV1%2FContextDiagram.png)
 
 ## Interfaces
 
@@ -57,9 +59,10 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 \<GUIs will be described graphically in a separate document>
 
-|   Actor   | Logical Interface | Physical Interface |
-| :-------: | :---------------: | :----------------: |
-| Actor x.. |                   |                    |
+|  Actor   | Logical Interface | Physical Interface |
+|:--------:|:-----------------:|:------------------:|
+| Customer |      Website      |         PC         |
+| Manager  |      Website      |         PC         |
 
 # Stories and personas
 
