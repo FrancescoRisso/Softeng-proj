@@ -21,7 +21,7 @@ Version: V1 - description of EZElectronics in FUTURE form (as proposed by the te
 -   [Functional and non functional requirements](#functional-and-non-functional-requirements)
     -   [Functional Requirements](#functional-requirements)
     -   [Non Functional Requirements](#non-functional-requirements)
--   [Use case diagram and use cases](#use-case-diagram-and-use-cases)
+-   [Use case diagram and use cases](#use-case-diagram-and-use-cases) TODO LINKS
     -   [Use case diagram](#use-case-diagram)
         -   [Use case 1, UC1](#use-case-1-uc1)
             -   [Scenario 1.1](#scenario-11)
@@ -148,46 +148,122 @@ The improved version allows customers to pay for their orders, and to receive th
 
 \<next describe here each use case in the UCD>
 
-### Use case 1, UC1
+### Use case 1, UC1 (Customer starts payment)
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors Involved  | Customer                                                                                                                                                      |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Precondition     | Customer is logged in and has a cart with at least a product                                                                                                  |
+| Post condition   |                                                                                                                                                               |
+| Nominal Scenario | [Customer has no promotions](#scenario-11-customer-has-no-promotions)                                                                                         |
+| Variants         | [Customer does not apply promotions](#scenario-12-customer-does-not-apply-promotions) [Customer applies promotions](#scenario-13-customer-applies-promotions) |
+| Exceptions       | [Customer does not proceed to payment](#scenario-14-customer-does-not-proceed-to-payment)                                                                     |
 
-##### Scenario 1.1
+##### Scenario 1.1 (Customer has no promotions)
 
-\<describe here scenarios instances of UC1>
+|  Scenario 1.1  | Customer has no promotions                                   |
+| :------------: | :----------------------------------------------------------- |
+|  Precondition  | Customer is logged in and has a cart with at least a product |
+| Post condition | Customer procedes to the chosen payment system               |
+|     Step#      | Description                                                  |
+|       1        | Customer goes to check out its cart                          |
+|       2        | System shows that no promotions are available                |
+|       3        | System shows the final price of the cart                     |
+|       4        | System displays all the available payment methods            |
+|       5        | Customer procedes to pay with the chosen payment method      |
 
-\<a scenario is a sequence of steps that corresponds to a particular execution of one use case>
+##### Scenario 1.2 (Customer does not apply promotions)
 
-\<a scenario is a more formal description of a story>
+|  Scenario 1.2  | Customer does not apply promotions                           |
+| :------------: | :----------------------------------------------------------- |
+|  Precondition  | Customer is logged in and has a cart with at least a product |
+| Post condition | Customer procedes to the chosen payment system               |
+|     Step#      | Description                                                  |
+|       1        | Customer goes to check out its cart                          |
+|       2        | System shows the available promotions                        |
+|       3        | Customer does not apply promotions                           |
+|       4        | System shows the full price of the cart                      |
+|       5        | System displays all the available payment methods            |
+|       6        | Customer procedes to pay with the chosen payment method      |
 
-\<only relevant scenarios should be described>
+##### Scenario 1.3 (Customer applies promotions)
 
-|  Scenario 1.1  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+|  Scenario 1.3  | Customer applies promotions                                                |
+| :------------: | :------------------------------------------------------------------------- |
+|  Precondition  | Customer is logged in and has a cart with at least a product               |
+| Post condition | Customer procedes to the chosen payment system                             |
+|     Step#      | Description                                                                |
+|       1        | Customer goes to check out its cart                                        |
+|       2        | System shows the available promotions                                      |
+|       3        | Customer applies some promotions                                           |
+|       4        | System shows the discounted price of the cart                              |
+|       5        | System removes the used promotions from the ones available to the customer |
+|       6        | System displays all the available payment methods                          |
+|       7        | Customer procedes to pay with the chosen payment method                    |
 
-##### Scenario 1.2
+##### Scenario 1.4 (Customer does not proceed to payment)
 
-##### Scenario 1.x
+|  Scenario 1.4  | Customer does not proceed to payment                         |
+| :------------: | :----------------------------------------------------------- |
+|  Precondition  | Customer is logged in and has a cart with at least a product |
+| Post condition | Customer undoes all the preparation of the payment           |
+|     Step#      | Description                                                  |
+|       1        | Customer goes to check out its cart                          |
+|       2        | System shows the available promotions                        |
+|       3        | Customer aborts the payment                                  |
 
-### Use case 2, UC2
+### Use case 2, UC2 (Customer pays with chosen payment system)
 
-..
+| Actors Involved  | Customer                                                                                                                        |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| Precondition     | Customer starts payment with a specific payment mode                                                                            |
+| Post condition   |                                                                                                                                 |
+| Nominal Scenario | [Customer pays via card](#scenario-21-customer-pays-via-card)                                                                   |
+| Variants         | [Customer pays via PayPal](#scenario-22-customer-pays-via-paypal) [Customer pays via cash](#scenario-23-customer-pays-via-cash) |
+| Exceptions       | [Payment fails](#scenario-24-customer-aborts-payment)                                                                           |
 
-### Use case x, UCx
+##### Scenario 2.1 (Customer pays via card)
 
-..
+|  Scenario 2.1  | Customer pays via card                      |
+| :------------: | :------------------------------------------ |
+|  Precondition  | Customer starts payment with option "card"  |
+| Post condition | Order is sent                               |
+|     Step#      | Description                                 |
+|       1        | Customer inserts the card details           |
+|       2        | System negotiates the payment with the bank |
+|       3        | System receives payment from the bank       |
+|       4        | Order is sent                               |
+
+##### Scenario 2.2 (Customer pays via PayPal)
+
+|  Scenario 2.2  | Customer pays via PayPal                          |
+| :------------: | :------------------------------------------------ |
+|  Precondition  | Customer starts payment with option "PayPal"      |
+| Post condition | Order is sent                                     |
+|     Step#      | Description                                       |
+|       1        | Customer logs in with its PayPal account          |
+|       2        | System negotiates the payment with the PayPal API |
+|       3        | System receives payment from PayPal               |
+|       4        | Order is sent                                     |
+
+##### Scenario 2.3 (Customer pays via cash)
+
+|  Scenario 2.3  | Customer pays via cash                                    |
+| :------------: | :-------------------------------------------------------- |
+|  Precondition  | Customer starts payment with option "cash"                |
+| Post condition | Order is given to the customer                            |
+|     Step#      | Description                                               |
+|       1        | System generates a QR code for the cart                   |
+|       2        | Customer goes to the physical shop and pays for the order |
+|       3        | Store owner gives the products to the customer            |
+
+##### Scenario 2.4 (Payment fails)
+
+|  Scenario 2.4  | Payment fails                                           |
+| :------------: | :------------------------------------------------------ |
+|  Precondition  | Customer starts payment with a specific payment mode    |
+| Post condition | Cart payment is undone, all used discounts are restored |
+|     Step#      | Description                                             |
+|       1        | User or payment system block the payment                |
 
 # Glossary
 
