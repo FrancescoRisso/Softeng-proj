@@ -21,14 +21,28 @@ Version: V1 - description of EZElectronics in FUTURE form (as proposed by the te
 -   [Functional and non functional requirements](#functional-and-non-functional-requirements)
     -   [Functional Requirements](#functional-requirements)
     -   [Non Functional Requirements](#non-functional-requirements)
--   [Use case diagram and use cases](#use-case-diagram-and-use-cases) TODO LINKS
-    -   [Use case diagram](#use-case-diagram)
-        -   [Use case 1, UC1](#use-case-1-uc1)
-            -   [Scenario 1.1](#scenario-11)
-            -   [Scenario 1.2](#scenario-12)
-            -   [Scenario 1.x](#scenario-1x)
-        -   [Use case 2, UC2](#use-case-2-uc2)
-        -   [Use case x, UCx](#use-case-x-ucx)
+-   [Use case diagram and use cases](#use-case-diagram-and-use-cases)
+    -   [Use case 1, UC1: Customer starts payment](#use-case-1-uc1-customer-starts-payment)
+        -   [Scenario 1.1: Customer has no promotions](#scenario-11-customer-has-no-promotions)
+        -   [Scenario 1.2: Customer does not apply promotions](#scenario-12-customer-does-not-apply-promotions)
+        -   [Scenario 1.3: Customer applies promotions](#scenario-13-customer-applies-promotions)
+        -   [Scenario 1.4: Customer does not proceed to payment](#scenario-14-customer-does-not-proceed-to-payment)
+    -   [Use case 2, UC2: Customer pays with chosen payment system](#use-case-2-uc2-customer-pays-with-chosen-payment-system)
+        -   [Scenario 2.1: Customer pays via card](#scenario-21-customer-pays-via-card)
+        -   [Scenario 2.2: Customer pays via PayPal](#scenario-22-customer-pays-via-paypal)
+        -   [Scenario 2.3: Customer pays in cash](#scenario-23-customer-pays-in-cash)
+        -   [Scenario 2.4: Payment fails](#scenario-24-payment-fails)
+    -   [Use case 3, UC3: Customer tracks and receives the order](#use-case-3-uc3-customer-tracks-and-receives-the-order)
+        -   [Scenario 3.1: Customer tracks and receives the order](#scenario-31-customer-tracks-and-receives-the-order)
+        -   [Scenario 3.2: Order is not delivered](#scenario-32-order-is-not-delivered)
+    -   [Use case 4, UC4: Shop owner manages stock](#use-case-4-uc4-shop-owner-manages-stock)
+        -   [Scenario 4.1: Shop owner analyzes statistics about sales](#scenario-41-shop-owner-analyzes-statistics-about-sales)
+        -   [Scenario 4.2: Shop owner checks stock and orders products](#scenario-42-shop-owner-checks-stock-and-orders-products)
+    -   [Use case 5, UC5: Customer needs support](#use-case-5-uc5-customer-needs-support)
+        -   [Scenario 5.1: Customer's problem is solved in the FAQs](#scenario-51-customer-s-problem-is-solved-in-the-faqs)
+        -   [Scenario 5.2: Customer's problem is solved by the AI chatbot](#scenario-52-customer-s-problem-is-solved-by-the-ai-chatbot)
+        -   [Scenario 5.3: Customer wants ticket support](#scenario-53-customer-wants-ticket-support)
+        -   [Scenario 5.4: Customer wants live chat support](#scenario-54-customer-wants-live-chat-support)
 -   [Glossary](#glossary)
 -   [System Design](#system-design)
 -   [Deployment Diagram](#deployment-diagram)
@@ -148,17 +162,17 @@ The improved version allows customers to pay for their orders, and to receive th
 
 \<next describe here each use case in the UCD>
 
-### Use case 1, UC1 (Customer starts payment)
+### Use case 1, UC1: Customer starts payment
 
-| Actors Involved  | Customer                                                                                                                                                      |
-| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Precondition     | Customer is logged in and has a cart with at least a product                                                                                                  |
-| Post condition   |                                                                                                                                                               |
-| Nominal Scenario | [Customer has no promotions](#scenario-11-customer-has-no-promotions)                                                                                         |
-| Variants         | [Customer does not apply promotions](#scenario-12-customer-does-not-apply-promotions) [Customer applies promotions](#scenario-13-customer-applies-promotions) |
-| Exceptions       | [Customer does not proceed to payment](#scenario-14-customer-does-not-proceed-to-payment)                                                                     |
+| Actors involved  | Customer                                                                                                                                                                                   |
+| :--------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   Precondition   | Customer is logged in and has a cart with at least a product                                                                                                                               |
+|  Post condition  |                                                                                                                                                                                            |
+| Nominal Scenario | [Scenario 1.1: Customer has no promotions](#scenario-11-customer-has-no-promotions)                                                                                                        |
+|     Variants     | [Scenario 1.2: Customer does not apply promotions](#scenario-12-customer-does-not-apply-promotions), [Scenario 1.3: Customer applies promotions](#scenario-13-customer-applies-promotions) |
+|    Exceptions    | [Scenario 1.4: Customer does not proceed to payment](#scenario-14-customer-does-not-proceed-to-payment)                                                                                    |
 
-##### Scenario 1.1 (Customer has no promotions)
+##### Scenario 1.1: Customer has no promotions
 
 |  Scenario 1.1  | Customer has no promotions                                   |
 | :------------: | :----------------------------------------------------------- |
@@ -171,7 +185,7 @@ The improved version allows customers to pay for their orders, and to receive th
 |       4        | System displays all the available payment methods            |
 |       5        | Customer procedes to pay with the chosen payment method      |
 
-##### Scenario 1.2 (Customer does not apply promotions)
+##### Scenario 1.2: Customer does not apply promotions
 
 |  Scenario 1.2  | Customer does not apply promotions                           |
 | :------------: | :----------------------------------------------------------- |
@@ -185,7 +199,7 @@ The improved version allows customers to pay for their orders, and to receive th
 |       5        | System displays all the available payment methods            |
 |       6        | Customer procedes to pay with the chosen payment method      |
 
-##### Scenario 1.3 (Customer applies promotions)
+##### Scenario 1.3: Customer applies promotions
 
 |  Scenario 1.3  | Customer applies promotions                                                |
 | :------------: | :------------------------------------------------------------------------- |
@@ -200,7 +214,7 @@ The improved version allows customers to pay for their orders, and to receive th
 |       6        | System displays all the available payment methods                          |
 |       7        | Customer procedes to pay with the chosen payment method                    |
 
-##### Scenario 1.4 (Customer does not proceed to payment)
+##### Scenario 1.4: Customer does not proceed to payment
 
 |  Scenario 1.4  | Customer does not proceed to payment                         |
 | :------------: | :----------------------------------------------------------- |
@@ -211,17 +225,17 @@ The improved version allows customers to pay for their orders, and to receive th
 |       2        | System shows the available promotions                        |
 |       3        | Customer aborts the payment                                  |
 
-### Use case 2, UC2 (Customer pays with chosen payment system)
+### Use case 2, UC2: Customer pays with chosen payment system
 
-| Actors Involved  | Customer                                                                                                                        |
-| :--------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| Precondition     | Customer starts payment with a specific payment mode                                                                            |
-| Post condition   |                                                                                                                                 |
-| Nominal Scenario | [Customer pays via card](#scenario-21-customer-pays-via-card)                                                                   |
-| Variants         | [Customer pays via PayPal](#scenario-22-customer-pays-via-paypal) [Customer pays via cash](#scenario-23-customer-pays-via-cash) |
-| Exceptions       | [Payment fails](#scenario-24-customer-aborts-payment)                                                                           |
+| Actors involved  | Customer                                                                                                                                                   |
+| :--------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   Precondition   | Customer pays with chosen payment system                                                                                                                   |
+|  Post condition  |                                                                                                                                                            |
+| Nominal Scenario | [Scenario 2.1: Customer pays via card](#scenario-21-customer-pays-via-card)                                                                                |
+|     Variants     | [Scenario 2.2: Customer pays via PayPal](#scenario-22-customer-pays-via-paypal), [Scenario 2.3: Customer pays in cash](#scenario-23-customer-pays-in-cash) |
+|    Exceptions    | [Scenario 2.4: Payment fails](#scenario-24-payment-fails)                                                                                                  |
 
-##### Scenario 2.1 (Customer pays via card)
+##### Scenario 2.1: Customer pays via card
 
 |  Scenario 2.1  | Customer pays via card                      |
 | :------------: | :------------------------------------------ |
@@ -233,7 +247,7 @@ The improved version allows customers to pay for their orders, and to receive th
 |       3        | System receives payment from the bank       |
 |       4        | Order is sent                               |
 
-##### Scenario 2.2 (Customer pays via PayPal)
+##### Scenario 2.2: Customer pays via PayPal
 
 |  Scenario 2.2  | Customer pays via PayPal                          |
 | :------------: | :------------------------------------------------ |
@@ -245,9 +259,9 @@ The improved version allows customers to pay for their orders, and to receive th
 |       3        | System receives payment from PayPal               |
 |       4        | Order is sent                                     |
 
-##### Scenario 2.3 (Customer pays via cash)
+##### Scenario 2.3: Customer pays in cash
 
-|  Scenario 2.3  | Customer pays via cash                                    |
+|  Scenario 2.3  | Customer pays in cash                                     |
 | :------------: | :-------------------------------------------------------- |
 |  Precondition  | Customer starts payment with option "cash"                |
 | Post condition | Order is given to the customer                            |
@@ -256,7 +270,7 @@ The improved version allows customers to pay for their orders, and to receive th
 |       2        | Customer goes to the physical shop and pays for the order |
 |       3        | Store owner gives the products to the customer            |
 
-##### Scenario 2.4 (Payment fails)
+##### Scenario 2.4: Payment fails
 
 |  Scenario 2.4  | Payment fails                                           |
 | :------------: | :------------------------------------------------------ |
@@ -265,19 +279,17 @@ The improved version allows customers to pay for their orders, and to receive th
 |     Step#      | Description                                             |
 |       1        | Customer or payment system block the payment            |
 
-TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
+### Use case 3, UC3: Customer tracks and receives the order
 
-### Use case 3, UC3 (Customer tracks and receives the order)
+| Actors involved  | Customer                                                                                                    |
+| :--------------: | :---------------------------------------------------------------------------------------------------------- |
+|   Precondition   | Customer is logged in, and has a order which is being delivered                                             |
+|  Post condition  |                                                                                                             |
+| Nominal Scenario | [Scenario 3.1: Customer tracks and receives the order](#scenario-31-customer-tracks-and-receives-the-order) |
+|     Variants     |                                                                                                             |
+|    Exceptions    | [Scenario 3.2: Order is not delivered](#scenario-32-order-is-not-delivered)                                 |
 
-| Actors Involved  | Customer                                                                                      |
-| :--------------- | :-------------------------------------------------------------------------------------------- |
-| Precondition     | Customer is logged in, and has a order which is being delivered                               |
-| Post condition   |                                                                                               |
-| Nominal Scenario | [Customer tracks and receives the order](#scenario-31-customer-tracks-and-receives-the-order) |
-| Variants         |                                                                                               |
-| Exceptions       | [Order is not delivered](#scenario-32-order-is-not-delivered)                                 |
-
-##### Scenario 3.1 (Customer tracks and receives the order)
+##### Scenario 3.1: Customer tracks and receives the order
 
 |  Scenario 3.1  | Customer tracks and receives the order                              |
 | :------------: | :------------------------------------------------------------------ |
@@ -292,7 +304,7 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       6        | System sends a message to the customer saying "order delivered"     |
 |       7        | Customer confirms to have received the order                        |
 
-##### Scenario 3.2 (Order is not delivered)
+##### Scenario 3.2: Order is not delivered
 
 |  Scenario 3.2  | Order is not delivered                                                       |
 | :------------: | :--------------------------------------------------------------------------- |
@@ -305,17 +317,17 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       4        | System refunds the customer                                                  |
 |       5        | System sends a message to the customer saying "you have been refunded"       |
 
-### Use case 4, UC4 (Shop owner manages stock)
+### Use case 4, UC4: Shop owner manages stock
 
-| Actors Involved  | Shop owner                                                                                              |
-| :--------------- | :------------------------------------------------------------------------------------------------------ |
-| Precondition     | Shop owner is logged in                                                                                 |
-| Post condition   |                                                                                                         |
-| Nominal Scenario | [Shop owner analyzes statistics about sales](#scenario-41-shop-owner-analyzes-statistics-about-sales)   |
-| Variants         | [Shop owner checks stock and orders products](#scenario-42-shop-owner-checks-stock-and-orders-products) |
-| Exceptions       |                                                                                                         |
+| Actors involved  | Shop owner                                                                                                            |
+| :--------------: | :-------------------------------------------------------------------------------------------------------------------- |
+|   Precondition   | Shop owner is logged in                                                                                               |
+|  Post condition  |                                                                                                                       |
+| Nominal Scenario | [Scenario 4.1: Shop owner analyzes statistics about sales](#scenario-41-shop-owner-analyzes-statistics-about-sales)   |
+|     Variants     | [Scenario 4.2: Shop owner checks stock and orders products](#scenario-42-shop-owner-checks-stock-and-orders-products) |
+|    Exceptions    |                                                                                                                       |
 
-##### Scenario 4.1 (Shop owner analyzes statistics about sales)
+##### Scenario 4.1: Shop owner analyzes statistics about sales
 
 |  Scenario 4.1  | Shop owner analyzes statistics about sales                               |
 | :------------: | :----------------------------------------------------------------------- |
@@ -325,7 +337,7 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       1        | Shop owner checks sales history for the most and least sold products     |
 |       2        | Shop owner checks sales predictions for the most and least sold products |
 
-##### Scenario 4.2 (Shop owner checks stock and orders products)
+##### Scenario 4.2: Shop owner checks stock and orders products
 
 |  Scenario 4.2  | Shop owner checks stock and orders products                                    |
 | :------------: | :----------------------------------------------------------------------------- |
@@ -337,19 +349,19 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       3        | Shop owner orders the products that are forcasted to run out in the next month |
 |       4        | Shop owner sets up some recurrent products                                     |
 
-### Use case 5, UC5 (Customer needs support)
+### Use case 5, UC5: Customer needs support
 
-| Actors Involved  | Customer                                                                                                                                                                                                                                                                   |
-| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Precondition     | Customer is logged in                                                                                                                                                                                                                                                      |
-| Post condition   |                                                                                                                                                                                                                                                                            |
-| Nominal Scenario | [Customer's prolbem is in the FAQs](#scenario-51-customers-problem-is-in-the-faqs)                                                                                                                                                                                         |
-| Variants         | [Customer's problem is solved by the AI chatbot](#scenario-52-customers-problem-is-solved-by-the-ai-chatbot) [Customer wants ticket support](#scenario-53-customer-wants-ticket-support) [Customer wants live chat support](#scenario-54-customer-wants-live-chat-support) |
-| Exceptions       |                                                                                                                                                                                                                                                                            |
+| Actors involved  | Customer                                                                                                                                                                                                                                                                                                                |
+| :--------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   Precondition   | Customer is logged in                                                                                                                                                                                                                                                                                                   |
+|  Post condition  |                                                                                                                                                                                                                                                                                                                         |
+| Nominal Scenario | [Scenario 5.1: Customer's problem is solved in the FAQs](#scenario-51-customer-s-problem-is-solved-in-the-faqs)                                                                                                                                                                                                         |
+|     Variants     | [Scenario 5.2: Customer's problem is solved by the AI chatbot](#scenario-52-customer-s-problem-is-solved-by-the-ai-chatbot), [Scenario 5.3: Customer wants ticket support](#scenario-53-customer-wants-ticket-support), [Scenario 5.4: Customer wants live chat support](#scenario-54-customer-wants-live-chat-support) |
+|    Exceptions    |                                                                                                                                                                                                                                                                                                                         |
 
-##### Scenario 5.1 (Customer's problem is in the FAQs)
+##### Scenario 5.1: Customer's problem is solved in the FAQs
 
-|  Scenario 5.1  | Customer's problem is in the FAQs                              |
+|  Scenario 5.1  | Customer's problem is solved in the FAQs                       |
 | :------------: | :------------------------------------------------------------- |
 |  Precondition  | Customer is logged in                                          |
 | Post condition | Customer's problem is solved by FAQs                           |
@@ -358,7 +370,7 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       2        | Customer searches within the FAQs                              |
 |       3        | The FAQs contain the answer: 30 days                           |
 
-##### Scenario 5.2 (Customer's problem is solved by the AI chatbot)
+##### Scenario 5.2: Customer's problem is solved by the AI chatbot
 
 |  Scenario 5.2  | Customer's problem is solved by the AI chatbot                        |
 | :------------: | :-------------------------------------------------------------------- |
@@ -370,9 +382,9 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       3        | AI chatbot replies with the correct category                          |
 |       4        | Customer adds the product to the cart                                 |
 
-##### Scenario 5.3 (Customer wants ticket support)
+##### Scenario 5.3: Customer wants ticket support
 
-|  Scenario 5.3  | Custom wants ticket support                                         |
+|  Scenario 5.3  | Customer wants ticket support                                       |
 | :------------: | :------------------------------------------------------------------ |
 |  Precondition  | Customer is logged in                                               |
 | Post condition | Customer's problem is solved via ticket                             |
@@ -384,7 +396,7 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       5        | Shop owner cancels the order                                        |
 |       6        | Shop owner replies to the ticket to notify the customer             |
 
-##### Scenario 5.4 (Customer wants live chat support)
+##### Scenario 5.4: Customer wants live chat support
 
 |  Scenario 5.4  | Customer wants live chat support                                         |
 | :------------: | :----------------------------------------------------------------------- |
