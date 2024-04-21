@@ -128,7 +128,7 @@ The improved version allows customers to pay for their orders, and to receive th
 | NFR2  |   Efficiency    | Statistics on products should be computed in less than 1s                                                        | FR 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 |
 | NFR3  |   Efficiency    | FAQs should include the top 90% asked questions                                                                  | FR 4.1                               |
 | NFR4  |   Efficiency    | Only 10% of chatbot customers should be forwarded to live chat/ticketing (all the others must be happy)          | FR 4.2                               |
-| NFR5  |   Efficiency    | Manual help should respond (via ticket, or schedule an appointment) in at most 1 working day                     | FR 4.3, 4.4                          |
+| NFR5  |   Efficiency    | Manual help should respond via ticket in at most 1 working day                                                   | FR 4.3                               |
 | NFR6  | Maintainability | Adding a new product to the stock should take no longer than the time required to fill all its details           | FR 3                                 |
 | NFR7  |   Portability   | Adding a new payment system or updating the API of an existing one should take no longer than 2 man-weeks        | FR 1                                 |
 | NFR8  |   Reliability   | All services should be operational for at least 95% of the whole website uptime                                  | FR 1, 2, 3, 4                        |
@@ -336,6 +336,67 @@ TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
 |       2        | Shop owner orders the products that are running low                            |
 |       3        | Shop owner orders the products that are forcasted to run out in the next month |
 |       4        | Shop owner sets up some recurrent products                                     |
+
+### Use case 5, UC5 (Customer needs support)
+
+| Actors Involved  | Customer                                                                                                                                                                                                                                                                   |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Precondition     | Customer is logged in                                                                                                                                                                                                                                                      |
+| Post condition   |                                                                                                                                                                                                                                                                            |
+| Nominal Scenario | [Customer's prolbem is in the FAQs](#scenario-51-customers-problem-is-in-the-faqs)                                                                                                                                                                                         |
+| Variants         | [Customer's problem is solved by the AI chatbot](#scenario-52-customers-problem-is-solved-by-the-ai-chatbot) [Customer wants ticket support](#scenario-53-customer-wants-ticket-support) [Customer wants live chat support](#scenario-54-customer-wants-live-chat-support) |
+| Exceptions       |                                                                                                                                                                                                                                                                            |
+
+##### Scenario 5.1 (Customer's problem is in the FAQs)
+
+|  Scenario 5.1  | Customer's problem is in the FAQs                              |
+| :------------: | :------------------------------------------------------------- |
+|  Precondition  | Customer is logged in                                          |
+| Post condition | Customer's problem is solved by FAQs                           |
+|     Step#      | Description                                                    |
+|       1        | Customer wants to know how much time he has for doing a return |
+|       2        | Customer searches within the FAQs                              |
+|       3        | The FAQs contain the answer: 30 days                           |
+
+##### Scenario 5.2 (Customer's problem is solved by the AI chatbot)
+
+|  Scenario 5.2  | Customer's problem is solved by the AI chatbot                        |
+| :------------: | :-------------------------------------------------------------------- |
+|  Precondition  | Customer is logged in                                                 |
+| Post condition | Customer's problem is solved by the chatbot                           |
+|     Step#      | Description                                                           |
+|       1        | Customer wants to buy a product in the shop, but cannot find it       |
+|       2        | Customer asks the AI chatbot where to find the product in the website |
+|       3        | AI chatbot replies with the correct category                          |
+|       4        | Customer adds the product to the cart                                 |
+
+##### Scenario 5.3 (Customer wants ticket support)
+
+|  Scenario 5.3  | Custom wants ticket support                                         |
+| :------------: | :------------------------------------------------------------------ |
+|  Precondition  | Customer is logged in                                               |
+| Post condition | Customer's problem is solved via ticket                             |
+|     Step#      | Description                                                         |
+|       1        | Customer asks the AI chatbot if he can cancel a pending order       |
+|       2        | AI chatbot replies that it cannot handle cancellations              |
+|       3        | AI chatbot proposes to either open a ticket, or request a live chat |
+|       4        | Customer opens a ticket                                             |
+|       5        | Shop owner cancels the order                                        |
+|       6        | Shop owner replies to the ticket to notify the customer             |
+
+##### Scenario 5.4 (Customer wants live chat support)
+
+|  Scenario 5.4  | Customer wants live chat support                                         |
+| :------------: | :----------------------------------------------------------------------- |
+|  Precondition  | Customer is logged in                                                    |
+| Post condition | Customer's problem is solved via live chat                               |
+|     Step#      | Description                                                              |
+|       1        | Customer has received a faulty product                                   |
+|       2        | Customer asks the AI chatbot if he can return the product                |
+|       3        | AI chatbot replies that it cannot handle returns                         |
+|       4        | AI chatbot proposes to either open a ticket, or request a live chat      |
+|       5        | Customer opens live chat, attaching pictures of the faulty product       |
+|       6        | Shop owner replies to the customer instructing how to return the product |
 
 # Glossary
 
