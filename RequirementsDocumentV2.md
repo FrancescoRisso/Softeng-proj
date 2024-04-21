@@ -263,7 +263,47 @@ The improved version allows customers to pay for their orders, and to receive th
 |  Precondition  | Customer starts payment with a specific payment mode    |
 | Post condition | Cart payment is undone, all used discounts are restored |
 |     Step#      | Description                                             |
-|       1        | User or payment system block the payment                |
+|       1        | Customer or payment system block the payment            |
+
+TODO: Add "select delivery time and mode" to use cases of cart checkout in V1
+
+### Use case 3, UC3 (Customer tracks and receives the order)
+
+| Actors Involved  | Customer                                                                                      |
+| :--------------- | :-------------------------------------------------------------------------------------------- |
+| Precondition     | Customer is logged in, and has a order which is being delivered                               |
+| Post condition   | Customer receives its order                                                                   |
+| Nominal Scenario | [Customer tracks and receives the order](#scenario-31-customer-tracks-and-receives-the-order) |
+| Variants         |                                                                                               |
+| Exceptions       | [Order is not delivered](#scenario-32-order-is-not-delivered)                                 |
+
+##### Scenario 3.1 (Customer tracks and receives the order)
+
+|  Scenario 3.1  | Customer tracks and receives the order                              |
+| :------------: | :------------------------------------------------------------------ |
+|  Precondition  | Customer is logged in, and has a order which is being delivered     |
+| Post condition | Customer receives its order                                         |
+|     Step#      | Description                                                         |
+|       1        | Customer checks the expected delivery time                          |
+|       2        | Customer checks where its order is                                  |
+|       3        | Order leaves the shop                                               |
+|       4        | System sends a message to the customer saying "order left the shop" |
+|       5        | Order is delivered to the customer                                  |
+|       6        | System sends a message to the customer saying "order delivered"     |
+|       7        | Customer confirms to have received the order                        |
+
+##### Scenario 3.2 (Order is not delivered)
+
+|  Scenario 3.2  | Order is not delivered                                                       |
+| :------------: | :--------------------------------------------------------------------------- |
+|  Precondition  | Customer is logged in, and has a order which is being delivered              |
+| Post condition | Order is not delivered, customer receives a refund                           |
+|     Step#      | Description                                                                  |
+|       1        | The shipment company cannot deliver the order                                |
+|       2        | Shipment company returns the order at the shop                               |
+|       3        | System sends a message to the customer saying "order could not be delivered" |
+|       4        | System refunds the customer                                                  |
+|       5        | System sends a message to the customer saying "you have been refunded"       |
 
 # Glossary
 
