@@ -100,14 +100,19 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ## Non Functional Requirements
 
-\<Describe constraints on functional requirements>
+| ID  | Type (efficiency, reliability, ..) |                                                           Description                                                           |  Refers to  |
+|:---:|:----------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------:|:-----------:|
+| NFR |             Efficiency             |                                   No requests should take than more than 1 second to complete                                   | FR 1, 2, 3  |
+| NFR |             Efficiency             |                             The percentage of errors should not exceed 0.5% over a span of one week                             | FR 1, 2, 3  |
+| NFR |            Portability             |            The web-based interface should be compatible with popular web browsers, ensuring consistent functionality            | FR 1, 2, 3  |
+| NFR |            Reliability             |                                                  Website uptime should be 99%                                                   | FR 1, 2, 3  |
+| NFR |            Scalability             |   The system should be designed to scale horizontally by adding more servers to handle increased load as the user base grows    | FR 1, 2, 3  |
+| NFR |              Security              |                                   User's credentials should be stored with proper encryption                                    | FR 2.1, 2.2 |
+| NFR |             Usability              | The user interface should be user-friendly, requiring minimal training for customers and managers to navigate and perform tasks |   FR 1, 3   |
+| NFR |             Usability              |                                 The application should be accessible to users with disabilities                                 |    FR 3     |
+| NFR |          Maintainability           |                                               The code should be well-documented                                                | FR 1, 2, 3  |
+| NFR |          Maintainability           |                                              The APIs should use proper versioning                                              | FR 1, 2, 3  |
 
-|   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
-| :-----: | :--------------------------------: | :---------: | :-------: |
-|  NFR1   |                                    |             |           |
-|  NFR2   |                                    |             |           |
-|  NFR3   |                                    |             |           |
-| NFRx .. |                                    |             |           |
 
 # Use case diagram and use cases
 
