@@ -23,12 +23,25 @@ Version: V1 - description of EZElectronics in CURRENT form (as received by teach
   - [Non Functional Requirements](#non-functional-requirements)
 - [Use case diagram and use cases](#use-case-diagram-and-use-cases)
   - [Use case diagram](#use-case-diagram)
-    - [Use case 1, UC1](#use-case-1-uc1)
-      - [Scenario 1.1](#scenario-11)
-      - [Scenario 1.2](#scenario-12)
-      - [Scenario 1.x](#scenario-1x)
-    - [Use case 2, UC2](#use-case-2-uc2)
-    - [Use case x, UCx](#use-case-x-ucx)
+    - [Use case 1: Sign up](#use-case-1-sign-up)
+      - [Scenario 1.1: Customer creates account successfully](#scenario-11-customer-creates-account-successfully)
+    - [Use case 2: Authentication](#use-case-2-authentication)
+      - [Scenario 2.1: User logs in successfully](#scenario-21-user-logs-in-successfully)
+      - [Scenario 2.2: User log in fails](#scenario-22-user-log-in-fails)
+      - [Scenario 2.3: User logs out](#scenario-23-user-logs-out)
+    - [Use case 3: Manage products](#use-case-3-manage-products)
+      - [Scenario 3.1: Manager adds a product](#scenario-31-manager-adds-a-product)
+      - [Scenario 3.2: Manager deletes a product](#scenario-32-manager-deletes-a-product)
+      - [Scenario 3.1: Manager marks a product as sold](#scenario-33-manager-marks-a-product-as-sold)
+    - [Use case 4: View order history](#use-case-4-view-order-history)
+      - [Scenario 4.1: Customer views the order history](#scenario-41-customer-views-the-order-history)
+    - [Use case 5: Checkout](#use-case-5-checkout)
+      - [Scenario 5.1: Customer pays the cart successfully](#scenario-51-customer-pays-the-cart-successfully)
+      - [Scenario 5.2: Customer fails to pay the cart](#scenario-52-customer-fails-to-pay-the-cart)
+    - [Use case 6: Retrieve products](#use-case-6-retrieve-products)
+      - [Scenario 6.1: Customer retrieves products by category](#scenario-61-customer-retrieves-products-by-category)
+      - [Scenario 6.2: Customer retrieves products by model](#scenario-62-customer-retrieves-products-by-model)
+      - [Scenario 6.3: Customer retrieve a specific product]()
 - [Glossary](#glossary)
 - [System Design](#system-design)
 - [Deployment Diagram](#deployment-diagram)
@@ -118,50 +131,217 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ## Use case diagram
 
-\<define here UML Use case diagram UCD summarizing all use cases, and their relationships>
 
-\<next describe here each use case in the UCD>
+### Use case 1: Sign up
 
-### Use case 1, UC1
+| Actors Involved  |             Customer             |
+|:----------------:|:--------------------------------:|
+|   Precondition   | Customer has no previous account |
+|  Post condition  |                                  |
+| Nominal Scenario |                                  |
+|     Variants     |                                  |
+|    Exceptions    |                                  |
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+##### Scenario 1.1: Customer creates account successfully
 
-##### Scenario 1.1
+|  Scenario 1.1  | Customer creates account successfully |
+|:--------------:|:-------------------------------------:|
+|  Precondition  |   Customer has no previous account    |
+| Post condition |        Customer has an account        |
+|     Step#      |                                       |
+|       1        |                                       |
+|       2        |                                       |
+|      ...       |                                       |
 
-\<describe here scenarios instances of UC1>
 
-\<a scenario is a sequence of steps that corresponds to a particular execution of one use case>
+### Use case 2: Authentication
 
-\<a scenario is a more formal description of a story>
+| Actors Involved  |  Customer, Manager  |
+|:----------------:|:-------------------:|
+|   Precondition   | User has an account |
+|  Post condition  |                     |
+| Nominal Scenario |                     |
+|     Variants     |                     |
+|    Exceptions    |                     |
 
-\<only relevant scenarios should be described>
+##### Scenario 2.1: User logs in successfully
 
-|  Scenario 1.1  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+|  Scenario 2.1  | User logs in successfully |
+|:--------------:|:-------------------------:|
+|  Precondition  |    User has an account    |
+| Post condition |                           |
+|     Step#      |                           |
+|       1        |                           |
+|       2        |                           |
+|      ...       |                           |
 
-##### Scenario 1.2
+##### Scenario 2.2: User log in fails
 
-##### Scenario 1.x
+|  Scenario 2.2  |  User log in fails  |
+|:--------------:|:-------------------:|
+|  Precondition  | User has an account |
+| Post condition |                     |
+|     Step#      |                     |
+|       1        |                     |
+|       2        |                     |
+|      ...       |                     |
 
-### Use case 2, UC2
+##### Scenario 2.3: User logs out
 
-..
+|  Scenario 2.1  |            User logs out             |
+|:--------------:|:------------------------------------:|
+|  Precondition  | User has an account and is logged in |
+| Post condition |                                      |
+|     Step#      |                                      |
+|       1        |                                      |
+|       2        |                                      |
+|      ...       |                                      |
 
-### Use case x, UCx
 
-..
+### Use case 3: Manage products
+
+| Actors Involved  |                 Manager                 |
+|:----------------:|:---------------------------------------:|
+|   Precondition   | Manager has an account and is logged in |
+|  Post condition  |                                         |
+| Nominal Scenario |                                         |
+|     Variants     |                                         |
+|    Exceptions    |                                         |
+
+##### Scenario 3.1: Manager adds a product
+
+|        Scenario 3.1        |         Manager adds a product          |
+|:--------------------------:|:---------------------------------------:|
+|        Precondition        | Manager has an account and is logged in |
+|       Post condition       |                                         |
+|           Step#            |                                         |
+|             1              |                                         |
+|             2              |                                         |
+|            ...             |                                         |
+
+##### Scenario 3.2: Manager deletes a product
+
+|  Scenario 3.2  |        Manager deletes a product        |
+|:--------------:|:---------------------------------------:|
+|  Precondition  | Manager has an account and is logged in |
+| Post condition |                                         |
+|     Step#      |                                         |
+|       1        |                                         |
+|       2        |                                         |
+|      ...       |                                         |
+
+##### Scenario 3.3: Manager marks a product as sold
+
+|  Scenario 3.3  | Manager can mark a product as sold |
+|:--------------:|:----------------------------------:|
+|  Precondition  |        Manager is logged in        |
+| Post condition |                                    |
+|     Step#      |                                    |
+|       1        |                                    |
+|       2        |                                    |
+|      ...       |                                    |
+
+
+### Use case 4: View order history
+
+| Actors Involved  |               Customer                |
+|:----------------:|:-------------------------------------:|
+|   Precondition   | Customer has an account, is logged in |
+|  Post condition  |                                       |
+| Nominal Scenario |                                       |
+|     Variants     |                                       |
+|    Exceptions    |                                       |
+
+##### Scenario 4.1: Customer views the order history
+
+|  Scenario 4.1  |        Customer views the order history        |
+|:--------------:|:----------------------------------------------:|
+|  Precondition  |    Customer has an account and is logged in    |
+| Post condition | Customer can view all their previous purchases |
+|     Step#      |                                                |
+|       1        |                                                |
+|       2        |                                                |
+|      ...       |                                                |
+
+
+### Use case 5: Checkout
+
+| Actors Involved  |                                Customer                                |
+|:----------------:|:----------------------------------------------------------------------:|
+|   Precondition   | Customer has an account, is logged in and has a cart which is not paid |
+|  Post condition  |                                                                        |
+| Nominal Scenario |                                                                        |
+|     Variants     |                                                                        |
+|    Exceptions    |                                                                        |
+
+##### Scenario 5.1: Customer pays the cart successfully
+
+|  Scenario 5.1  |          Customer pays the cart successfully           |
+|:--------------:|:------------------------------------------------------:|
+|  Precondition  | customer is logged in and has a cart which is not paid |
+| Post condition |   customer pays the cart and payment date is logged    |
+|     Step#      |                                                        |
+|       1        |                                                        |
+|       2        |                                                        |
+|      ...       |                                                        |
+
+##### Scenario 5.2: Customer fails to pay the cart
+
+|  Scenario 5.2  |                     Customer fails to pay the cart                     |
+|:--------------:|:----------------------------------------------------------------------:|
+|  Precondition  | Customer has an account, is logged in and has a cart which is not paid |
+| Post condition |                                                                        |
+|     Step#      |                                                                        |
+|       1        |                                                                        |
+|       2        |                                                                        |
+|      ...       |                                                                        |
+
+
+### Use case 6: Retrieve products
+
+| Actors Involved  |                 Customer                 |
+|:----------------:|:----------------------------------------:|
+|   Precondition   | Customer has an account and is logged in |
+|  Post condition  |                                          |
+| Nominal Scenario |                                          |
+|     Variants     |                                          |
+|    Exceptions    |                                          |
+
+##### Scenario 6.1: Customer retrieves products by category
+
+|  Scenario 6.1  | Customer retrieves products by category |
+|:--------------:|:---------------------------------------:|
+|  Precondition  |          Customer is logged in          |
+| Post condition |                                         |
+|     Step#      |                                         |
+|       1        |                                         |
+|       2        |                                         |
+|      ...       |                                         |
+
+
+##### Scenario 6.2: Customer retrieves products by model
+
+|  Scenario 6.2  |   Customer retrieves products by model   |
+|:--------------:|:----------------------------------------:|
+|  Precondition  | Customer has an account and is logged in |
+| Post condition |                                          |
+|     Step#      |                                          |
+|       1        |                                          |
+|       2        |                                          |
+|      ...       |                                          |
+
+
+##### Scenario 6.3: Customer retrieve a specific product
+
+|  Scenario 6.3  | Customer retrieve a specific product |
+|:--------------:|:------------------------------------:|
+|  Precondition  |        Customer is logged in         |
+| Post condition |                                      |
+|     Step#      |                                      |
+|       1        |                                      |
+|       2        |                                      |
+|      ...       |                                      |
+
 
 # Glossary
 
