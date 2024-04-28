@@ -25,6 +25,7 @@ Version: V1 - description of EZElectronics in CURRENT form (as received by teach
   - [Use case diagram](#use-case-diagram)
     - [Use case 1: Sign up](#use-case-1-sign-up)
       - [Scenario 1.1: Customer creates account successfully](#scenario-11-customer-creates-account-successfully)
+      - [Scenario 1.2: Customer account creation fails](#scenario-12-customer-account-creation-fails)
     - [Use case 2: Authentication](#use-case-2-authentication)
       - [Scenario 2.1: User logs in successfully](#scenario-21-user-logs-in-successfully)
       - [Scenario 2.2: User log in fails](#scenario-22-user-log-in-fails)
@@ -144,14 +145,27 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ##### Scenario 1.1: Customer creates account successfully
 
-|  Scenario 1.1  | Customer creates account successfully |
-|:--------------:|:-------------------------------------:|
-|  Precondition  |   Customer has no previous account    |
-| Post condition |        Customer has an account        |
-|     Step#      |                                       |
-|       1        |                                       |
-|       2        |                                       |
-|      ...       |                                       |
+|  Scenario 1.1  |                  Customer creates account successfully                   |
+|:--------------:|:------------------------------------------------------------------------:|
+|  Precondition  |                     Customer has no previous account                     |
+| Post condition |                         Customer has an account                          |
+|     Step#      |                               Description                                |
+|       1        |                 Customer visits the website sign up page                 |
+|       2        | Customer fills up the required fields(name, surname, username, password) |
+|       3        |              Customer account passes necessary validations               |
+|       4        |                       Customer account is created                        |
+
+##### Scenario 1.2: Customer account creation fails
+
+|  Scenario 1.1  |                                 Customer account creation fails                                 |
+|:--------------:|:-----------------------------------------------------------------------------------------------:|
+|  Precondition  |                                Customer has no previous account                                 |
+| Post condition |                                                                                                 |
+|     Step#      |                                           Description                                           |
+|       1        |                            Customer visits the website sign up page                             |
+|       2        |            Customer fills up the required fields(name, surname, username, password)             |
+|       3        | Customer account validation fails due to duplicate username or because no password was provided |
+|       4        |                             Customer is notified with proper error                              |
 
 
 ### Use case 2: Authentication
@@ -166,25 +180,27 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ##### Scenario 2.1: User logs in successfully
 
-|  Scenario 2.1  | User logs in successfully |
-|:--------------:|:-------------------------:|
-|  Precondition  |    User has an account    |
-| Post condition |                           |
-|     Step#      |                           |
-|       1        |                           |
-|       2        |                           |
-|      ...       |                           |
+|  Scenario 2.1  |         User logs in successfully         |
+|:--------------:|:-----------------------------------------:|
+|  Precondition  |            User has an account            |
+| Post condition |                                           |
+|     Step#      |                Description                |
+|       1        | Customer visits the website sign in page  |
+|       2        | Customer enters their username & password |
+|       3        |      Customer credentials is correct      |
+|       4        |     Customer credentials is logged in     |
 
 ##### Scenario 2.2: User log in fails
 
-|  Scenario 2.2  |  User log in fails  |
-|:--------------:|:-------------------:|
-|  Precondition  | User has an account |
-| Post condition |                     |
-|     Step#      |                     |
-|       1        |                     |
-|       2        |                     |
-|      ...       |                     |
+|  Scenario 2.2  |                          User log in fails                          |
+|:--------------:|:-------------------------------------------------------------------:|
+|  Precondition  |                         User has an account                         |
+| Post condition |                                                                     |
+|     Step#      |                             Description                             |
+|       1        |              Customer visits the website sign in page               |
+|       2        |              Customer enters their username & password              |
+|       3        | Customer credentials is either incorrect or username does not exist |
+|       4        |               Customer is notified with proper error                |
 
 ##### Scenario 2.3: User logs out
 
@@ -192,10 +208,9 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 |:--------------:|:------------------------------------:|
 |  Precondition  | User has an account and is logged in |
 | Post condition |                                      |
-|     Step#      |                                      |
-|       1        |                                      |
-|       2        |                                      |
-|      ...       |                                      |
+|     Step#      |             Description              |
+|       1        |        Customer is logged in         |
+|       2        |          Customer logs out           |
 
 
 ### Use case 3: Manage products
@@ -210,14 +225,16 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ##### Scenario 3.1: Manager adds a product
 
-|        Scenario 3.1        |         Manager adds a product          |
-|:--------------------------:|:---------------------------------------:|
-|        Precondition        | Manager has an account and is logged in |
-|       Post condition       |                                         |
-|           Step#            |                                         |
-|             1              |                                         |
-|             2              |                                         |
-|            ...             |                                         |
+|  Scenario 3.1  |         Manager adds a product          |
+|:--------------:|:---------------------------------------:|
+|  Precondition  | Manager has an account and is logged in |
+| Post condition |                                         |
+|     Step#      |               Description               |
+|       1        |          Manager is logged in           |
+|       2        |  Manager visits the "add product" page  |
+|       3        |  Manager fills up the required fields   |
+|       4        |        The new product is added         |
+
 
 ##### Scenario 3.2: Manager deletes a product
 
@@ -225,21 +242,23 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 |:--------------:|:---------------------------------------:|
 |  Precondition  | Manager has an account and is logged in |
 | Post condition |                                         |
-|     Step#      |                                         |
-|       1        |                                         |
-|       2        |                                         |
-|      ...       |                                         |
+|     Step#      |               Description               |
+|       1        |          Manager is logged in           |
+|       2        |      Manager browses product lists      |
+|       3        |   Manager select a product to delete    |
+|       4        |         The product is deleted          |
 
 ##### Scenario 3.3: Manager marks a product as sold
 
-|  Scenario 3.3  | Manager can mark a product as sold |
-|:--------------:|:----------------------------------:|
-|  Precondition  |        Manager is logged in        |
-| Post condition |                                    |
-|     Step#      |                                    |
-|       1        |                                    |
-|       2        |                                    |
-|      ...       |                                    |
+|  Scenario 3.3  |    Manager can mark a product as sold    |
+|:--------------:|:----------------------------------------:|
+|  Precondition  |           Manager is logged in           |
+| Post condition |                                          |
+|     Step#      |               Description                |
+|       1        |           Manager is logged in           |
+|       2        |      Manager browses product lists       |
+|       3        | Manager select a product to mark as sold |
+|       4        |      The product is marked as sold       |
 
 
 ### Use case 4: View order history
@@ -258,10 +277,10 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 |:--------------:|:----------------------------------------------:|
 |  Precondition  |    Customer has an account and is logged in    |
 | Post condition | Customer can view all their previous purchases |
-|     Step#      |                                                |
-|       1        |                                                |
-|       2        |                                                |
-|      ...       |                                                |
+|     Step#      |                  Description                   |
+|       1        |             Customer is logged in              |
+|       2        |      Customer visits "order history" page      |
+|       3        |     Customer browses among previous orders     |
 
 
 ### Use case 5: Checkout
@@ -276,25 +295,38 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ##### Scenario 5.1: Customer pays the cart successfully
 
-|  Scenario 5.1  |          Customer pays the cart successfully           |
-|:--------------:|:------------------------------------------------------:|
-|  Precondition  | customer is logged in and has a cart which is not paid |
-| Post condition |   customer pays the cart and payment date is logged    |
-|     Step#      |                                                        |
-|       1        |                                                        |
-|       2        |                                                        |
-|      ...       |                                                        |
+|  Scenario 5.1  |                     Customer pays the cart successfully                      |
+|:--------------:|:----------------------------------------------------------------------------:|
+|  Precondition  |            customer is logged in and has a cart which is not paid            |
+| Post condition |              customer pays the cart and payment date is logged               |
+|     Step#      |                                 Description                                  |
+|       1        |                            Customer is logged in                             |
+|       2        |           Customer adds at least one products to its current cart            |
+|       3        |                  Customer keeps adding product as they wish                  |
+|       4        | Customer finishes adding products to its current cart and clicks on checkout |
+|       5        |               The total amount of cart products is calculated                |
+|       6        | Customer sees the current cart details with the the total amount to be paid  |
+|       7        |                       Customer visits the payment page                       |
+|       8        |                            Payment is successful                             |
+|       9        |                         Customer returns to website                          |
+
 
 ##### Scenario 5.2: Customer fails to pay the cart
 
-|  Scenario 5.2  |                     Customer fails to pay the cart                     |
-|:--------------:|:----------------------------------------------------------------------:|
-|  Precondition  | Customer has an account, is logged in and has a cart which is not paid |
-| Post condition |                                                                        |
-|     Step#      |                                                                        |
-|       1        |                                                                        |
-|       2        |                                                                        |
-|      ...       |                                                                        |
+|  Scenario 5.2  |                        Customer fails to pay the cart                        |
+|:--------------:|:----------------------------------------------------------------------------:|
+|  Precondition  |    Customer has an account, is logged in and has a cart which is not paid    |
+| Post condition |                                                                              |
+|     Step#      |                                 Description                                  |
+|       1        |                            Customer is logged in                             |
+|       2        |           Customer adds at least one products to its current cart            |
+|       3        |                  Customer keeps adding product as they wish                  |
+|       4        | Customer finishes adding products to its current cart and clicks on checkout |
+|       5        |               The total amount of cart products is calculated                |
+|       6        | Customer sees the current cart details with the the total amount to be paid  |
+|       7        |                       Customer visits the payment page                       |
+|       8        |                                Payment fails                                 |
+|       9        |                         Customer returns to website                          |
 
 
 ### Use case 6: Retrieve products
@@ -309,38 +341,38 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ##### Scenario 6.1: Customer retrieves products by category
 
-|  Scenario 6.1  | Customer retrieves products by category |
-|:--------------:|:---------------------------------------:|
-|  Precondition  |          Customer is logged in          |
-| Post condition |                                         |
-|     Step#      |                                         |
-|       1        |                                         |
-|       2        |                                         |
-|      ...       |                                         |
+|  Scenario 6.1  |          Customer retrieves products by category           |
+|:--------------:|:----------------------------------------------------------:|
+|  Precondition  |                   Customer is logged in                    |
+| Post condition |                                                            |
+|     Step#      |                        Description                         |
+|       1        |                   Customer is logged in                    |
+|       2        |           Customer filters products by category            |
+|       3        | Customer browses among a list of products in that category |
 
 
 ##### Scenario 6.2: Customer retrieves products by model
 
-|  Scenario 6.2  |   Customer retrieves products by model   |
-|:--------------:|:----------------------------------------:|
-|  Precondition  | Customer has an account and is logged in |
-| Post condition |                                          |
-|     Step#      |                                          |
-|       1        |                                          |
-|       2        |                                          |
-|      ...       |                                          |
+|  Scenario 6.2  |                Customer retrieves products by model                |
+|:--------------:|:------------------------------------------------------------------:|
+|  Precondition  |              Customer has an account and is logged in              |
+| Post condition |                                                                    |
+|     Step#      |                            Description                             |
+|       1        |                       Customer is logged in                        |
+|       2        |                 Customer filters products by model                 |
+|       3        | Customer browses among a list of products with the specified model |
 
 
 ##### Scenario 6.3: Customer retrieve a specific product
 
-|  Scenario 6.3  | Customer retrieve a specific product |
-|:--------------:|:------------------------------------:|
-|  Precondition  |        Customer is logged in         |
-| Post condition |                                      |
-|     Step#      |                                      |
-|       1        |                                      |
-|       2        |                                      |
-|      ...       |                                      |
+|  Scenario 6.3  |   Customer retrieve a specific product   |
+|:--------------:|:----------------------------------------:|
+|  Precondition  |          Customer is logged in           |
+| Post condition |                                          |
+|     Step#      |               Description                |
+|       1        |          Customer is logged in           |
+|       2        | Customer searches for a specific product |
+|       3        |      The product detail is returned      |
 
 
 # Glossary
