@@ -377,9 +377,7 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 # Glossary
 
-\<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
-
-\<concepts must be used consistently all over the document, ex in use cases, requirements etc>
+![Glossary.png](RequirementsV1%2FGlossary.png)
 
 # System Design
 
