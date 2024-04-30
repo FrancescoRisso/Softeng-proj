@@ -56,7 +56,7 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 | Stakeholder name |                             Description                              |
 |:----------------:|:--------------------------------------------------------------------:|
-|     Customer     |   The person who interacts with the website inorder to order items   |
+|     Customer     |   The person who interacts with the website in order to order items  |
 |     Manager      |    The person who manages the website products, stocks and orders    |
 |   Store owner    |               The person who owns an electronic store                |
 |    Developer     | The person who develops features, maintains the website and fix bugs |
