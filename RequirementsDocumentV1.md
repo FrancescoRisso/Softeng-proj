@@ -69,10 +69,11 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ## Interfaces
 
-|  Actor   | Logical Interface |     Physical Interface     |
-| :------: | :---------------: | :------------------------: |
-| Customer |      Website      | Screen, mouse and keyboard |
-| Manager  |      Website      | Screen, mouse and keyboard |
+|    Actor    | Logical Interface |     Physical Interface     |
+| :---------: | :---------------: | :------------------------: |
+|  Customer   |      Website      | Screen, mouse and keyboard |
+|   Manager   |      Website      | Screen, mouse and keyboard |
+| Store owner |      Website      | Screen, mouse and keyboard |
 
 # Stories and personas
 
