@@ -93,46 +93,72 @@ The improved version allows customers to pay for their orders, and to receive th
 
 | ID                                          | Description                                                                 |
 | ------------------------------------------- | --------------------------------------------------------------------------- |
-| FR1                                         | Handle customer payment                                                     |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.1  | Start payment                                                               |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.2  | Apply promotions/rewards based on customer profile                          |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.3  | Display total value of the cart to the customer                             |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.4  | Provide options for split payment (in multiple times, or cash+card, etc.)   |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.5  | Handle cash payment                                                         |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.6  | Handle card payment                                                         |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.7  | Handle PayPal payment                                                       |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.8  | Display fidelity points gained to customer                                  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.9  | End payment                                                                 |
-| FR2                                         | Handle delivery                                                             |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.1  | Enter delivery address and customer info                                    |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.2  | Enter billing address                                                       |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.3  | Choose a delivery type (normal, express, etc.)                              |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.4  | Estimate delivery time                                                      |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.5  | Propose package insurance options                                           |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.6  | Track delivery status with GPS                                              |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.7  | Provide real-time updates via SMS or email (e.g. "Leaving warehouse", etc.) |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.8  | Modify delivery address or date after ordering                              |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.9  | Confirm delivery                                                            |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.10 | Give feedback/rating                                                        |
-| FR3                                         | Manage stock                                                                |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.1  | Display stock for a particular product                                      |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.2  | Display products with currently low stocks                                  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.3  | Display products with high demand                                           |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.4  | Display stock predictions for a particular product                          |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.5  | Display stock history for a particular product                              |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.6  | Display sales history for a particular product                              |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.7  | Provide data analysis features for sales trends                             |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.8  | Order a particular product                                                  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.9  | Set up recurrent ordering for an always highly demanded product             |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.10 | Automate stock reordering (or just alerts) based on predefined threshold    |
-| FR4                                         | Handle customer support/service                                             |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.1  | Provide FAQ                                                                 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.2  | Provide AI chatbot to help                                                  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.3  | Provide ticketing system                                                    |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.4  | Provide live chat service                                                   |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.5  | Display customer order history                                              |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.6  | Handle returns                                                              |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.6  | Handle cancellations                                                        |
+| FR1                                         | Manage products                                                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.1  | Add a product                                                               |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.2  | Delete a product                                                            |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.3  | Retrieve specific product                                                   |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.4  | Retrieve all products                                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.5  | Retrieve products of a specific category                                    |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.6  | Retrieve products of a specific model                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.7  | Increase products in the inventory                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.8  | Decrease products in the inventory                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.9  | Delete all products                                                         |
+| FR2                                         | Manage user's account                                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.1  | Create a user for each role                                                 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.2  | Delete a user for each role                                                 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.3  | Retrieve specific user information (session)                                |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.4  | Retrieve all users                                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.5  | Retrieve users of a specific role                                           |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.6  | Perform login                                                               |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.7  | Perform logout                                                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.8  | Delete all users                                                            |
+| FR3                                         | Manage user's cart                                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.1  | Add product to user's cart                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.2  | Remove product from user's cart                                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.3  | Retrieve history for all purchased carts                                    |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.4  | Compute cart cost and perform checkout                                      |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.5  | Retrieve current cart details                                               |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.6  | Delete all carts                                                            |
+| FR4                                         | Handle customer payment                                                     |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.1  | Start payment                                                               |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.2  | Apply promotions/rewards based on customer profile                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.3  | Display total value of the cart to the customer                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.4  | Provide options for split payment (in multiple times, or cash+card, etc.)   |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.5  | Handle cash payment                                                         |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.6  | Handle card payment                                                         |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.7  | Handle PayPal payment                                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.8  | Display fidelity points gained to customer                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.9  | End payment                                                                 |
+| FR5                                         | Handle delivery                                                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.1  | Enter delivery address and customer info                                    |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.2  | Enter billing address                                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.3  | Choose a delivery type (normal, express, etc.)                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.4  | Estimate delivery time                                                      |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.5  | Propose package insurance options                                           |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.6  | Track delivery status with GPS                                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.7  | Provide real-time updates via SMS or email (e.g. "Leaving warehouse", etc.) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.8  | Modify delivery address or date after ordering                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.9  | Confirm delivery                                                            |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.10 | Give feedback/rating                                                        |
+| FR6                                         | Manage stock                                                                |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.1  | Display stock for a particular product                                      |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.2  | Display products with currently low stocks                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.3  | Display products with high demand                                           |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.4  | Display stock predictions for a particular product                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.5  | Display stock history for a particular product                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.6  | Display sales history for a particular product                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.7  | Provide data analysis features for sales trends                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.8  | Order a particular product                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.9  | Set up recurrent ordering for an always highly demanded product             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR6.10 | Automate stock reordering (or just alerts) based on predefined threshold    |
+| FR7                                         | Handle customer support/service                                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR7.1  | Provide FAQ                                                                 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR7.2  | Provide AI chatbot to help                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR7.3  | Provide ticketing system                                                    |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR7.4  | Provide live chat service                                                   |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR7.5  | Display customer order history                                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR7.6  | Handle returns                                                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR7.6  | Handle cancellations                                                        |
 
 ## Non Functional Requirements
 
