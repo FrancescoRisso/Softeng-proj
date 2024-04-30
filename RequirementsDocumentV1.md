@@ -102,7 +102,7 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 |  FR2  |            Manage user's account            |
 | FR2.1 |         Create a user for each role         |
 | FR2.2 |         Delete a user for each role         |
-| FR2.3 | Retrieve specific user information(session) |
+| FR2.3 | Retrieve specific user information (session) |
 | FR2.4 |             Retrieve all users              |
 | FR2.5 |      Retrieve users of a specific role      |
 | FR2.6 |                Perform login                |
