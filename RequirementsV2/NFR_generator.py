@@ -1,7 +1,7 @@
 from operator import itemgetter
 
-N_NFR_before = 0
-N_FR_before = 0
+N_NFR_before = 10
+N_FR_before = 3
 
 
 class NFR:
