@@ -68,7 +68,7 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ## Context Diagram
 
-![Context diagram](RequirementsV2/Context%20diagram.png)
+![Context diagram](RequirementsV2/ContextDiagram.png)
 
 ## Interfaces
 
