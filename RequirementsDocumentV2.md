@@ -590,57 +590,82 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ##### Scenario 10.1: Customer has no promotions
 
-| Scenario 10.1  | Customer has no promotions                                         |
-| :------------: | :----------------------------------------------------------------- |
-|  Precondition  | Customer is logged in and is paying for a checked-out cart         |
-| Post condition | Customer procedes to the chosen payment system                     |
-|     Step#      | Description                                                        |
-|       1        | System shows that no promotions are available                      |
-|       2        | System shows how many loyalty points will be awarded with the cart |
-|       3        | System shows the final price of the cart                           |
-|       4        | System displays all the available payment methods                  |
-|       5        | Customer procedes to pay with the chosen payment method            |
+| Scenario 10.1  | Customer has no promotions                                                      |
+| :------------: | :------------------------------------------------------------------------------ |
+|  Precondition  | Customer is logged in and is paying for a checked-out cart                      |
+| Post condition | Customer procedes to the chosen payment system                                  |
+|     Step#      | Description                                                                     |
+|       1        | System shows that no promotions are available                                   |
+|       2        | System shows how many loyalty points will be awarded with the cart              |
+|       3        | System shows the final price of the cart                                        |
+|       4        | System shows the various delivery types (normal, express, collect in shop, ...) |
+|       5        | System shows the insurances available on the delivery                           |
+|       6        | Customer chooses a delivery type                                                |
+|       7        | System updates the cart price accordingly                                       |
+|       8        | Customer may select insurances                                                  |
+|       9        | System updates the cart price accordingly                                       |
+|       10       | System displays all the available payment methods                               |
+|       11       | Customer procedes to pay with the chosen payment method                         |
 
 ##### Scenario 10.2: Customer does not apply any promotion
 
-| Scenario 10.2  | Customer does not apply any promotion                              |
-| :------------: | :----------------------------------------------------------------- |
-|  Precondition  | Customer is logged in and is paying for a checked-out cart         |
-| Post condition | Customer procedes to the chosen payment system                     |
-|     Step#      | Description                                                        |
-|       1        | System shows that some promotions are available                    |
-|       2        | System shows how many loyalty points will be awarded with the cart |
-|       3        | Customer chooses not to apply any promotion                        |
-|       4        | System shows the final price of the cart                           |
-|       5        | System displays all the available payment methods                  |
-|       6        | Customer procedes to pay with the chosen payment method            |
+| Scenario 10.2  | Customer does not apply any promotion                                           |
+| :------------: | :------------------------------------------------------------------------------ |
+|  Precondition  | Customer is logged in and is paying for a checked-out cart                      |
+| Post condition | Customer procedes to the chosen payment system                                  |
+|     Step#      | Description                                                                     |
+|       1        | System shows that some promotions are available                                 |
+|       2        | System shows how many loyalty points will be awarded with the cart              |
+|       3        | System shows the final price of the cart                                        |
+|       4        | System shows the various delivery types (normal, express, collect in shop, ...) |
+|       5        | System shows the insurances available on the delivery                           |
+|       6        | Customer chooses a delivery type                                                |
+|       7        | System updates the cart price accordingly                                       |
+|       8        | Customer may select insurances                                                  |
+|       9        | System updates the cart price accordingly                                       |
+|       10       | Customer chooses not to apply any promotion                                     |
+|       11       | System displays all the available payment methods                               |
+|       12       | Customer procedes to pay with the chosen payment method                         |
 
 ##### Scenario 10.3: Customer applies some promotions
 
-| Scenario 10.3  | Customer applies some promotions                                      |
-| :------------: | :-------------------------------------------------------------------- |
-|  Precondition  | Customer is logged in and is paying for a checked-out cart            |
-| Post condition | Customer procedes to the chosen payment system                        |
-|     Step#      | Description                                                           |
-|       1        | System shows that some promotions are available                       |
-|       2        | System shows how many loyalty points will be awarded with the cart    |
-|       3        | Customer chooses to apply some promotions                             |
-|       4        | System removes the promotions from the ones available to the customer |
-|       5        | System shows the final price of the cart (with promotions applied)    |
-|       6        | System displays all the available payment methods                     |
-|       7        | Customer procedes to pay with the chosen payment method               |
+| Scenario 10.3  | Customer applies some promotions                                                |
+| :------------: | :------------------------------------------------------------------------------ |
+|  Precondition  | Customer is logged in and is paying for a checked-out cart                      |
+| Post condition | Customer procedes to the chosen payment system                                  |
+|     Step#      | Description                                                                     |
+|       1        | System shows that some promotions are available                                 |
+|       2        | System shows how many loyalty points will be awarded with the cart              |
+|       3        | System shows the final price of the cart                                        |
+|       4        | System shows the various delivery types (normal, express, collect in shop, ...) |
+|       5        | System shows the insurances available on the delivery                           |
+|       6        | Customer chooses a delivery type                                                |
+|       7        | System updates the cart price accordingly                                       |
+|       8        | Customer may select insurances                                                  |
+|       9        | System updates the cart price accordingly                                       |
+|       10       | Customer chooses to apply some promotions                                       |
+|       11       | System removes the promotions from the ones available to the customer           |
+|       12       | System shows the final price of the cart (with promotions applied)              |
+|       13       | System displays all the available payment methods                               |
+|       14       | Customer procedes to pay with the chosen payment method                         |
 
 ##### Scenario 10.4: Customer does not proceed to payment
 
-| Scenario 10.4  | Customer does not proceed to payment                               |
-| :------------: | :----------------------------------------------------------------- |
-|  Precondition  | Customer is logged in and is paying for a checked-out cart         |
-| Post condition | Customer undoes all the preparation of the payment                 |
-|     Step#      | Description                                                        |
-|       1        | Customer goes to check out its cart                                |
-|       2        | System shows how many loyalty points will be awarded with the cart |
-|       3        | System shows the available promotions                              |
-|       4        | Customer aborts the payment                                        |
+| Scenario 10.4  | Customer does not proceed to payment                                            |
+| :------------: | :------------------------------------------------------------------------------ |
+|  Precondition  | Customer is logged in and is paying for a checked-out cart                      |
+| Post condition | Customer undoes all the preparation of the payment                              |
+|     Step#      | Description                                                                     |
+|       1        | System shows the available promotions                                           |
+|       2        | System shows how many loyalty points will be awarded with the cart              |
+|       3        | System shows the final price of the cart                                        |
+|       4        | System shows the various delivery types (normal, express, collect in shop, ...) |
+|       5        | System shows the insurances available on the delivery                           |
+|       6        | Customer chooses a delivery type                                                |
+|       7        | System updates the cart price accordingly                                       |
+|       8        | Customer may select insurances                                                  |
+|       9        | System updates the cart price accordingly                                       |
+|       10       | Customer aborts the checkout                                                    |
 
 ### Use case 11, UC11: Customer pays with chosen payment system
 
