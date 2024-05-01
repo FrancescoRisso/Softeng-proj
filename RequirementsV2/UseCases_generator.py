@@ -91,17 +91,333 @@ def UseCases(type, f):
 
 UCs = [
     UseCase(
+        "Sign up",
+        "Customer",
+        "Customer has no previous account",
+        "",
+        nominal=[
+            Scenario(
+                "Customer successfully creates account",
+                "Customer has no previous account",
+                "Customer has an account",
+                [
+                    "Customer visits the website sign up page",
+                    "Customer fills up the required fields (name, surname, username, password, repeat password)",
+                    "Customer account passes necessary validations",
+                    "Customer account is created",
+                ],
+            )
+        ],
+        variants=[],
+        exceptions=[
+            Scenario(
+                "Username is already in use",
+                "Customer has no previous account",
+                "Customer doesn't have an account",
+                [
+                    "Customer visits the website sign up page",
+                    "Customer fills up the required fields (name, surname, username, password, repeat password)",
+                    "Customer account validation fails due to duplicate username",
+                    "Customer is notified with proper error",
+                ],
+            ),
+            Scenario(
+                "Password and repeat password do not match",
+                "Customer has no previous account",
+                "Customer doesn't have an account",
+                [
+                    "Customer visits the website sign up page",
+                    "Customer fills up the required fields (name, surname, username, password, repeat password)",
+                    "Customer account validation fails due to the two password not matching",
+                    "Customer is notified with proper error",
+                ],
+            ),
+        ],
+    ),
+    UseCase(
+        "Login",
+        "User",
+        "User has an account",
+        "",
+        nominal=[
+            Scenario(
+                "User logs in successfully",
+                "User has an account",
+                "User is logged in",
+                [
+                    "User visits the website sign in page",
+                    "User enters their username & password",
+                    "User credentials is correct",
+                    "User is logged in",
+                ],
+            )
+        ],
+        variants=[],
+        exceptions=[
+            Scenario(
+                "Username not present",
+                "User has an account",
+                "User is not logged in",
+                [
+                    "User visits the website sign in page",
+                    "User enters their password and a wrong username",
+                    "System does not find the username",
+                    "User is notified with proper error",
+                ],
+            ),
+            Scenario(
+                "Wrong password",
+                "User has an account",
+                "User is not logged in",
+                [
+                    "User visits the website sign in page",
+                    "User enters their username and a wrong password",
+                    "System recognises that the password does not match",
+                    "User is notified with proper error",
+                ],
+            ),
+        ],
+    ),
+    UseCase(
+        "Logout",
+        "User",
+        "User has an account and is logged in",
+        "User is no longer logged in",
+        nominal=[
+            Scenario(
+                "User logs out",
+                "User has an account and is logged in",
+                "User is no longer logged in",
+                ["User clicks the logout button", "User is logged out"],
+            )
+        ],
+        variants=[],
+        exceptions=[],
+    ),
+    UseCase(
+        "Manage products",
+        "Manager",
+        "Manager has an account and is logged in",
+        "",
+        nominal=[
+            Scenario(
+                "Manager adds a product",
+                "Manager has an account and is logged in",
+                "A new product is added to the system",
+                [
+                    'Manager visits the "add product" page',
+                    "Manager fills up the required fields",
+                    "The new product is added",
+                ],
+            )
+        ],
+        variants=[
+            Scenario(
+                "Manager deletes a product",
+                "Manager has an account and is logged in",
+                "A product is deleted from the system",
+                [
+                    "Manager browses product lists",
+                    "Manager select a product to delete",
+                    "The product is deleted",
+                ],
+            ),
+            Scenario(
+                "Manager marks a product as sold",
+                "Manager has an account and is logged in",
+                "The product cannot be purchased anymore",
+                [
+                    "Manager browses product lists",
+                    "Manager select a product to mark as sold",
+                    "The product is marked as sold",
+                ],
+            ),
+        ],
+        exceptions=[],
+    ),
+    UseCase(
+        "View cart history",
+        "Customer",
+        "Customer has an account and is logged in",
+        "Customer can view all their previous purchases",
+        nominal=[
+            Scenario(
+                "Customer views the cart history",
+                "Customer has an account and is logged in",
+                "Customer can view all their previous purchases",
+                [
+                    'Customer visits "cart history" page',
+                    "Customer browses among previous carts",
+                ],
+            )
+        ],
+        variants=[],
+        exceptions=[],
+    ),
+    UseCase(
+        "Retrieve products",
+        "Customer",
+        "Customer has an account and is logged in",
+        "",
+        nominal=[
+            Scenario(
+                "Retrieve products by category",
+                "Customer has an account and is logged in",
+                "A list of products in the specified category is returned",
+                [
+                    "Customer filters products by category",
+                    "Customer browses among a list of products in that category",
+                ],
+            )
+        ],
+        variants=[
+            Scenario(
+                "Retrieve products by model",
+                "Customer has an account and is logged in",
+                "A list of products with the specified model is returned",
+                [
+                    "Customer filters products by model",
+                    "Customer browses among a list of products with the specified model",
+                ],
+            ),
+            Scenario(
+                "Retrieve a specific product",
+                "Customer has an account and is logged in",
+                "The specific product is returned",
+                [
+                    "Customer searches for a specific product",
+                    "The product detail is returned",
+                ],
+            ),
+        ],
+        exceptions=[
+            Scenario(
+                "No product matches the filters",
+                "Customer has an account and is logged in",
+                "An error is shown to the customer",
+                [
+                    "Customer applies some filters (category, model and/or product)",
+                    "System cannot find any product that matches all filters",
+                    'System shows an error to the user, saying "no matching products found"',
+                ],
+            )
+        ],
+    ),
+    UseCase(
+        "Add products to the cart",
+        "Customer",
+        "Customer has an account, is logged in, and has retreived some products",
+        "",
+        nominal=[
+            Scenario(
+                "Product can be bought",
+                "Customer has an account, is logged in, and has retreived some products",
+                "Product is added to the cart",
+                [
+                    "Customer chooses a product from the search",
+                    'Customer presses the "add to cart" button',
+                ],
+            )
+        ],
+        variants=[],
+        exceptions=[
+            Scenario(
+                "Product cannot be bought",
+                "Customer has an account, is logged in, and has retreived some products",
+                "Product is not added to the cart, an error is displayed",
+                [
+                    "Customer chooses a product from the search",
+                    'Customer presses the "add to cart" button',
+                    "System checks that the product is not anymore on sale, or it is sold out",
+                    "System shows an error to the customer",
+                ],
+            )
+        ],
+    ),
+    UseCase(
+        "Checkout",
+        "Customer",
+        "Customer has an account, is logged in, and has a cart",
+        "",
+        nominal=[
+            Scenario(
+                "Proceed to payment",
+                "Customer has an account, is logged in, and has a cart",
+                "Customer proceeds to payment",
+                [
+                    "Cart is not paid and has at least a product inside",
+                    'Customer presses the "checkout" button',
+                    "System displays the total cost of the cart",
+                ],
+            )
+        ],
+        variants=[],
+        exceptions=[
+            Scenario(
+                "Cart is already checked out",
+                "Customer has an account, is logged in, and has a cart",
+                "An error is shown",
+                [
+                    "Cart is already paid",
+                    'Customer presses the "checkout" button',
+                    'System displays an error message "cart is already checked out"',
+                ],
+            ),
+            Scenario(
+                "Cart is empty",
+                "Customer has an account, is logged in, and has a cart",
+                "An error is shown",
+                [
+                    "Cart is empty",
+                    'Customer presses the "checkout" button',
+                    'System displays an error message "cart is empty"',
+                ],
+            ),
+        ],
+    ),
+    UseCase(
+        "Customer has finished paying",
+        "Customer",
+        "Customer has an account, is logged in, and has just paid the cart",
+        "",
+        nominal=[
+            Scenario(
+                "Payment was successful",
+                "Customer has an account, is logged in, and has just paid the cart",
+                "A confirmation message is shown",
+                [
+                    "Payment is successful",
+                    "System logs payment date of the cart",
+                    'A "Cart checkout confirmed" message is shown to the customer',
+                ],
+            )
+        ],
+        variants=[],
+        exceptions=[
+            Scenario(
+                "Payment failed",
+                "Customer has an account, is logged in, and has just paid the cart",
+                "An error message is shown",
+                [
+                    "Payment fails",
+                    "System leaves the cart as unpaid",
+                    'A "Cart checkout not confirmed, payment failed" error message is shown to the customer',
+                ],
+            )
+        ],
+    ),
+    # v2
+    UseCase(
         "Customer starts payment",
         "Customer",
-        "Customer is logged in and has a cart with at least a product",
+        "Customer is logged in and is paying for a checked-out cart",
         "",
         nominal=[
             Scenario(
                 "Customer has no promotions",
-                "Customer is logged in and has a cart with at least a product",
+                "Customer is logged in and is paying for a checked-out cart",
                 "Customer procedes to the chosen payment system",
                 [
-                    "Customer goes to check out its cart",
                     "System shows that no promotions are available",
                     "System shows the final price of the cart",
                     "System displays all the available payment methods",
@@ -113,7 +429,7 @@ UCs = [
         exceptions=[
             Scenario(
                 "Customer does not proceed to payment",
-                "Customer is logged in and has a cart with at least a product",
+                "Customer is logged in and is paying for a checked-out cart",
                 "Customer undoes all the preparation of the payment",
                 [
                     "Customer goes to check out its cart",
