@@ -483,12 +483,6 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ![Glossary.png](RequirementsV1%2FGlossary.png)
 
-# System Design
-
-\<describe here system design>
-
-\<must be consistent with Context diagram>
-
 # Deployment Diagram
 
 ![DeploymentDiagram.png](RequirementsV1%2FDeploymentDiagram.png)
