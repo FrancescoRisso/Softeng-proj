@@ -223,9 +223,7 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ## Use case diagram
 
-\<define here UML Use case diagram UCD summarizing all use cases, and their relationships>
-
-\<next describe here each use case in the UCD>
+![Use case diagram](./RequirementsV2/UseCasesDiagramV2.drawio.png)
 
 ### Use case 1, UC1: Sign up
 
@@ -780,9 +778,7 @@ The improved version allows customers to pay for their orders, and to receive th
 
 # Glossary
 
-\<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
-
-\<concepts must be used consistently all over the document, ex in use cases, requirements etc>
+![Glossary](./RequirementsV2/GlossaryV2.drawio.png)
 
 # System Design
 
