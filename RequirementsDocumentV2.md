@@ -206,24 +206,24 @@ The improved version allows customers to pay for their orders, and to receive th
 | NFR4  |   Reliability   | Website uptime should be 99%                                                                                                                                | FR 1, 2, 3                           |
 | NFR5  |   Scalability   | The system should be designed to scale horizontally by adding more servers to handle increased load as the user base grows                                  | FR 1, 2, 3                           |
 | NFR6  |    Security     | User's credentials should be stored with proper encryption                                                                                                  | FR 2.1                               |
-| NFR7  |    Usability    | The user interface should be user-friendly, requiring less than 2 hours training for managers and zero training for customers to navigate and perform tasks | FR 1, 3                              |
+| NFR7  |    Usability    | The user interface should be user-friendly, requiring less than 2 hours training for managers and zero training for customers to navigate and perform tasks | FR 1, 2, 3                           |
 | NFR8  |    Usability    | The application should be accessible to users with disabilities                                                                                             | FR 3                                 |
 | NFR9  | Maintainability | The code should be well-documented                                                                                                                          | FR 1, 2, 3                           |
 | NFR10 | Maintainability | The APIs should use proper versioning                                                                                                                       | FR 1, 2, 3                           |
-| NFR11 |   Efficiency    | Payment confirmation should take less than 1s                                                                                                               | FR 4.4, 4.5, 4.6                     |
+| NFR11 |   Efficiency    | Payment confirmation should take less than 1s                                                                                                               | FR 4.5, 4.6                          |
 | NFR12 |   Efficiency    | Statistics on products should be computed in less than 1s                                                                                                   | FR 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7 |
-| NFR13 |   Efficiency    | FAQ should include the top 90% asked questions                                                                                                             | FR 7.1                               |
+| NFR13 |   Efficiency    | FAQ should include the top 90% asked questions                                                                                                              | FR 7.1                               |
 | NFR14 |   Efficiency    | Only 10% of chatbot customers should be forwarded to live chat/ticketing (all the others must be satisfied with the chatbot)                                | FR 7.2                               |
 | NFR15 |   Efficiency    | Manual help should respond via ticket in at most 1 working day                                                                                              | FR 7.3                               |
 | NFR16 | Maintainability | Adding a new product to the stock should take no longer than the time required to fill all its details                                                      | FR 6                                 |
 | NFR17 |   Portability   | Adding a new payment system or updating the API of an existing one should take no longer than 2 man-weeks                                                   | FR 4                                 |
-| NFR18 |   Reliability   | All services should be operational for at least 95% of the whole website uptime                                                                             | FR 4, 5, 6, 7                        |
+| NFR18 |   Reliability   | All services should be operational for at least 99% of the whole website uptime                                                                             | FR 4, 5, 6, 7                        |
 | NFR19 |   Scalability   | At any time, all services should be able to witstand a sudden increase of 10% of the average number of users                                                | FR 4, 5, 6, 7                        |
 | NFR20 |    Security     | Payment data should be secured according to the current law at any time                                                                                     | FR 4.4, 4.5, 4.6                     |
 | NFR21 |    Security     | Automatic stock reordering should have a maximum, to avoid extremely large orders made by mistake                                                           | FR 6.8, 6.9                          |
 | NFR22 |    Usability    | No learning time for payment methods, if customer has already used them on other websites                                                                   | FR 4.4, 4.5, 4.6                     |
 | NFR23 |    Usability    | No learning time for delivery, if customer has already used them on other websites                                                                          | FR 5                                 |
-| NFR24 |    Usability    | Store owner should be proficient in managing stock after 1 week of usage                                                                                    | FR 6                                 |
+| NFR24 |    Usability    | Manager should be proficient in managing stock after 1 week of usage                                                                                        | FR 6                                 |
 | NFR25 |    Usability    | Customer support should be intuitive, no learning time required to use it                                                                                   | FR 7                                 |
 
 # Use case diagram and use cases
@@ -797,20 +797,20 @@ The improved version allows customers to pay for their orders, and to receive th
 | :--------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |   Precondition   | Customer is logged in                                                                                                                                                                                                                                                                                                         |
 |  Post condition  |                                                                                                                                                                                                                                                                                                                               |
-| Nominal Scenario | [Scenario 14.1: Customer's problem is solved in the FAQ](#scenario-141-customer-s-problem-is-solved-in-the-faq)                                                                                                                                                                                                             |
+| Nominal Scenario | [Scenario 14.1: Customer's problem is solved in the FAQ](#scenario-141-customer-s-problem-is-solved-in-the-faq)                                                                                                                                                                                                               |
 |     Variants     | [Scenario 14.2: Customer's problem is solved by the AI chatbot](#scenario-142-customer-s-problem-is-solved-by-the-ai-chatbot), [Scenario 14.3: Customer wants ticket support](#scenario-143-customer-wants-ticket-support), [Scenario 14.4: Customer wants live chat support](#scenario-144-customer-wants-live-chat-support) |
 |    Exceptions    |                                                                                                                                                                                                                                                                                                                               |
 
 ##### Scenario 14.1: Customer's problem is solved in the FAQ
 
-| Scenario 14.1  | Customer's problem is solved in the FAQ                       |
+| Scenario 14.1  | Customer's problem is solved in the FAQ                        |
 | :------------: | :------------------------------------------------------------- |
 |  Precondition  | Customer is logged in                                          |
-| Post condition | Customer's problem is solved by FAQ                           |
+| Post condition | Customer's problem is solved by FAQ                            |
 |     Step#      | Description                                                    |
 |       1        | Customer wants to know how much time he has for doing a return |
-|       2        | Customer searches within the FAQ                              |
-|       3        | The FAQ contain the answer: 30 days                           |
+|       2        | Customer searches within the FAQ                               |
+|       3        | The FAQ contain the answer: 30 days                            |
 
 ##### Scenario 14.2: Customer's problem is solved by the AI chatbot
 
