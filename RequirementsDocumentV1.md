@@ -91,10 +91,10 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
     - X wants an easy-to-use application that allows them to quickly monitor and edit stock status.
     - X wants to easily manage customer transactions and monitor the store's performance.
 2. Y, Customer
-   - Y is looking for an online shopping experience.
-   - Y wants to be able to easily navigate through products and read detailed descriptions.
-   - Y also wants to search products with different filters such as model and category.
-   - Y wants to view their purchase history.
+    - Y is looking for an online shopping experience.
+    - Y wants to be able to easily navigate through products and read detailed descriptions.
+    - Y also wants to search products with different filters such as model and category.
+    - Y wants to view their purchase history.
 
 # Functional and non functional requirements
 
@@ -139,7 +139,7 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 | NFR4  |            Reliability             | Website uptime should be 99%                                                                                                                                | FR 1, 2, 3 |
 | NFR5  |            Scalability             | The system should be designed to scale horizontally by adding more servers to handle increased load as the user base grows                                  | FR 1, 2, 3 |
 | NFR6  |              Security              | User's credentials should be stored with proper encryption                                                                                                  | FR 2.1     |
-| NFR7  |             Usability              | The user interface should be user-friendly, requiring less than 2 hours training for managers and zero training for customers to navigate and perform tasks | FR 1, 3    |
+| NFR7  |             Usability              | The user interface should be user-friendly, requiring less than 2 hours training for managers and zero training for customers to navigate and perform tasks | FR 1, 2, 3 |
 | NFR8  |             Usability              | The application should be accessible to users with disabilities                                                                                             | FR 3       |
 | NFR9  |          Maintainability           | The code should be well-documented                                                                                                                          | FR 1, 2, 3 |
 | NFR10 |          Maintainability           | The APIs should use proper versioning                                                                                                                       | FR 1, 2, 3 |
