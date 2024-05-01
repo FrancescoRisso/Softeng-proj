@@ -71,7 +71,7 @@ Version: V1 - description of EZElectronics in FUTURE form (as proposed by the te
         -   [Scenario 13.1: Shop owner analyzes statistics about sales](#scenario-131-shop-owner-analyzes-statistics-about-sales)
         -   [Scenario 13.2: Shop owner checks stock and orders products](#scenario-132-shop-owner-checks-stock-and-orders-products)
     -   [Use case 14, UC14: Customer needs support](#use-case-14-uc14-customer-needs-support)
-        -   [Scenario 14.1: Customer's problem is solved in the FAQs](#scenario-141-customer-s-problem-is-solved-in-the-faqs)
+        -   [Scenario 14.1: Customer's problem is solved in the FAQ](#scenario-141-customer-s-problem-is-solved-in-the-faq)
         -   [Scenario 14.2: Customer's problem is solved by the AI chatbot](#scenario-142-customer-s-problem-is-solved-by-the-ai-chatbot)
         -   [Scenario 14.3: Customer wants ticket support](#scenario-143-customer-wants-ticket-support)
         -   [Scenario 14.4: Customer wants live chat support](#scenario-144-customer-wants-live-chat-support)
@@ -212,7 +212,7 @@ The improved version allows customers to pay for their orders, and to receive th
 | NFR10 | Maintainability | The APIs should use proper versioning                                                                                                                       | FR 1, 2, 3                           |
 | NFR11 |   Efficiency    | Payment confirmation should take less than 1s                                                                                                               | FR 4.4, 4.5, 4.6                     |
 | NFR12 |   Efficiency    | Statistics on products should be computed in less than 1s                                                                                                   | FR 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7 |
-| NFR13 |   Efficiency    | FAQs should include the top 90% asked questions                                                                                                             | FR 7.1                               |
+| NFR13 |   Efficiency    | FAQ should include the top 90% asked questions                                                                                                             | FR 7.1                               |
 | NFR14 |   Efficiency    | Only 10% of chatbot customers should be forwarded to live chat/ticketing (all the others must be satisfied with the chatbot)                                | FR 7.2                               |
 | NFR15 |   Efficiency    | Manual help should respond via ticket in at most 1 working day                                                                                              | FR 7.3                               |
 | NFR16 | Maintainability | Adding a new product to the stock should take no longer than the time required to fill all its details                                                      | FR 6                                 |
@@ -797,20 +797,20 @@ The improved version allows customers to pay for their orders, and to receive th
 | :--------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |   Precondition   | Customer is logged in                                                                                                                                                                                                                                                                                                         |
 |  Post condition  |                                                                                                                                                                                                                                                                                                                               |
-| Nominal Scenario | [Scenario 14.1: Customer's problem is solved in the FAQs](#scenario-141-customer-s-problem-is-solved-in-the-faqs)                                                                                                                                                                                                             |
+| Nominal Scenario | [Scenario 14.1: Customer's problem is solved in the FAQ](#scenario-141-customer-s-problem-is-solved-in-the-faq)                                                                                                                                                                                                             |
 |     Variants     | [Scenario 14.2: Customer's problem is solved by the AI chatbot](#scenario-142-customer-s-problem-is-solved-by-the-ai-chatbot), [Scenario 14.3: Customer wants ticket support](#scenario-143-customer-wants-ticket-support), [Scenario 14.4: Customer wants live chat support](#scenario-144-customer-wants-live-chat-support) |
 |    Exceptions    |                                                                                                                                                                                                                                                                                                                               |
 
-##### Scenario 14.1: Customer's problem is solved in the FAQs
+##### Scenario 14.1: Customer's problem is solved in the FAQ
 
-| Scenario 14.1  | Customer's problem is solved in the FAQs                       |
+| Scenario 14.1  | Customer's problem is solved in the FAQ                       |
 | :------------: | :------------------------------------------------------------- |
 |  Precondition  | Customer is logged in                                          |
-| Post condition | Customer's problem is solved by FAQs                           |
+| Post condition | Customer's problem is solved by FAQ                           |
 |     Step#      | Description                                                    |
 |       1        | Customer wants to know how much time he has for doing a return |
-|       2        | Customer searches within the FAQs                              |
-|       3        | The FAQs contain the answer: 30 days                           |
+|       2        | Customer searches within the FAQ                              |
+|       3        | The FAQ contain the answer: 30 days                           |
 
 ##### Scenario 14.2: Customer's problem is solved by the AI chatbot
 

@@ -632,13 +632,13 @@ UCs = [
         "",
         nominal=[
             Scenario(
-                "Customer's problem is solved in the FAQs",
+                "Customer's problem is solved in the FAQ",
                 "Customer is logged in",
-                "Customer's problem is solved by FAQs",
+                "Customer's problem is solved by FAQ",
                 [
                     "Customer wants to know how much time he has for doing a return",
-                    "Customer searches within the FAQs",
-                    "The FAQs contain the answer: 30 days",
+                    "Customer searches within the FAQ",
+                    "The FAQ contain the answer: 30 days",
                 ],
             )
         ],
