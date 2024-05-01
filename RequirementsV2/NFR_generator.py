@@ -66,7 +66,7 @@ NFRs = [
     ),
     NFR(
         "Scalability",
-        "At any time, all services should be able to witstand a sudden increase of 10% of the average number of customers",
+        "At any time, all services should be able to witstand a sudden increase of 10% of the average number of users",
         [(1,), (2,), (3,), (4,)],
     ),
     NFR(

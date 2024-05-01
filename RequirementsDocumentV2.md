@@ -218,7 +218,7 @@ The improved version allows customers to pay for their orders, and to receive th
 | NFR16 | Maintainability | Adding a new product to the stock should take no longer than the time required to fill all its details                                                      | FR 6                                 |
 | NFR17 |   Portability   | Adding a new payment system or updating the API of an existing one should take no longer than 2 man-weeks                                                   | FR 4                                 |
 | NFR18 |   Reliability   | All services should be operational for at least 95% of the whole website uptime                                                                             | FR 4, 5, 6, 7                        |
-| NFR19 |   Scalability   | At any time, all services should be able to witstand a sudden increase of 10% of the average number of customers                                            | FR 4, 5, 6, 7                        |
+| NFR19 |   Scalability   | At any time, all services should be able to witstand a sudden increase of 10% of the average number of users                                                | FR 4, 5, 6, 7                        |
 | NFR20 |    Security     | Payment data should be secured according to the current law at any time                                                                                     | FR 4.4, 4.5, 4.6                     |
 | NFR21 |    Security     | Automatic stock reordering should have a maximum, to avoid extremely large orders made by mistake                                                           | FR 6.8, 6.9                          |
 | NFR22 |    Usability    | No learning time for payment methods, if customer has already used them on other websites                                                                   | FR 4.4, 4.5, 4.6                     |
@@ -422,9 +422,9 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ### Use case 6, UC6: Retrieve products
 
-| Actors involved  | Customer                                                                                                                                                                   |
+| Actors involved  | User                                                                                                                                                                       |
 | :--------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   Precondition   | Customer has an account and is logged in                                                                                                                                   |
+|   Precondition   | User has an account and is logged in                                                                                                                                       |
 |  Post condition  |                                                                                                                                                                            |
 | Nominal Scenario | [Scenario 6.1: Retrieve products by category](#scenario-61-retrieve-products-by-category)                                                                                  |
 |     Variants     | [Scenario 6.2: Retrieve products by model](#scenario-62-retrieve-products-by-model), [Scenario 6.3: Retrieve a specific product](#scenario-63-retrieve-a-specific-product) |
@@ -432,42 +432,42 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ##### Scenario 6.1: Retrieve products by category
 
-|  Scenario 6.1  | Retrieve products by category                              |
-| :------------: | :--------------------------------------------------------- |
-|  Precondition  | Customer has an account and is logged in                   |
-| Post condition | A list of products in the specified category is returned   |
-|     Step#      | Description                                                |
-|       1        | Customer filters products by category                      |
-|       2        | Customer browses among a list of products in that category |
+|  Scenario 6.1  | Retrieve products by category                            |
+| :------------: | :------------------------------------------------------- |
+|  Precondition  | User has an account and is logged in                     |
+| Post condition | A list of products in the specified category is returned |
+|     Step#      | Description                                              |
+|       1        | User filters products by category                        |
+|       2        | User browses among a list of products in that category   |
 
 ##### Scenario 6.2: Retrieve products by model
 
-|  Scenario 6.2  | Retrieve products by model                                         |
-| :------------: | :----------------------------------------------------------------- |
-|  Precondition  | Customer has an account and is logged in                           |
-| Post condition | A list of products with the specified model is returned            |
-|     Step#      | Description                                                        |
-|       1        | Customer filters products by model                                 |
-|       2        | Customer browses among a list of products with the specified model |
+|  Scenario 6.2  | Retrieve products by model                                     |
+| :------------: | :------------------------------------------------------------- |
+|  Precondition  | User has an account and is logged in                           |
+| Post condition | A list of products with the specified model is returned        |
+|     Step#      | Description                                                    |
+|       1        | User filters products by model                                 |
+|       2        | User browses among a list of products with the specified model |
 
 ##### Scenario 6.3: Retrieve a specific product
 
-|  Scenario 6.3  | Retrieve a specific product              |
-| :------------: | :--------------------------------------- |
-|  Precondition  | Customer has an account and is logged in |
-| Post condition | The specific product is returned         |
-|     Step#      | Description                              |
-|       1        | Customer searches for a specific product |
-|       2        | The product detail is returned           |
+|  Scenario 6.3  | Retrieve a specific product          |
+| :------------: | :----------------------------------- |
+|  Precondition  | User has an account and is logged in |
+| Post condition | The specific product is returned     |
+|     Step#      | Description                          |
+|       1        | User searches for a specific product |
+|       2        | The product detail is returned       |
 
 ##### Scenario 6.4: No product matches the filters
 
 |  Scenario 6.4  | No product matches the filters                                         |
 | :------------: | :--------------------------------------------------------------------- |
-|  Precondition  | Customer has an account and is logged in                               |
-| Post condition | An error is shown to the customer                                      |
+|  Precondition  | User has an account and is logged in                                   |
+| Post condition | An error is shown to the user                                          |
 |     Step#      | Description                                                            |
-|       1        | Customer applies some filters (category, model and/or product)         |
+|       1        | User applies some filters (category, model and/or product)             |
 |       2        | System cannot find any product that matches all filters                |
 |       3        | System shows an error to the user, saying "no matching products found" |
 

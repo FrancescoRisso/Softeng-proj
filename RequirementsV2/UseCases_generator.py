@@ -269,36 +269,36 @@ UCs = [
     ),
     UseCase(
         "Retrieve products",
-        "Customer",
-        "Customer has an account and is logged in",
+        "User",
+        "User has an account and is logged in",
         "",
         nominal=[
             Scenario(
                 "Retrieve products by category",
-                "Customer has an account and is logged in",
+                "User has an account and is logged in",
                 "A list of products in the specified category is returned",
                 [
-                    "Customer filters products by category",
-                    "Customer browses among a list of products in that category",
+                    "User filters products by category",
+                    "User browses among a list of products in that category",
                 ],
             )
         ],
         variants=[
             Scenario(
                 "Retrieve products by model",
-                "Customer has an account and is logged in",
+                "User has an account and is logged in",
                 "A list of products with the specified model is returned",
                 [
-                    "Customer filters products by model",
-                    "Customer browses among a list of products with the specified model",
+                    "User filters products by model",
+                    "User browses among a list of products with the specified model",
                 ],
             ),
             Scenario(
                 "Retrieve a specific product",
-                "Customer has an account and is logged in",
+                "User has an account and is logged in",
                 "The specific product is returned",
                 [
-                    "Customer searches for a specific product",
+                    "User searches for a specific product",
                     "The product detail is returned",
                 ],
             ),
@@ -306,10 +306,10 @@ UCs = [
         exceptions=[
             Scenario(
                 "No product matches the filters",
-                "Customer has an account and is logged in",
-                "An error is shown to the customer",
+                "User has an account and is logged in",
+                "An error is shown to the user",
                 [
-                    "Customer applies some filters (category, model and/or product)",
+                    "User applies some filters (category, model and/or product)",
                     "System cannot find any product that matches all filters",
                     'System shows an error to the user, saying "no matching products found"',
                 ],
