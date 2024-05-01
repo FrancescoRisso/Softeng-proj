@@ -782,4 +782,4 @@ The improved version allows customers to pay for their orders, and to receive th
 
 # Deployment Diagram
 
-\<describe here deployment diagram >
+![Deployment diagram](./RequirementsV2/DeploymentDiagram.png)
