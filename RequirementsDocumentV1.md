@@ -63,11 +63,11 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 # Stakeholders
 
-| Stakeholder name |                             Description                              |
-| :--------------: | :------------------------------------------------------------------: |
-|     Customer     |  The person who interacts with the website in order to order items   |
-|     Manager      |    The person who manages the website products, stocks and orders    |
-|   Store owner    |               The person who owns an electronic store                |
+| Stakeholder name | Description                                                          |
+| :--------------: | :------------------------------------------------------------------- |
+|     Customer     | The person who interacts with the website in order to order items    |
+|     Manager      | The person who manages the website products, stocks and orders       |
+|   Store owner    | The person who owns an electronic store                              |
 |    Developer     | The person who develops features, maintains the website and fix bugs |
 
 # Context Diagram and interfaces
@@ -96,49 +96,49 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 ## Functional Requirements
 
-|  ID   |                 Description                  |
-| :---: | :------------------------------------------: |
-|  FR1  |               Manage products                |
-| FR1.1 |                Add a product                 |
-| FR1.2 |               Delete a product               |
-| FR1.3 |          Retrieve specific product           |
-| FR1.4 |            Retrieve all products             |
-| FR1.5 |   Retrieve products of a specific category   |
-| FR1.6 |    Retrieve products of a specific model     |
-| FR1.7 |      Increase products in the inventory      |
-| FR1.8 |      Decrease products in the inventory      |
-| FR1.9 |             Delete all products              |
-|  FR2  |            Manage user's account             |
-| FR2.1 |         Create a user for each role          |
-| FR2.2 |         Delete a user for each role          |
-| FR2.3 | Retrieve specific user information (session) |
-| FR2.4 |              Retrieve all users              |
-| FR2.5 |      Retrieve users of a specific role       |
-| FR2.6 |                Perform login                 |
-| FR2.7 |                Perform logout                |
-| FR2.8 |               Delete all users               |
-|  FR3  |              Manage user's cart              |
-| FR3.1 |          Add product to user's cart          |
-| FR3.2 |       Remove product from user's cart        |
-| FR3.3 |   Retrieve history for all purchased carts   |
-| FR3.4 |    Compute cart cost and perform checkout    |
-| FR3.5 |        Retrieve current cart details         |
-| FR3.6 |               Delete all carts               |
+| ID                                         | Description                                  |
+| ------------------------------------------ | -------------------------------------------- |
+| FR1                                        | Manage products                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.1 | Add a product                                |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.2 | Delete a product                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.3 | Retrieve specific product                    |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.4 | Retrieve all products                        |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.5 | Retrieve products of a specific category     |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.6 | Retrieve products of a specific model        |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.7 | Increase products in the inventory           |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.8 | Decrease products in the inventory           |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR1.9 | Delete all products                          |
+| FR2                                        | Manage user's account                        |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.1 | Create a user for each role                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.2 | Delete a user for each role                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.3 | Retrieve specific user information (session) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.4 | Retrieve all users                           |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.5 | Retrieve users of a specific role            |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.6 | Perform login                                |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.7 | Perform logout                               |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR2.8 | Delete all users                             |
+| FR3                                        | Manage user's cart                           |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.1 | Add product to user's cart                   |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.2 | Remove product from user's cart              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.3 | Retrieve history for all purchased carts     |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.4 | Compute cart cost and perform checkout       |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.5 | Retrieve current cart details                |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR3.6 | Delete all carts                             |
 
 ## Non Functional Requirements
 
-|  ID   | Type (efficiency, reliability, ..) |                                                                         Description                                                                         | Refers to  |
-| :---: | :--------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------: |
-| NFR1  |             Efficiency             |                                                Requests should not take than more than 1 second to complete                                                 | FR 1, 2, 3 |
-| NFR2  |             Efficiency             |                                    The percentage of errors for API calls should not exceed 0.5% over a span of one week                                    | FR 1, 2, 3 |
-| NFR3  |            Portability             |                       The web-based interface should be compatible with popular web browsers such as Chrome, Safari, Mozilla and Edge                       | FR 1, 2, 3 |
-| NFR4  |            Reliability             |                                                                Website uptime should be 99%                                                                 | FR 1, 2, 3 |
-| NFR5  |            Scalability             |                 The system should be designed to scale horizontally by adding more servers to handle increased load as the user base grows                  | FR 1, 2, 3 |
-| NFR6  |              Security              |                                                 User's credentials should be stored with proper encryption                                                  |   FR 2.1   |
-| NFR7  |             Usability              | The user interface should be user-friendly, requiring less than 2 hours training for managers and zero training for customers to navigate and perform tasks |  FR 1, 3   |
-| NFR8  |             Usability              |                                               The application should be accessible to users with disabilities                                               |    FR 3    |
-| NFR9  |          Maintainability           |                                                             The code should be well-documented                                                              | FR 1, 2, 3 |
-| NFR10 |          Maintainability           |                                                            The APIs should use proper versioning                                                            | FR 1, 2, 3 |
+|  ID   | Type (efficiency, reliability, ..) | Description                                                                                                                                                 | Refers to  |
+| :---: | :--------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| NFR1  |             Efficiency             | Requests should not take than more than 1 second to complete                                                                                                | FR 1, 2, 3 |
+| NFR2  |             Efficiency             | The percentage of errors for API calls should not exceed 0.5% over a span of one week                                                                       | FR 1, 2, 3 |
+| NFR3  |            Portability             | The web-based interface should be compatible with popular web browsers such as Chrome, Safari, Mozilla and Edge                                             | FR 1, 2, 3 |
+| NFR4  |            Reliability             | Website uptime should be 99%                                                                                                                                | FR 1, 2, 3 |
+| NFR5  |            Scalability             | The system should be designed to scale horizontally by adding more servers to handle increased load as the user base grows                                  | FR 1, 2, 3 |
+| NFR6  |              Security              | User's credentials should be stored with proper encryption                                                                                                  | FR 2.1     |
+| NFR7  |             Usability              | The user interface should be user-friendly, requiring less than 2 hours training for managers and zero training for customers to navigate and perform tasks | FR 1, 3    |
+| NFR8  |             Usability              | The application should be accessible to users with disabilities                                                                                             | FR 3       |
+| NFR9  |          Maintainability           | The code should be well-documented                                                                                                                          | FR 1, 2, 3 |
+| NFR10 |          Maintainability           | The APIs should use proper versioning                                                                                                                       | FR 1, 2, 3 |
 
 # Use case diagram and use cases
 
