@@ -86,11 +86,15 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 # Stories and personas
 
-\<A Persona is a realistic impersonation of an actor. Define here a few personas and describe in plain text how a persona interacts with the system>
-
-\<Persona is-an-instance-of actor>
-
-\<stories will be formalized later as scenarios in use cases>
+1. X, Store Manager
+    - X is accountable for managing inventory by adding or removing products.
+    - X wants an easy-to-use application that allows them to quickly monitor and edit stock status.
+    - X wants to easily manage customer transactions and monitor the store's performance.
+2. Y, Customer
+   - Y is looking for an online shopping experience.
+   - Y wants to be able to easily navigate through products and read detailed descriptions.
+   - Y also wants to search products with different filters such as model and category.
+   - Y wants to view their purchase history.
 
 # Functional and non functional requirements
 
