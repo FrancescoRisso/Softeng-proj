@@ -86,7 +86,7 @@ NFRs = [
     ),
     NFR(
         "Efficiency",
-        "Only 10% of chatbot customers should be forwarded to live chat/ticketing (all the others must be happy)",
+        "Only 10% of chatbot customers should be forwarded to live chat/ticketing (all the others must be satisfied with the chatbot)",
         [(4, 2)],
     ),
     NFR(
@@ -111,7 +111,7 @@ NFRs = [
     ),
     NFR(
         "Security",
-        "Automatic stck reordering should have a maximum, to avoid extremely large orders made by mistake",
+        "Automatic stock reordering should have a maximum, to avoid extremely large orders made by mistake",
         [(3, 8), (3, 9)],
     ),
 ]
