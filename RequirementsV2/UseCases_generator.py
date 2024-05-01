@@ -99,7 +99,7 @@ UCs = [
             Scenario(
                 "Customer successfully creates account",
                 "Customer has no previous account",
-                "Customer has an account",
+                "Customer has an account, then inserts the delivery and billing information",
                 [
                     "Customer visits the website sign up page",
                     "Customer fills up the required fields (name, surname, username, password, repeat password)",
@@ -147,12 +147,25 @@ UCs = [
                 [
                     "User visits the website sign in page",
                     "User enters their username & password",
-                    "User credentials is correct",
+                    "User credentials are correct",
                     "User is logged in",
                 ],
             )
         ],
-        variants=[],
+        variants=[
+            Scenario(
+                "Customer has not entered delivery address and billing information",
+                "Customer has an account",
+                "Customer redirected to insert delivery address and billing information",
+                [
+                    "Customer visits the website sign in page",
+                    "Customer enters their username & password",
+                    "Customer credentials are correct",
+                    "Customer has not entered yet delivery address and billing information",
+                    "Customer is redirected to the delivery address and billing page",
+                ],
+            )
+        ],
         exceptions=[
             Scenario(
                 "Username not present",
@@ -644,6 +657,59 @@ UCs = [
             ),
         ],
         exceptions=[],
+    ),
+    UseCase(
+        "Insert delivery address and billing information",
+        "Customer",
+        "Customer has an account and is logged in",
+        "",
+        nominal=[
+            Scenario(
+                "Delivery address and billing information inserted correctly",
+                "Customer has an account and is logged in",
+                "Customer has finished the registration phase",
+                [
+                    "Customer inserts the billing information",
+                    "Customer inserts the delivery address",
+                    "Customer presses the confirmation button",
+                    "System records the customer's data",
+                    "Customer is redirected to the website's main page",
+                ],
+            )
+        ],
+        variants=[
+            Scenario(
+                "Logout without inserting delivery address and billing information",
+                "Customer has an account and is logged in",
+                "Customer is logged out",
+                [
+                    "Customer logs out",
+                    "System records that delivery address and billing information are not set",
+                ],
+            )
+        ],
+        exceptions=[
+            Scenario(
+                "Delivery address missing",
+                "Customer has an account and is logged in",
+                "System displays an error message",
+                [
+                    "Customer inserts the billing information",
+                    "Customer presses the confirmation button",
+                    'System shows a "Missing delivery address" error',
+                ],
+            ),
+            Scenario(
+                "Billing information missing",
+                "Customer has an account and is logged in",
+                "System displays an error message",
+                [
+                    "Customer inserts the delivery address",
+                    "Customer presses the confirmation button",
+                    'System shows a "Missing billing information" error',
+                ],
+            ),
+        ],
     ),
 ]
 

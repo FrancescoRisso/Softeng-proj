@@ -28,8 +28,9 @@ Version: V1 - description of EZElectronics in FUTURE form (as proposed by the te
         -   [Scenario 1.3: Password and repeat password do not match](#scenario-13-password-and-repeat-password-do-not-match)
     -   [Use case 2, UC2: Login](#use-case-2-uc2-login)
         -   [Scenario 2.1: User logs in successfully](#scenario-21-user-logs-in-successfully)
-        -   [Scenario 2.2: Username not present](#scenario-22-username-not-present)
-        -   [Scenario 2.3: Wrong password](#scenario-23-wrong-password)
+        -   [Scenario 2.2: Customer has not entered delivery address and billing information](#scenario-22-customer-has-not-entered-delivery-address-and-billing-information)
+        -   [Scenario 2.3: Username not present](#scenario-23-username-not-present)
+        -   [Scenario 2.4: Wrong password](#scenario-24-wrong-password)
     -   [Use case 3, UC3: Logout](#use-case-3-uc3-logout)
         -   [Scenario 3.1: User logs out](#scenario-31-user-logs-out)
     -   [Use case 4, UC4: Manage products](#use-case-4-uc4-manage-products)
@@ -74,6 +75,11 @@ Version: V1 - description of EZElectronics in FUTURE form (as proposed by the te
         -   [Scenario 14.2: Customer's problem is solved by the AI chatbot](#scenario-142-customer-s-problem-is-solved-by-the-ai-chatbot)
         -   [Scenario 14.3: Customer wants ticket support](#scenario-143-customer-wants-ticket-support)
         -   [Scenario 14.4: Customer wants live chat support](#scenario-144-customer-wants-live-chat-support)
+    -   [Use case 15, UC15: Insert delivery address and billing information](#use-case-15-uc15-insert-delivery-address-and-billing-information)
+        -   [Scenario 15.1: Delivery address and billing information inserted correctly](#scenario-151-delivery-address-and-billing-information-inserted-correctly)
+        -   [Scenario 15.2: Logout without inserting delivery address and billing information](#scenario-152-logout-without-inserting-delivery-address-and-billing-information)
+        -   [Scenario 15.3: Delivery address missing](#scenario-153-delivery-address-missing)
+        -   [Scenario 15.4: Billing information missing](#scenario-154-billing-information-missing)
 -   [Glossary](#glossary)
 -   [System Design](#system-design)
 -   [Deployment Diagram](#deployment-diagram)
@@ -241,7 +247,7 @@ The improved version allows customers to pay for their orders, and to receive th
 |  Scenario 1.1  | Customer successfully creates account                                                      |
 | :------------: | :----------------------------------------------------------------------------------------- |
 |  Precondition  | Customer has no previous account                                                           |
-| Post condition | Customer has an account                                                                    |
+| Post condition | Customer has an account, then inserts the delivery and billing information                 |
 |     Step#      | Description                                                                                |
 |       1        | Customer visits the website sign up page                                                   |
 |       2        | Customer fills up the required fields (name, surname, username, password, repeat password) |
@@ -274,13 +280,13 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ### Use case 2, UC2: Login
 
-| Actors involved  | User                                                                                                                                 |
-| :--------------: | :----------------------------------------------------------------------------------------------------------------------------------- |
-|   Precondition   | User has an account                                                                                                                  |
-|  Post condition  |                                                                                                                                      |
-| Nominal Scenario | [Scenario 2.1: User logs in successfully](#scenario-21-user-logs-in-successfully)                                                    |
-|     Variants     |                                                                                                                                      |
-|    Exceptions    | [Scenario 2.2: Username not present](#scenario-22-username-not-present), [Scenario 2.3: Wrong password](#scenario-23-wrong-password) |
+| Actors involved  | User                                                                                                                                                              |
+| :--------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   Precondition   | User has an account                                                                                                                                               |
+|  Post condition  |                                                                                                                                                                   |
+| Nominal Scenario | [Scenario 2.1: User logs in successfully](#scenario-21-user-logs-in-successfully)                                                                                 |
+|     Variants     | [Scenario 2.2: Customer has not entered delivery address and billing information](#scenario-22-customer-has-not-entered-delivery-address-and-billing-information) |
+|    Exceptions    | [Scenario 2.3: Username not present](#scenario-23-username-not-present), [Scenario 2.4: Wrong password](#scenario-24-wrong-password)                              |
 
 ##### Scenario 2.1: User logs in successfully
 
@@ -291,12 +297,25 @@ The improved version allows customers to pay for their orders, and to receive th
 |     Step#      | Description                           |
 |       1        | User visits the website sign in page  |
 |       2        | User enters their username & password |
-|       3        | User credentials is correct           |
+|       3        | User credentials are correct          |
 |       4        | User is logged in                     |
 
-##### Scenario 2.2: Username not present
+##### Scenario 2.2: Customer has not entered delivery address and billing information
 
-|  Scenario 2.2  | Username not present                            |
+|  Scenario 2.2  | Customer has not entered delivery address and billing information      |
+| :------------: | :--------------------------------------------------------------------- |
+|  Precondition  | Customer has an account                                                |
+| Post condition | Customer redirected to insert delivery address and billing information |
+|     Step#      | Description                                                            |
+|       1        | Customer visits the website sign in page                               |
+|       2        | Customer enters their username & password                              |
+|       3        | Customer credentials are correct                                       |
+|       4        | Customer has not entered yet delivery address and billing information  |
+|       5        | Customer is redirected to the delivery address and billing page        |
+
+##### Scenario 2.3: Username not present
+
+|  Scenario 2.3  | Username not present                            |
 | :------------: | :---------------------------------------------- |
 |  Precondition  | User has an account                             |
 | Post condition | User is not logged in                           |
@@ -306,9 +325,9 @@ The improved version allows customers to pay for their orders, and to receive th
 |       3        | System does not find the username               |
 |       4        | User is notified with proper error              |
 
-##### Scenario 2.3: Wrong password
+##### Scenario 2.4: Wrong password
 
-|  Scenario 2.3  | Wrong password                                     |
+|  Scenario 2.4  | Wrong password                                     |
 | :------------: | :------------------------------------------------- |
 |  Precondition  | User has an account                                |
 | Post condition | User is not logged in                              |
@@ -807,6 +826,61 @@ The improved version allows customers to pay for their orders, and to receive th
 |       4        | AI chatbot proposes to either open a ticket, or request a live chat      |
 |       5        | Customer opens live chat, attaching pictures of the faulty product       |
 |       6        | Shop owner replies to the customer instructing how to return the product |
+
+### Use case 15, UC15: Insert delivery address and billing information
+
+| Actors involved  | Customer                                                                                                                                                                   |
+| :--------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   Precondition   | Customer has an account and is logged in                                                                                                                                   |
+|  Post condition  |                                                                                                                                                                            |
+| Nominal Scenario | [Scenario 15.1: Delivery address and billing information inserted correctly](#scenario-151-delivery-address-and-billing-information-inserted-correctly)                    |
+|     Variants     | [Scenario 15.2: Logout without inserting delivery address and billing information](#scenario-152-logout-without-inserting-delivery-address-and-billing-information)        |
+|    Exceptions    | [Scenario 15.3: Delivery address missing](#scenario-153-delivery-address-missing), [Scenario 15.4: Billing information missing](#scenario-154-billing-information-missing) |
+
+##### Scenario 15.1: Delivery address and billing information inserted correctly
+
+| Scenario 15.1  | Delivery address and billing information inserted correctly |
+| :------------: | :---------------------------------------------------------- |
+|  Precondition  | Customer has an account and is logged in                    |
+| Post condition | Customer has finished the registration phase                |
+|     Step#      | Description                                                 |
+|       1        | Customer inserts the billing information                    |
+|       2        | Customer inserts the delivery address                       |
+|       3        | Customer presses the confirmation button                    |
+|       4        | System records the customer's data                          |
+|       5        | Customer is redirected to the website's main page           |
+
+##### Scenario 15.2: Logout without inserting delivery address and billing information
+
+| Scenario 15.2  | Logout without inserting delivery address and billing information        |
+| :------------: | :----------------------------------------------------------------------- |
+|  Precondition  | Customer has an account and is logged in                                 |
+| Post condition | Customer is logged out                                                   |
+|     Step#      | Description                                                              |
+|       1        | Customer logs out                                                        |
+|       2        | System records that delivery address and billing information are not set |
+
+##### Scenario 15.3: Delivery address missing
+
+| Scenario 15.3  | Delivery address missing                        |
+| :------------: | :---------------------------------------------- |
+|  Precondition  | Customer has an account and is logged in        |
+| Post condition | System displays an error message                |
+|     Step#      | Description                                     |
+|       1        | Customer inserts the billing information        |
+|       2        | Customer presses the confirmation button        |
+|       3        | System shows a "Missing delivery address" error |
+
+##### Scenario 15.4: Billing information missing
+
+| Scenario 15.4  | Billing information missing                        |
+| :------------: | :------------------------------------------------- |
+|  Precondition  | Customer has an account and is logged in           |
+| Post condition | System displays an error message                   |
+|     Step#      | Description                                        |
+|       1        | Customer inserts the delivery address              |
+|       2        | Customer presses the confirmation button           |
+|       3        | System shows a "Missing billing information" error |
 
 # Glossary
 
