@@ -84,12 +84,12 @@ The improved version allows customers to pay for their orders, and to receive th
 
 # Stakeholders
 
-| Stakeholder name |                                           Description                                           |
-| :--------------: | :---------------------------------------------------------------------------------------------: |
-|     Customer     |                The person who interacts with the website in order to order items                |
-|     Manager      |                 The person who manages the website products, stocks and orders                  |
-|    Developer     |              The person who develops features, maintains the website and fix bugs               |
-|   Store owner    |                             The person who owns an electronic store                             |
+| Stakeholder name | Description                                                                                     |
+| :--------------: | :---------------------------------------------------------------------------------------------- |
+|     Customer     | The person who interacts with the website in order to order items                               |
+|     Manager      | The person who manages the website products, stocks and orders                                  |
+|    Developer     | The person who develops features, maintains the website and fix bugs                            |
+|   Store owner    | The person who owns an electronic store                                                         |
 |  Payment system  | The system that allows customers to pay online, and allows the payment to reach the store owner |
 | Shipment company | Collects the customers' orders from the shop, and delievers them to the address of the customer |
 
