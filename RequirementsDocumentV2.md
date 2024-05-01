@@ -780,12 +780,6 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ![Glossary](./RequirementsV2/GlossaryV2.drawio.png)
 
-# System Design
-
-\<describe here system design>
-
-\<must be consistent with Context diagram>
-
 # Deployment Diagram
 
 \<describe here deployment diagram >
