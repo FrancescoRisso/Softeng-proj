@@ -154,12 +154,11 @@ The improved version allows customers to pay for their orders, and to receive th
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.1  | Start payment                                                               |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.2  | Apply promotions/rewards based on customer profile                          |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.3  | Display total value of the cart to the customer                             |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.4  | Provide options for split payment (in multiple times, or cash+card, etc.)   |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.5  | Handle cash payment                                                         |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.6  | Handle card payment                                                         |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.7  | Handle PayPal payment                                                       |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.8  | Display fidelity points gained to customer                                  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.9  | End payment                                                                 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.4  | Handle cash payment                                                         |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.5  | Handle card payment                                                         |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.6  | Handle PayPal payment                                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.7  | Display fidelity points gained to customer                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR4.8  | End payment                                                                 |
 | FR5                                         | Handle delivery                                                             |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.1  | Enter delivery address and customer info                                    |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FR5.2  | Enter billing address                                                       |
@@ -205,7 +204,7 @@ The improved version allows customers to pay for their orders, and to receive th
 | NFR8  |    Usability    | The application should be accessible to users with disabilities                                                                                             | FR 3                                 |
 | NFR9  | Maintainability | The code should be well-documented                                                                                                                          | FR 1, 2, 3                           |
 | NFR10 | Maintainability | The APIs should use proper versioning                                                                                                                       | FR 1, 2, 3                           |
-| NFR11 |   Efficiency    | Payment confirmation should take less than 1s                                                                                                               | FR 4.5, 4.6, 4.7                     |
+| NFR11 |   Efficiency    | Payment confirmation should take less than 1s                                                                                                               | FR 4.4, 4.5, 4.6                     |
 | NFR12 |   Efficiency    | Statistics on products should be computed in less than 1s                                                                                                   | FR 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7 |
 | NFR13 |   Efficiency    | FAQs should include the top 90% asked questions                                                                                                             | FR 7.1                               |
 | NFR14 |   Efficiency    | Only 10% of chatbot customers should be forwarded to live chat/ticketing (all the others must be satisfied with the chatbot)                                | FR 7.2                               |
@@ -214,9 +213,9 @@ The improved version allows customers to pay for their orders, and to receive th
 | NFR17 |   Portability   | Adding a new payment system or updating the API of an existing one should take no longer than 2 man-weeks                                                   | FR 4                                 |
 | NFR18 |   Reliability   | All services should be operational for at least 95% of the whole website uptime                                                                             | FR 4, 5, 6, 7                        |
 | NFR19 |   Scalability   | At any time, all services should be able to witstand a sudden increase of 10% of the average number of customers                                            | FR 4, 5, 6, 7                        |
-| NFR20 |    Security     | Payment data should be secured according to the current law at any time                                                                                     | FR 4.5, 4.6, 4.7                     |
+| NFR20 |    Security     | Payment data should be secured according to the current law at any time                                                                                     | FR 4.4, 4.5, 4.6                     |
 | NFR21 |    Security     | Automatic stock reordering should have a maximum, to avoid extremely large orders made by mistake                                                           | FR 6.8, 6.9                          |
-| NFR22 |    Usability    | No learning time for payment methods, if customer has already used them on other websites                                                                   | FR 4.4, 4.5, 4.6, 4.7                |
+| NFR22 |    Usability    | No learning time for payment methods, if customer has already used them on other websites                                                                   | FR 4.4, 4.5, 4.6                     |
 | NFR23 |    Usability    | No learning time for delivery, if customer has already used them on other websites                                                                          | FR 5                                 |
 | NFR24 |    Usability    | Store owner should be proficient in managing stock after 1 week of usage                                                                                    | FR 6                                 |
 | NFR25 |    Usability    | Customer support should be intuitive, no learning time required to use it                                                                                   | FR 7                                 |
