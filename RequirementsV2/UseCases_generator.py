@@ -419,6 +419,7 @@ UCs = [
                 "Customer procedes to the chosen payment system",
                 [
                     "System shows that no promotions are available",
+                    "System shows how many loyalty points will be awarded with the cart",
                     "System shows the final price of the cart",
                     "System displays all the available payment methods",
                     "Customer procedes to pay with the chosen payment method",
@@ -432,6 +433,7 @@ UCs = [
                 "Customer procedes to the chosen payment system",
                 [
                     "System shows that some promotions are available",
+                    "System shows how many loyalty points will be awarded with the cart",
                     "Customer chooses not to apply any promotion",
                     "System shows the final price of the cart",
                     "System displays all the available payment methods",
@@ -444,6 +446,7 @@ UCs = [
                 "Customer procedes to the chosen payment system",
                 [
                     "System shows that some promotions are available",
+                    "System shows how many loyalty points will be awarded with the cart",
                     "Customer chooses to apply some promotions",
                     "System removes the promotions from the ones available to the customer",
                     "System shows the final price of the cart (with promotions applied)",
@@ -459,6 +462,7 @@ UCs = [
                 "Customer undoes all the preparation of the payment",
                 [
                     "Customer goes to check out its cart",
+                    "System shows how many loyalty points will be awarded with the cart",
                     "System shows the available promotions",
                     "Customer aborts the payment",
                 ],
@@ -510,7 +514,7 @@ UCs = [
             Scenario(
                 "Payment fails",
                 "Customer starts payment with a specific payment mode",
-                "Cart payment is undone, all used discounts are restored",
+                "Cart payment is undone, all used discounts are restored, loyalty points from last cart are removed",
                 ["Customer or payment system block the payment"],
             )
         ],
