@@ -55,7 +55,9 @@ Version: V1 - description of EZElectronics in FUTURE form (as proposed by the te
         -   [Scenario 9.2: Payment failed](#scenario-92-payment-failed)
     -   [Use case 10, UC10: Customer starts payment](#use-case-10-uc10-customer-starts-payment)
         -   [Scenario 10.1: Customer has no promotions](#scenario-101-customer-has-no-promotions)
-        -   [Scenario 10.2: Customer does not proceed to payment](#scenario-102-customer-does-not-proceed-to-payment)
+        -   [Scenario 10.2: Customer does not apply any promotion](#scenario-102-customer-does-not-apply-any-promotion)
+        -   [Scenario 10.3: Customer applies some promotions](#scenario-103-customer-applies-some-promotions)
+        -   [Scenario 10.4: Customer does not proceed to payment](#scenario-104-customer-does-not-proceed-to-payment)
     -   [Use case 11, UC11: Customer pays with chosen payment system](#use-case-11-uc11-customer-pays-with-chosen-payment-system)
         -   [Scenario 11.1: Customer pays via card](#scenario-111-customer-pays-via-card)
         -   [Scenario 11.2: Customer pays via PayPal](#scenario-112-customer-pays-via-paypal)
@@ -560,13 +562,13 @@ The improved version allows customers to pay for their orders, and to receive th
 
 ### Use case 10, UC10: Customer starts payment
 
-| Actors involved  | Customer                                                                                                  |
-| :--------------: | :-------------------------------------------------------------------------------------------------------- |
-|   Precondition   | Customer is logged in and is paying for a checked-out cart                                                |
-|  Post condition  |                                                                                                           |
-| Nominal Scenario | [Scenario 10.1: Customer has no promotions](#scenario-101-customer-has-no-promotions)                     |
-|     Variants     |                                                                                                           |
-|    Exceptions    | [Scenario 10.2: Customer does not proceed to payment](#scenario-102-customer-does-not-proceed-to-payment) |
+| Actors involved  | Customer                                                                                                                                                                                                       |
+| :--------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   Precondition   | Customer is logged in and is paying for a checked-out cart                                                                                                                                                     |
+|  Post condition  |                                                                                                                                                                                                                |
+| Nominal Scenario | [Scenario 10.1: Customer has no promotions](#scenario-101-customer-has-no-promotions)                                                                                                                          |
+|     Variants     | [Scenario 10.2: Customer does not apply any promotion](#scenario-102-customer-does-not-apply-any-promotion), [Scenario 10.3: Customer applies some promotions](#scenario-103-customer-applies-some-promotions) |
+|    Exceptions    | [Scenario 10.4: Customer does not proceed to payment](#scenario-104-customer-does-not-proceed-to-payment)                                                                                                      |
 
 ##### Scenario 10.1: Customer has no promotions
 
@@ -580,9 +582,36 @@ The improved version allows customers to pay for their orders, and to receive th
 |       3        | System displays all the available payment methods          |
 |       4        | Customer procedes to pay with the chosen payment method    |
 
-##### Scenario 10.2: Customer does not proceed to payment
+##### Scenario 10.2: Customer does not apply any promotion
 
-| Scenario 10.2  | Customer does not proceed to payment                       |
+| Scenario 10.2  | Customer does not apply any promotion                      |
+| :------------: | :--------------------------------------------------------- |
+|  Precondition  | Customer is logged in and is paying for a checked-out cart |
+| Post condition | Customer procedes to the chosen payment system             |
+|     Step#      | Description                                                |
+|       1        | System shows that some promotions are available            |
+|       2        | Customer chooses not to apply any promotion                |
+|       3        | System shows the final price of the cart                   |
+|       4        | System displays all the available payment methods          |
+|       5        | Customer procedes to pay with the chosen payment method    |
+
+##### Scenario 10.3: Customer applies some promotions
+
+| Scenario 10.3  | Customer applies some promotions                                      |
+| :------------: | :-------------------------------------------------------------------- |
+|  Precondition  | Customer is logged in and is paying for a checked-out cart            |
+| Post condition | Customer procedes to the chosen payment system                        |
+|     Step#      | Description                                                           |
+|       1        | System shows that some promotions are available                       |
+|       2        | Customer chooses to apply some promotions                             |
+|       3        | System removes the promotions from the ones available to the customer |
+|       4        | System shows the final price of the cart (with promotions applied)    |
+|       5        | System displays all the available payment methods                     |
+|       6        | Customer procedes to pay with the chosen payment method               |
+
+##### Scenario 10.4: Customer does not proceed to payment
+
+| Scenario 10.4  | Customer does not proceed to payment                       |
 | :------------: | :--------------------------------------------------------- |
 |  Precondition  | Customer is logged in and is paying for a checked-out cart |
 | Post condition | Customer undoes all the preparation of the payment         |

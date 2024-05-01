@@ -425,7 +425,33 @@ UCs = [
                 ],
             ),
         ],
-        variants=[],
+        variants=[
+            Scenario(
+                "Customer does not apply any promotion",
+                "Customer is logged in and is paying for a checked-out cart",
+                "Customer procedes to the chosen payment system",
+                [
+                    "System shows that some promotions are available",
+                    "Customer chooses not to apply any promotion",
+                    "System shows the final price of the cart",
+                    "System displays all the available payment methods",
+                    "Customer procedes to pay with the chosen payment method",
+                ],
+            ),
+            Scenario(
+                "Customer applies some promotions",
+                "Customer is logged in and is paying for a checked-out cart",
+                "Customer procedes to the chosen payment system",
+                [
+                    "System shows that some promotions are available",
+                    "Customer chooses to apply some promotions",
+                    "System removes the promotions from the ones available to the customer",
+                    "System shows the final price of the cart (with promotions applied)",
+                    "System displays all the available payment methods",
+                    "Customer procedes to pay with the chosen payment method",
+                ],
+            ),
+        ],
         exceptions=[
             Scenario(
                 "Customer does not proceed to payment",
