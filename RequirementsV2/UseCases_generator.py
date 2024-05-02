@@ -99,7 +99,7 @@ UCs = [
             Scenario(
                 "Customer successfully creates account",
                 "Customer has no previous account",
-                "Customer has an account",
+                "Customer has an account, then inserts the delivery and billing information",
                 [
                     "Customer visits the website sign up page",
                     "Customer fills up the required fields (name, surname, username, password, repeat password)",
@@ -147,12 +147,25 @@ UCs = [
                 [
                     "User visits the website sign in page",
                     "User enters their username & password",
-                    "User credentials is correct",
+                    "User credentials are correct",
                     "User is logged in",
                 ],
             )
         ],
-        variants=[],
+        variants=[
+            Scenario(
+                "Customer has not entered delivery address and billing information",
+                "Customer has an account",
+                "Customer redirected to insert delivery address and billing information",
+                [
+                    "Customer visits the website sign in page",
+                    "Customer enters their username & password",
+                    "Customer credentials are correct",
+                    "Customer has not entered yet delivery address and billing information",
+                    "Customer is redirected to the delivery address and billing page",
+                ],
+            )
+        ],
         exceptions=[
             Scenario(
                 "Username not present",
@@ -256,36 +269,36 @@ UCs = [
     ),
     UseCase(
         "Retrieve products",
-        "Customer",
-        "Customer has an account and is logged in",
+        "User",
+        "User has an account and is logged in",
         "",
         nominal=[
             Scenario(
                 "Retrieve products by category",
-                "Customer has an account and is logged in",
+                "User has an account and is logged in",
                 "A list of products in the specified category is returned",
                 [
-                    "Customer filters products by category",
-                    "Customer browses among a list of products in that category",
+                    "User filters products by category",
+                    "User browses among a list of products in that category",
                 ],
             )
         ],
         variants=[
             Scenario(
                 "Retrieve products by model",
-                "Customer has an account and is logged in",
+                "User has an account and is logged in",
                 "A list of products with the specified model is returned",
                 [
-                    "Customer filters products by model",
-                    "Customer browses among a list of products with the specified model",
+                    "User filters products by model",
+                    "User browses among a list of products with the specified model",
                 ],
             ),
             Scenario(
                 "Retrieve a specific product",
-                "Customer has an account and is logged in",
+                "User has an account and is logged in",
                 "The specific product is returned",
                 [
-                    "Customer searches for a specific product",
+                    "User searches for a specific product",
                     "The product detail is returned",
                 ],
             ),
@@ -293,10 +306,10 @@ UCs = [
         exceptions=[
             Scenario(
                 "No product matches the filters",
-                "Customer has an account and is logged in",
-                "An error is shown to the customer",
+                "User has an account and is logged in",
+                "An error is shown to the user",
                 [
-                    "Customer applies some filters (category, model and/or product)",
+                    "User applies some filters (category, model and/or product)",
                     "System cannot find any product that matches all filters",
                     'System shows an error to the user, saying "no matching products found"',
                 ],
@@ -419,22 +432,77 @@ UCs = [
                 "Customer procedes to the chosen payment system",
                 [
                     "System shows that no promotions are available",
+                    "System shows how many loyalty points will be awarded with the cart",
                     "System shows the final price of the cart",
+                    "System shows the various delivery types (normal, express, collect in shop, ...)",
+                    "System shows the insurances available on the delivery",
+                    "Customer chooses a delivery type",
+                    "System updates the cart price accordingly",
+                    "Customer may select insurances",
+                    "System updates the cart price accordingly",
                     "System displays all the available payment methods",
                     "Customer procedes to pay with the chosen payment method",
                 ],
             ),
         ],
-        variants=[],
+        variants=[
+            Scenario(
+                "Customer does not apply any promotion",
+                "Customer is logged in and is paying for a checked-out cart",
+                "Customer procedes to the chosen payment system",
+                [
+                    "System shows that some promotions are available",
+                    "System shows how many loyalty points will be awarded with the cart",
+                    "System shows the final price of the cart",
+                    "System shows the various delivery types (normal, express, collect in shop, ...)",
+                    "System shows the insurances available on the delivery",
+                    "Customer chooses a delivery type",
+                    "System updates the cart price accordingly",
+                    "Customer may select insurances",
+                    "System updates the cart price accordingly",
+                    "Customer chooses not to apply any promotion",
+                    "System displays all the available payment methods",
+                    "Customer procedes to pay with the chosen payment method",
+                ],
+            ),
+            Scenario(
+                "Customer applies some promotions",
+                "Customer is logged in and is paying for a checked-out cart",
+                "Customer procedes to the chosen payment system",
+                [
+                    "System shows that some promotions are available",
+                    "System shows how many loyalty points will be awarded with the cart",
+                    "System shows the final price of the cart",
+                    "System shows the various delivery types (normal, express, collect in shop, ...)",
+                    "System shows the insurances available on the delivery",
+                    "Customer chooses a delivery type",
+                    "System updates the cart price accordingly",
+                    "Customer may select insurances",
+                    "System updates the cart price accordingly",
+                    "Customer chooses to apply some promotions",
+                    "System removes the promotions from the ones available to the customer",
+                    "System shows the final price of the cart (with promotions applied)",
+                    "System displays all the available payment methods",
+                    "Customer procedes to pay with the chosen payment method",
+                ],
+            ),
+        ],
         exceptions=[
             Scenario(
                 "Customer does not proceed to payment",
                 "Customer is logged in and is paying for a checked-out cart",
                 "Customer undoes all the preparation of the payment",
                 [
-                    "Customer goes to check out its cart",
                     "System shows the available promotions",
-                    "Customer aborts the payment",
+                    "System shows how many loyalty points will be awarded with the cart",
+                    "System shows the final price of the cart",
+                    "System shows the various delivery types (normal, express, collect in shop, ...)",
+                    "System shows the insurances available on the delivery",
+                    "Customer chooses a delivery type",
+                    "System updates the cart price accordingly",
+                    "Customer may select insurances",
+                    "System updates the cart price accordingly",
+                    "Customer aborts the checkout",
                 ],
             ),
         ],
@@ -484,7 +552,7 @@ UCs = [
             Scenario(
                 "Payment fails",
                 "Customer starts payment with a specific payment mode",
-                "Cart payment is undone, all used discounts are restored",
+                "Cart payment is undone, all used discounts are restored, loyalty points from last cart are removed",
                 ["Customer or payment system block the payment"],
             )
         ],
@@ -564,13 +632,13 @@ UCs = [
         "",
         nominal=[
             Scenario(
-                "Customer's problem is solved in the FAQs",
+                "Customer's problem is solved in the FAQ",
                 "Customer is logged in",
-                "Customer's problem is solved by FAQs",
+                "Customer's problem is solved by FAQ",
                 [
                     "Customer wants to know how much time he has for doing a return",
-                    "Customer searches within the FAQs",
-                    "The FAQs contain the answer: 30 days",
+                    "Customer searches within the FAQ",
+                    "The FAQ contain the answer: 30 days",
                 ],
             )
         ],
@@ -614,6 +682,59 @@ UCs = [
             ),
         ],
         exceptions=[],
+    ),
+    UseCase(
+        "Insert delivery address and billing information",
+        "Customer",
+        "Customer has an account and is logged in",
+        "",
+        nominal=[
+            Scenario(
+                "Delivery address and billing information inserted correctly",
+                "Customer has an account and is logged in",
+                "Customer has finished the registration phase",
+                [
+                    "Customer inserts the billing information",
+                    "Customer inserts the delivery address",
+                    "Customer presses the confirmation button",
+                    "System records the customer's data",
+                    "Customer is redirected to the website's main page",
+                ],
+            )
+        ],
+        variants=[
+            Scenario(
+                "Logout without inserting delivery address and billing information",
+                "Customer has an account and is logged in",
+                "Customer is logged out",
+                [
+                    "Customer logs out",
+                    "System records that delivery address and billing information are not set",
+                ],
+            )
+        ],
+        exceptions=[
+            Scenario(
+                "Delivery address missing",
+                "Customer has an account and is logged in",
+                "System displays an error message",
+                [
+                    "Customer inserts the billing information",
+                    "Customer presses the confirmation button",
+                    'System shows a "Missing delivery address" error',
+                ],
+            ),
+            Scenario(
+                "Billing information missing",
+                "Customer has an account and is logged in",
+                "System displays an error message",
+                [
+                    "Customer inserts the delivery address",
+                    "Customer presses the confirmation button",
+                    'System shows a "Missing billing information" error',
+                ],
+            ),
+        ],
     ),
 ]
 
