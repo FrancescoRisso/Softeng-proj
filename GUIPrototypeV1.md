@@ -6,4 +6,22 @@ Date:
 
 Version:
 
-\<Report here the GUI that you propose for EZElectronics in CURRENT form, as received by teachers. You are free to organize it as you prefer. A suggested presentation matches the Use cases and scenarios defined in the Requirement document. The GUI can be shown as a sequence of graphical files (jpg, png) >
+## Sign in
+
+![Sign in.png](RequirementsV1%2FGUI%2FSign%20in.png)
+
+## Sign up
+
+![Sign up.png](RequirementsV1%2FGUI%2FSign%20up.png)
+
+## Items
+
+![Items.png](RequirementsV1%2FGUI%2FItems.png)
+
+## Products details
+
+![Product details.png](RequirementsV1%2FGUI%2FProduct%20details.png)
+
+## Checkout
+
+![Checkout.png](RequirementsV1%2FGUI%2FCheckout.png)
