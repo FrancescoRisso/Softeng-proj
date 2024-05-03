@@ -39,7 +39,7 @@ We went with an estimation of 100 lines of code per class.
 ### 
 |         Activity name    | Estimated effort (person hours)   |             
 | ----------- | ------------------------------- | 
-| *System Setup & Configuration* | |
+| *Requirements* | |
 | Writing requirements | 20 |
 | Designing GUI prototype | 10 |
 | *System Setup & Configuration* | |
@@ -88,11 +88,11 @@ Insert here Gantt chart with above activities
 
 Report here the results of the three estimation approaches. The estimates may differ.
 
-|             | Estimated effort                        |   Estimated duration |          
+|             | Estimated effort (person hours)                       |   Estimated duration |          
 | ----------- | ------------------------------- | ---------------|
-| Estimate by size | 250 |
-| Estimate by product decomposition | 260 |
-| Estimate by activity decomposition | 279 |
+| Estimate by size | 250 | 1.56 week (or 7.81 days) |
+| Estimate by product decomposition | 260 | 1.63 week (or 8.13 days) |
+| Estimate by activity decomposition | 279 | 1.74 week (or 8.72 days) |
 
 ###
 Discuss here the possible reasons for the difference:
