@@ -25,3 +25,7 @@ Version:
 ## Checkout
 
 ![Checkout.png](RequirementsV1%2FGUI%2FCheckout.png)
+
+## Order history
+
+![Order history.png](RequirementsV1%2FGUI%2FOrder%20history.png)
