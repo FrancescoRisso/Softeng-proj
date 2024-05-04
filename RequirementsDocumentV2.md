@@ -1,12 +1,13 @@
 # Requirements Document - future EZElectronics
 
-Date:
+Date: 05/05/2024
 
 Version: V1 - description of EZElectronics in FUTURE form (as proposed by the team)
 
-| Version number | Change |
-| :------------: | :----: |
-|                |        |
+| Version number |                    Change                     |
+| :------------: | :-------------------------------------------: |
+|       v1       |    Requirements about the received project    |
+|       v2       | Requirements about our proposal to improve v1 |
 
 # Contents
 
