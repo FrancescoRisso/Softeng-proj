@@ -11,14 +11,14 @@ Consider the EZElectronics  project in CURRENT version (as given by the teachers
 
 NOTE: Calculations performed assuming each person works 8 hours per day, 5 days a week.
 
-|                                                                                                         | Estimate               |             
-|---------------------------------------------------------------------------------------------------------|------------------------|  
-| NC =  Estimated number of classes to be developed                                                       | 21                     |             
-| A = Estimated average size per class, in LOC                                                            | 30 LOC                 | 
-| S = Estimated size of project, in LOC (= NC * A)                                                        | 630 (=21x30) LOC       |
-| E = Estimated effort, in person hours (here use productivity 10 LOC per person hour)                    | 63 (=630/10) PH        |   
-| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro)                                     | 1890 (=63x30) €        | 
-| Estimated calendar time, in calendar weeks (Assume team of 4 people, 8 hours per day, 5 days per week ) | 11 days  (=63/(4x8x5)) |               
+|                                                                                                         | Estimate                 |             
+|---------------------------------------------------------------------------------------------------------|--------------------------|  
+| NC =  Estimated number of classes to be developed                                                       | 21                       |             
+| A = Estimated average size per class, in LOC                                                            | 30 LOC                   | 
+| S = Estimated size of project, in LOC (= NC * A)                                                        | 630 (=21x30) LOC         |
+| E = Estimated effort, in person hours (here use productivity 10 LOC per person hour)                    | 63 (=630/10) PH          |   
+| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro)                                     | 1890 (=63x30) €          | 
+| Estimated calendar time, in calendar weeks (Assume team of 4 people, 8 hours per day, 5 days per week ) | 1.5 weeks  (=63/(4x8x5)) |               
 
 
 # Estimate by product decomposition
@@ -55,9 +55,9 @@ Insert here Gantt chart with above activities
 
 |                                    | Estimated effort | Estimated duration |          
 |------------------------------------|------------------|--------------------|
-| estimate by size                   | 63 PH            | 11 days            |
-| estimate by product decomposition  | 58 PH            | 10 days            |
-| estimate by activity decomposition | 63 PH            | 11 days            |
+| estimate by size                   | 63 PH            | 1.5 weeks          |
+| estimate by product decomposition  | 58 PH            | 1.4 weeks          |
+| estimate by activity decomposition | 63 PH            | 1.5 weeks          |
 
 
 
