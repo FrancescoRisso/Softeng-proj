@@ -1,12 +1,12 @@
 # Requirements Document - current EZElectronics
 
-Date:
+Date: 05/05/2024
 
 Version: V1 - description of EZElectronics in CURRENT form (as received by teachers)
 
-| Version number | Change |
-| :------------: | :----: |
-|                |        |
+| Version number |                 Change                  |
+| :------------: | :-------------------------------------: |
+|       v1       | Requirements about the received project |
 
 # Contents
 

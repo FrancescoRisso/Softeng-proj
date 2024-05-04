@@ -1,10 +1,10 @@
 # Graphical User Interface Prototype - CURRENT
 
-Authors:
+Authors: Mirhajianmoghadam Mohammadreza, Risso Francesco, Rondel Ewen, Zare Shamim
 
-Date:
+Date: 05/05/2024
 
-Version:
+Version: v1
 
 ## Sign in
 
