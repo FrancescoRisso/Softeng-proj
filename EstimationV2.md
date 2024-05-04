@@ -77,7 +77,9 @@ Consider the EZElectronics project in FUTURE version (as proposed by your team i
 | Performance optimization                     | 3                               |
 | Scalability planning                         | 3                               |
 
-Insert here Gantt chart with above activities
+Insert here Gantt chart with above activities:
+
+![Gantt chart](RequirementsV2/gantt-v2.png)
 
 # Summary
 
