@@ -1,5 +1,5 @@
 # Project Estimation - FUTURE
-Date: 03/05/2024
+Date: 04/05/2024
 
 Version:
 
@@ -11,29 +11,24 @@ Consider the EZElectronics  project in FUTURE version (as proposed by your team 
 ### 
 |             | Estimate                        |             
 | ----------- | ------------------------------- |  
-| NC =  Estimated number of classes to be developed   | 25 |             
-|  A = Estimated average size per class, in LOC       | 100 | 
-| S = Estimated size of project, in LOC (= NC * A) | 2500 (=25x100) |
-| E = Estimated effort, in person hours (here use productivity 10 LOC per person hour)  | 250 (=2500/10) |   
-| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro) | 7500 (=250x30) | 
-| Estimated calendar time, in calendar weeks (Assume team of 4 people, 8 hours per day, 5 days per week ) | 1.56 (=250/(4x8x5)) |       
-
-###
-We took an average of 1-2 classes per use case. As we have have 15 use cases, we went with an estimation of 25 classes.
-
-We went with an estimation of 100 lines of code per class.
+| NC =  Estimated number of classes to be developed   | 42 |             
+| A = Estimated average size per class, in LOC       | 30 | 
+| S = Estimated size of project, in LOC (= NC * A) | 12600 (=42x30) |
+| E = Estimated effort, in person hours (here use productivity 10 LOC per person hour)  | 126 (=1260/10) |   
+| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro) | 3780 (=126x30) | 
+| Estimated calendar time, in calendar weeks (Assume team of 4 people, 8 hours per day, 5 days per week ) | 0.79 week (=126/(4x8x5)) |  
 
 # Estimate by product decomposition
 ### 
 |         Component name    | Estimated effort (person hours)   |             
 | ----------- | ------------------------------- | 
-| Requirement document    | 20 |
-| GUI prototype | 20 |
-| Design document | 20 |
-| Code | 100 |
-| Unit tests | 40 |
-| API tests | 40 |
-| Management documents  | 20 |
+| Requirement document    | 25 |
+| GUI prototype | 10 |
+| Design document | 7 |
+| Code | 45 |
+| Unit tests | 12 |
+| API tests | 12 |
+| Management documents  | 10 |
 
 # Estimate by activity decomposition
 ### 
@@ -43,43 +38,44 @@ We went with an estimation of 100 lines of code per class.
 | Writing requirements | 20 |
 | Designing GUI prototype | 10 |
 | *System Setup & Configuration* | |
-| Initial project setup | 5 |
-| Configuration of DBs & server environments | 10 |
-| Deployment setup | 5 |
+| Initial project setup | 2 |
+| Configuration of DBs & server environments | 5 |
+| Deployment setup | 3 |
 | *User Management* |  |
-| Implement customer account creation | 5 |
-| Handle username conflicts | 5 |
-| Password validation | 5 |
-| Authentication process | 5 |
-| Error handling for login issues | 5 |
-| Session terminating | 3 |
-| Insertion and update of user details | 10 |
-| Unit tests | 10 |
+| Implement customer account creation | 3 |
+| Handle username conflicts | 1.5 |
+| Password validation | 2 |
+| Authentication process | 3 |
+| Error handling for login issues | 2 |
+| Session terminating | 1.5 |
+| Insertion and update of user details | 3 |
+| Unit tests | 5 |
 | *Product Management* |  |
-| Add, delete and mark products | 15 |
-| Product updates and maintenance | 5 |
-| Implementation of category-based filtering | 7 |
-| Unit tests | 10 |
+| Add, delete and mark products | 7 |
+| Product updates and maintenance | 3 |
+| Implementation of category-based filtering | 4 |
+| Unit tests | 5 |
 | *Order Processing* |  |
-| Cart management | 10 |
-| Order confirmation and processing | 10 |
-| Payment gateway integration | 10 |
-| Tracking interface | 7 |
+| Cart management | 7 |
+| Order confirmation and processing | 4 |
+| Payment gateway integration | 5 |
+| Tracking interface | 5 |
 | Order delivery handling | 5 |
-| Unit tests | 10 |
+| Unit tests | 5 |
 | *Customer Support & Interaction* |  |
-| FAQ section | 5 |
-| AI chatbot integration | 10 |
-| Ticket support system | 5 |
-| Live chat implementation | 10 |
+| FAQ section | 2 |
+| AI chatbot integration | 4 |
+| Ticket support system | 3 |
+| Live chat implementation | 4 |
 | *Administrative Functions* |  |
-| Stock checking and ordering | 10 |
-| Sale analytics | 15 |
-| Unit tests | 10 |
+| Stock checking and ordering | 5 |
+| Sale analytics | 6 |
+| Unit tests | 5 |
+
 | *Non-Functional Requirements Implementation* |  |
-| Security measures | 10 |
-| Performance optimization | 10 |
-| Scalability planning | 7 |
+| Security measures | 3 |
+| Performance optimization | 3 |
+| Scalability planning | 3 |
 
 ###
 Insert here Gantt chart with above activities
@@ -90,9 +86,9 @@ Report here the results of the three estimation approaches. The estimates may di
 
 |             | Estimated effort (person hours)                       |   Estimated duration |          
 | ----------- | ------------------------------- | ---------------|
-| Estimate by size | 250 | 1.56 week (or 7.81 days) |
-| Estimate by product decomposition | 260 | 1.63 week (or 8.13 days) |
-| Estimate by activity decomposition | 279 | 1.74 week (or 8.72 days) |
+| Estimate by size | 126 | 0.79 week (or 3.95 days) |
+| Estimate by product decomposition | 121 | 0.76 week (or 3.8 days) |
+| Estimate by activity decomposition | 149 | 0.93 week (or 4.65 days) |
 
 ###
 Discuss here the possible reasons for the difference:
