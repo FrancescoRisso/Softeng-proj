@@ -46,7 +46,8 @@ NOTE: Calculations performed assuming each person works 8 hours per day, 5 days 
 | Maintenance                | 5 PH                            |
 | Documentation and Training | 5 PH                            |
 
-Insert here Gantt chart with above activities
+Insert here Gantt chart with above activities:
+![Gantt](RequirementsV1/Gantt.png)
 
 # Summary
 
