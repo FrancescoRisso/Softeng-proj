@@ -119,11 +119,15 @@ The improved version allows customers to pay for their orders, and to receive th
 
 # Stories and personas
 
-\<A Persona is a realistic impersonation of an actor. Define here a few personas and describe in plain text how a persona interacts with the system>
-
-\<Persona is-an-instance-of actor>
-
-\<stories will be formalized later as scenarios in use cases>
+1. Maria Rossi, Store Manager
+    - Maria Rossi is accountable for managing inventory by adding or removing products.
+    - Maria Rossi wants an easy-to-use application that allows them to quickly monitor and edit stock status.
+    - Maria Rossi wants to easily manage customer transactions and monitor the store's performance.
+2. Luca Bianchi, Customer
+    - Luca Bianchi is looking for an online shopping experience.
+    - Luca Bianchi wants to be able to easily navigate through products and read detailed descriptions.
+    - Luca Bianchi also wants to search products with different filters such as model and category.
+    - Luca Bianchi wants to view their purchase history.
 
 # Functional and non functional requirements
 
