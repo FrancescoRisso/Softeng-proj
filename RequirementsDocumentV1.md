@@ -86,15 +86,15 @@ EZElectronics (read EaSy Electronics) is a software application designed to help
 
 # Stories and personas
 
-1. X, Store Manager
-    - X is accountable for managing inventory by adding or removing products.
-    - X wants an easy-to-use application that allows them to quickly monitor and edit stock status.
-    - X wants to easily manage customer transactions and monitor the store's performance.
-2. Y, Customer
-    - Y is looking for an online shopping experience.
-    - Y wants to be able to easily navigate through products and read detailed descriptions.
-    - Y also wants to search products with different filters such as model and category.
-    - Y wants to view their purchase history.
+1. Maria Rossi, Store Manager
+    - Maria Rossi is accountable for managing inventory by adding or removing products.
+    - Maria Rossi wants an easy-to-use application that allows them to quickly monitor and edit stock status.
+    - Maria Rossi wants to easily manage customer transactions and monitor the store's performance.
+2. Luca Bianchi, Customer
+    - Luca Bianchi is looking for an online shopping experience.
+    - Luca Bianchi wants to be able to easily navigate through products and read detailed descriptions.
+    - Luca Bianchi also wants to search products with different filters such as model and category.
+    - Luca Bianchi wants to view their purchase history.
 
 # Functional and non functional requirements
 
