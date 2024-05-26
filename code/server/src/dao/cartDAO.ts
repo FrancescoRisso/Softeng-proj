@@ -157,13 +157,10 @@ class CartDAO {
 			const query = "INSERT INTO productincart(cartId, model, quantity, category, price) VALUES (?, ?, ?, ?, ?)";
 
 			let product: Product;
-			try {
-				let productController = new ProductController();
-				let products = await productController.getProducts("model", null, model);
-				product = products[0];
-			} catch (err) {
-				reject(err);
-			}
+			new ProductController()
+				.getProductByModel(model)
+				.then((p) => (product = p))
+				.catch(reject);
 
 			db.run(query, [cartID, model, 1, product.category, product.sellingPrice], (err: Error | null, res: any) => {
 				if (err) reject(err);
