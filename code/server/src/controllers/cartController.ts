@@ -34,6 +34,8 @@ class CartController {
 				id = await this.getCartId(user);
 				product = await new ProductController().getProductByModel(model);
 
+				if (product.quantity === 0) return reject(NegativeQuantityError);
+
 				await this.dao.getProductInCart(product, id);
 				this.dao.increaseProductQuantityInCart(product, id);
 			} catch (e) {
