@@ -1,7 +1,10 @@
+import { Product } from "../components/product";
 import { Cart } from "../components/cart";
 import { User } from "../components/user";
 import CartDAO from "../dao/cartDAO";
 import { CartNotFoundError, ProductNotInCartError } from "../errors/cartError";
+import ProductController from "./productController";
+import { NegativeQuantityError } from "../errors/productError";
 
 /**
  * Represents a controller for managing shopping carts.
@@ -22,13 +25,17 @@ class CartController {
 	 * @param productId - The model of the product to add.
 	 * @returns A Promise that resolves to `true` if the product was successfully added.
 	 */
-	async addToCart(user: User, product: string): Promise<Boolean> {
+	async addToCart(user: User, model: string): Promise<Boolean> {
 		return new Promise<boolean>(async (resolve, reject) => {
 			let id: number;
+			let product: Product;
 
 			try {
 				id = await this.getCartId(user);
-				this.dao.getProductInCart(product, id).then(() => this.dao.increaseProductQuantityInCart(product, id));
+				product = await new ProductController().getProductByModel(model);
+
+				await this.dao.getProductInCart(product, id);
+				this.dao.increaseProductQuantityInCart(product, id);
 			} catch (e) {
 				if (e === ProductNotInCartError)
 					try {

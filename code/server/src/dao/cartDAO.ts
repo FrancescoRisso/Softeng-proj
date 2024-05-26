@@ -8,7 +8,6 @@ import {
 	WrongUserCartError,
 	CartAlreadyExistsError
 } from "../errors/cartError";
-import ProductController from "../controllers/productController";
 import { Product } from "../components/product";
 
 /**
@@ -119,10 +118,10 @@ class CartDAO {
 	 * @param cartID The ID of the cart where to search
 	 * @returns A Promise that resolves to the item in the cart.
 	 */
-	getProductInCart(product: string, cartID: number): Promise<ProductInCart> {
+	getProductInCart(product: Product, cartID: number): Promise<ProductInCart> {
 		return new Promise<ProductInCart>((resolve, reject) => {
 			const query = "SELECT * FROM productincart WHERE cartId = ? AND model = ?";
-			db.get(query, [cartID, product], (err: Error | null, res: any) => {
+			db.get(query, [cartID, product.model], (err: Error | null, res: any) => {
 				if (err) return reject(err);
 				if (!res) return reject(ProductNotInCartError);
 				resolve(new ProductInCart(res.model, res.quantity, res.category, res.price));
@@ -136,10 +135,10 @@ class CartDAO {
 	 * @param cartID The ID of the cart where to search
 	 * @returns A Promise that resolves when the quantity is updated.
 	 */
-	increaseProductQuantityInCart(product: string, cartID: number): Promise<null> {
+	increaseProductQuantityInCart(product: Product, cartID: number): Promise<null> {
 		return new Promise<null>((resolve, reject) => {
 			const query = "UPDATE productincart SET quantity = quantity + 1 WHERE cartId = ? AND model = ?";
-			db.run(query, [cartID, product], (err: Error | null, res: any) => {
+			db.run(query, [cartID, product.model], (err: Error | null, res: any) => {
 				if (err) reject(err);
 				resolve(null);
 			});
@@ -152,21 +151,18 @@ class CartDAO {
 	 * @param cartID The ID of the cart where to search
 	 * @returns A Promise that resolves when the product is inserted.
 	 */
-	insertProductInCart(model: string, cartID: number): Promise<boolean> {
+	insertProductInCart(product: Product, cartID: number): Promise<boolean> {
 		return new Promise<boolean>(async (resolve, reject) => {
 			const query = "INSERT INTO productincart(cartId, model, quantity, category, price) VALUES (?, ?, ?, ?, ?)";
 
-			let product: Product;
-			try {
-				product = await new ProductController().getProductByModel(model);
-			} catch (e) {
-				return reject(e);
-			}
-
-			db.run(query, [cartID, model, 1, product.category, product.sellingPrice], (err: Error | null, res: any) => {
-				if (err) reject(err);
-				resolve(true);
-			});
+			db.run(
+				query,
+				[cartID, product.model, 1, product.category, product.sellingPrice],
+				(err: Error | null, res: any) => {
+					if (err) reject(err);
+					resolve(true);
+				}
+			);
 		});
 	}
 }
