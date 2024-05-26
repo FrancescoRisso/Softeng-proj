@@ -78,7 +78,7 @@ class CartDAO {
 	getCartProducts(cartID: number): Promise<ProductInCart[]> {
 		return new Promise<ProductInCart[]>((resolve, reject) => {
 			const query = "SELECT * FROM productincart WHERE cartId = ?";
-			db.get(query, [cartID], (err: Error | null, res: any[]) => {
+			db.all(query, [cartID], (err: Error | null, res: any[]) => {
 				if (err) reject(err);
 
 				let vec: ProductInCart[] = [];
