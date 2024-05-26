@@ -23,23 +23,51 @@ class CartController {
 	 * @returns A Promise that resolves to `true` if the product was successfully added.
 	 */
 	async addToCart(user: User, product: string) /*: Promise<Boolean>*/ {}
+	// async addToCart(user: User, product: string): Promise<Boolean> {
+	// 	console.log(user);
+	// 	console.log(product);
+	// 	return new Promise<boolean>(async (resolve, reject) => {
+	// 		try {
+	// 			let id = await this.getCartId(user);
+	// 			this.dao
+	// 				.getProductInCart(product, id)
+	// 				.then(() => this.dao.increaseProductQuantityInCart(product, id))
+	// 				.catch(() => this.dao.insertProductInCart(product, id));
+	// 		} catch (err) {
+	// 			reject(err);
+	// 		}
+	// 	});
+	// }
 
 	/**
 	 * Retrieves the current cart for a specific user.
 	 * @param user - The user for whom to retrieve the cart.
-	 * @returns A Promise that resolves to the user's cart or an empty one if there is no current cart.
+	 * @returns A Promise that resolves to the user's cart (creates an empty one if there is none)
 	 */
 	async getCart(user: User): Promise<Cart> {
 		return new Promise<Cart>(async (resolve, reject) => {
+			this.getCartId(user)
+				.then((id) => this.dao.getCart(id).then(resolve).catch(reject))
+				.catch(reject);
+		});
+	}
+
+	/**
+	 * Retrieves the id of the current cart for a specific user.
+	 * @param user - The user for whom to retrieve the cart.
+	 * @returns A Promise that resolves to the user's cart (creates an empty one if there is none)
+	 */
+	async getCartId(user: User): Promise<number> {
+		return new Promise<number>(async (resolve, reject) => {
 			this.dao
-				.getUserCart(user.username)
+				.getUserCartId(user.username)
 				.then(resolve)
 				.catch((getUserCartError) => {
 					if (getUserCartError != CartNotFoundError) reject(getUserCartError);
 					this.dao
 						.createEmptyCart(user.username)
 						.then(() => {
-							this.dao.getUserCart(user.username).then(resolve).catch(reject);
+							this.dao.getUserCartId(user.username).then(resolve).catch(reject);
 						})
 						.catch(reject);
 				});

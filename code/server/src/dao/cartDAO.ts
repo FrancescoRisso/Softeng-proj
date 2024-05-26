@@ -15,39 +15,63 @@ import {
  */
 class CartDAO {
 	/**
-	 *	Retreives the cart of a given user
-	 * @param username The username of the user whose cart to retreive
+	 *	Given a cart ID, returns the corresponding Cart object
+	 * @param id The cart id to retreive
 	 * @returns A Promise that either resolves to the cart item, or rejects telling that the user has no active cart
 	 */
 	getUserCart(username: string): Promise<Cart> {
 		return new Promise<Cart>((resolve, reject) => {
 			const query = "SELECT * FROM cart WHERE customer = ? AND paid = 0";
 			db.get(query, [username], (err: Error | null, res: any) => {
-				if (err) {
-					reject(err);
-					return;
-				}
-
-				if (!res) {
-					reject(CartNotFoundError);
-					return;
-				}
+				if (err) reject(err);
+				if (!res) reject(CartNotFoundError);
 
 				this.getCartProducts(res.id)
-					.then((vec) => {
-						resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec));
-					})
-					.catch((err) => {
-						reject(err);
-					});
+					.then((vec) => resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec)))
+					.catch(reject);
+			});
+		});
+	}
+
+	/**
+	 *	Given a cart ID, returns the corresponding Cart object
+	 * @param id The cart id to retreive
+	 * @returns A Promise that either resolves to the cart item, or rejects telling that the user has no active cart
+	 */
+	getCart(id: number): Promise<Cart> {
+		return new Promise<Cart>((resolve, reject) => {
+			const query = "SELECT * FROM cart WHERE id = ?";
+			db.get(query, [id], (err: Error | null, res: any) => {
+				if (err) reject(err);
+				if (!res) reject(CartNotFoundError);
+
+				this.getCartProducts(id)
+					.then((vec) => resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec)))
+					.catch(reject);
+			});
+		});
+	}
+
+	/**
+	 *	Retreives id of the cart of a given user
+	 * @param username The username of the user whose cart to retreive
+	 * @returns A Promise that either resolves to the cart id, or rejects telling that the user has no active cart
+	 */
+	getUserCartId(username: string): Promise<number> {
+		return new Promise<number>((resolve, reject) => {
+			const query = "SELECT id FROM cart WHERE customer = ? AND paid = 0";
+			db.get(query, [username], (err: Error | null, res: any) => {
+				if (err) reject(err);
+				if (!res) reject(CartNotFoundError);
+				resolve(res.id);
 			});
 		});
 	}
 
 	/**
 	 *	Retreives the content of a cart
-	 * @param username The username of the user whose cart to retreive
-	 * @returns A Promise that either resolves to the cart item, or rejects telling that the user has no active cart
+	 * @param cartID The id cart to retreive
+	 * @returns A Promise that resolves to the array of cart products
 	 */
 	getCartProducts(cartID: number): Promise<ProductInCart[]> {
 		return new Promise<ProductInCart[]>((resolve, reject) => {
@@ -69,11 +93,11 @@ class CartDAO {
 	/**
 	 *	Creates an empty cart for a given user
 	 * @param username The username of the user whose cart to create
-	 * @returns A Promise that resolves to true if the user has been created.
+	 * @returns A Promise that resolves to true if the user has been created, or rejects telling that the user already has a cart
 	 */
 	createEmptyCart(username: string): Promise<boolean> {
 		return new Promise<boolean>((resolve, reject) => {
-			this.getUserCart(username)
+			this.getUserCartId(username)
 				.then(() => reject(CartAlreadyExistsError))
 				.catch((getUserCartError) => {
 					if (getUserCartError != CartNotFoundError) reject(getUserCartError);
