@@ -26,17 +26,19 @@ class CartController {
 		return new Promise<boolean>(async (resolve, reject) => {
 			let id: number;
 
-			await this.getCartId(user)
-				.then((val) => (id = val))
-				.catch(reject);
+			try {
+				id = await this.getCartId(user);
+				this.dao.getProductInCart(product, id).then(() => this.dao.increaseProductQuantityInCart(product, id));
+			} catch (e) {
+				if (e === ProductNotInCartError)
+					try {
+						this.dao.insertProductInCart(product, id);
+					} catch (err) {
+						return reject(e);
+					}
+				else return reject(e);
+			}
 
-			this.dao
-				.getProductInCart(product, id)
-				.then(() => this.dao.increaseProductQuantityInCart(product, id))
-				.catch((e) => {
-					if (e === ProductNotInCartError) this.dao.insertProductInCart(product, id);
-					else reject(e);
-				});
 			resolve(true);
 		});
 	}
@@ -65,7 +67,7 @@ class CartController {
 				.getUserCartId(user.username)
 				.then(resolve)
 				.catch((getUserCartError) => {
-					if (getUserCartError != CartNotFoundError) reject(getUserCartError);
+					if (getUserCartError !== CartNotFoundError) return reject(getUserCartError);
 					this.dao
 						.createEmptyCart(user.username)
 						.then(() => {
