@@ -74,13 +74,18 @@ class CartRoutes {
 		 * - model: string. It cannot be empty, it must represent an existing product model, and the product model's available quantity must be above 0
 		 * It returns a 200 status code if the product was added to the cart.
 		 */
-		this.router.post("/", (req: any, res: any, next: any) =>
-			this.controller
-				.addToCart(req.user, req.body.model)
-				.then(() => res.status(200).end())
-				.catch((err) => {
-					next(err);
-				})
+		this.router.post(
+			"/",
+			this.authenticator.isLoggedIn,
+			this.authenticator.isCustomer,
+			this.errorHandler.validateRequest,
+			(req: any, res: any, next: any) =>
+				this.controller
+					.addToCart(req.user, req.body.model)
+					.then(() => res.status(200).end())
+					.catch((err) => {
+						next(err);
+					})
 		);
 
 		/**

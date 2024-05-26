@@ -1,7 +1,7 @@
 import { Cart } from "../components/cart";
 import { User } from "../components/user";
 import CartDAO from "../dao/cartDAO";
-import { CartNotFoundError } from "../errors/cartError";
+import { CartNotFoundError, ProductNotInCartError } from "../errors/cartError";
 
 /**
  * Represents a controller for managing shopping carts.
@@ -22,22 +22,24 @@ class CartController {
 	 * @param productId - The model of the product to add.
 	 * @returns A Promise that resolves to `true` if the product was successfully added.
 	 */
-	async addToCart(user: User, product: string) /*: Promise<Boolean>*/ {}
-	// async addToCart(user: User, product: string): Promise<Boolean> {
-	// 	console.log(user);
-	// 	console.log(product);
-	// 	return new Promise<boolean>(async (resolve, reject) => {
-	// 		try {
-	// 			let id = await this.getCartId(user);
-	// 			this.dao
-	// 				.getProductInCart(product, id)
-	// 				.then(() => this.dao.increaseProductQuantityInCart(product, id))
-	// 				.catch(() => this.dao.insertProductInCart(product, id));
-	// 		} catch (err) {
-	// 			reject(err);
-	// 		}
-	// 	});
-	// }
+	async addToCart(user: User, product: string): Promise<Boolean> {
+		return new Promise<boolean>(async (resolve, reject) => {
+			let id: number;
+
+			await this.getCartId(user)
+				.then((val) => (id = val))
+				.catch(reject);
+
+			this.dao
+				.getProductInCart(product, id)
+				.then(() => this.dao.increaseProductQuantityInCart(product, id))
+				.catch((e) => {
+					if (e === ProductNotInCartError) this.dao.insertProductInCart(product, id);
+					else reject(e);
+				});
+			resolve(true);
+		});
+	}
 
 	/**
 	 * Retrieves the current cart for a specific user.
