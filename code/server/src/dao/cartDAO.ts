@@ -262,6 +262,38 @@ class CartDAO {
 			});
 		});
 	}
+
+	/**
+	 *	Deletes all the existing carts
+	 * @returns A Promise that resolves to true
+	 */
+	deleteAllCarts(): Promise<boolean> {
+		return new Promise<boolean>((resolve, reject) => {
+			const query = "DELETE FROM cart;";
+
+			db.run(query, [], async (err: Error | null, res: any) => {
+				console.log(err, res);
+				if (err) return reject(err);
+				resolve(true);
+			});
+		});
+	}
+
+	/**
+	 *	Deletes all the products existing in any cart
+	 * @returns A Promise that resolves to true
+	 */
+	deleteAllProductsInCarts(): Promise<boolean> {
+		return new Promise<boolean>((resolve, reject) => {
+			const query = "DELETE FROM productincart";
+
+			db.run(query, [], async (err: Error | null, res: any) => {
+				console.log(err, res);
+				if (err) return reject(err);
+				resolve(true);
+			});
+		});
+	}
 }
 
 export default CartDAO;

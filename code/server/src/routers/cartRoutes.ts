@@ -168,11 +168,16 @@ class CartRoutes {
 		 * It requires the user to be authenticated and to be either an admin or a manager.
 		 * It returns a 200 status code.
 		 */
-		this.router.delete("/", (req: any, res: any, next: any) =>
-			this.controller
-				.deleteAllCarts()
-				.then(() => res.status(200).end())
-				.catch((err: any) => next(err))
+		this.router.delete(
+			"/",
+			this.authenticator.isLoggedIn,
+			this.authenticator.isAdminOrManager,
+			this.errorHandler.validateRequest,
+			(req: any, res: any, next: any) =>
+				this.controller
+					.deleteAllCarts()
+					.then(() => res.status(200).end())
+					.catch((err: any) => next(err))
 		);
 
 		/**

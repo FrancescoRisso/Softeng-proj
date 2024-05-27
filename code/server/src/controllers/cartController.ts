@@ -161,7 +161,17 @@ class CartController {
 	 * Deletes all carts of all users.
 	 * @returns A Promise that resolves to `true` if all carts were successfully deleted.
 	 */
-	async deleteAllCarts() /**Promise<Boolean> */ {}
+	async deleteAllCarts(): Promise<Boolean> {
+		return new Promise<boolean>(async (resolve, reject) => {
+			try {
+				await this.dao.deleteAllProductsInCarts();
+				await this.dao.deleteAllCarts();
+				resolve(true);
+			} catch (e) {
+				reject(e);
+			}
+		});
+	}
 
 	/**
 	 * Retrieves all carts in the database.
