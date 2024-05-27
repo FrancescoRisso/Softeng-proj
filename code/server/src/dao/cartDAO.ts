@@ -178,6 +178,32 @@ class CartDAO {
 			}
 		});
 	}
+
+	/**
+	 *	Given a username, returns all the carts that that user has ever paid
+	 * @param id The username of the user being considered
+	 * @returns A Promise that resolves to the array of paid carts
+	 */
+	getUserAllPaidCarts(username: string): Promise<Cart[]> {
+		return new Promise<Cart[]>((resolve, reject) => {
+			const query = "SELECT id FROM cart WHERE customer = ? AND paid = 1";
+			let returnVal: Cart[] = [];
+
+			db.all(query, [username], async (err: Error | null, res: any[]) => {
+				if (err) return reject(err);
+
+				for (const cart of res)
+					try {
+						returnVal.push(await this.getCart(cart.id));
+					} catch (e) {
+						console.log(e);
+						return reject(e);
+					}
+
+				resolve(returnVal);
+			});
+		});
+	}
 }
 
 export default CartDAO;
