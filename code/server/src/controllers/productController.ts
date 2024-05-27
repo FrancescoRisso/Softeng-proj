@@ -1,3 +1,4 @@
+import { ProductNotFoundError } from "../errors/productError";
 import { Product } from "../components/product";
 import ProductDAO from "../dao/productDAO";
 
@@ -29,7 +30,9 @@ class ProductController {
 		details: string | null,
 		sellingPrice: number,
 		arrivalDate: string | null
-	) /**:Promise<void> */ {}
+	) /**:Promise<void> */ {
+		return await this.dao.registerProducts(model, category, quantity, details, sellingPrice, arrivalDate);
+	}
 
 	/**
 	 * Increases the available quantity of a product through the addition of new units.
@@ -38,7 +41,9 @@ class ProductController {
 	 * @param changeDate The optional date in which the change occurred.
 	 * @returns A Promise that resolves to the new available quantity of the product.
 	 */
-	async changeProductQuantity(model: string, newQuantity: number, changeDate: string | null) /**:Promise<number> */ {}
+	async changeProductQuantity(model: string, newQuantity: number, changeDate: string | null) /**:Promise<number> */ {
+		return this.dao.changeProductQuantity(model, newQuantity, changeDate);
+	}
 
 	/**
 	 * Decreases the available quantity of a product through the sale of units.
@@ -47,7 +52,9 @@ class ProductController {
 	 * @param sellingDate The optional date in which the sale occurred.
 	 * @returns A Promise that resolves to the new available quantity of the product.
 	 */
-	async sellProduct(model: string, quantity: number, sellingDate: string | null) /**:Promise<number> */ {}
+	async sellProduct(model: string, quantity: number, sellingDate: string | null) /**:Promise<number> */ {
+		return this.dao.sellProduct(model, quantity, sellingDate);
+	}
 
 	/**
 	 * Returns all products in the database, with the option to filter them by category or model.
@@ -57,7 +64,13 @@ class ProductController {
 	 * @returns A Promise that resolves to an array of Product objects.
 	 */
 	async getProducts(grouping: string | null, category: string | null, model: string | null): Promise<Product[]> {
-		return new Promise<Product[]>((rej, res) => res([]));
+		if (!grouping) {
+			return this.dao.getAllProducts();
+		} else if (grouping === "category" && category !== null) {
+			return this.dao.getProductsByCategory(category);
+		} else if (grouping === "model" && model !== null) {
+			return this.dao.getProductByModel(model);
+		}
 	}
 
 	/**
@@ -71,20 +84,42 @@ class ProductController {
 		grouping: string | null,
 		category: string | null,
 		model: string | null
-	) /**:Promise<Product[]> */ {}
+	) /**:Promise<Product[]> */ {
+		if (!grouping) return (await this.dao.getAllProducts()).filter((product) => product.quantity != 0);
+		else if (grouping === "category" && category !== null) {
+			return (await this.dao.getProductsByCategory(category)).filter((product) => product.quantity != 0);
+		} else if (grouping === "model" && model != null) {
+			return (await this.dao.getProductByModel(model)).filter((prod) => prod.quantity != 0);
+		}
+	}
 
 	/**
 	 * Deletes all products.
 	 * @returns A Promise that resolves to `true` if all products have been successfully deleted.
 	 */
-	async deleteAllProducts() /**:Promise <Boolean> */ {}
+	async deleteAllProducts() /**:Promise <Boolean> */ {
+		return this.dao.deleteProduct(null);
+	}
 
 	/**
 	 * Deletes one product, identified by its model
 	 * @param model The model of the product to delete
 	 * @returns A Promise that resolves to `true` if the product has been successfully deleted.
 	 */
-	async deleteProduct(model: string) /**:Promise <Boolean> */ {}
+	async deleteProduct(model: string) /**:Promise <Boolean> */ {
+		return this.dao.deleteProduct(model);
+	}
+
+	getProductByModel(model: string): Promise<Product> {
+		return new Promise<Product>(async (resolve, reject) => {
+			this.getProducts("model", null, model)
+				.then((vec) => {
+					if (vec.length === 0) reject(ProductNotFoundError);
+					resolve(vec[0]);
+				})
+				.catch(reject);
+		});
+	}
 }
 
 export default ProductController;
