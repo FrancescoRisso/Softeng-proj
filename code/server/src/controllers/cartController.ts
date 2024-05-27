@@ -143,7 +143,19 @@ class CartController {
 	 * @param user - The user who owns the cart.
 	 * @returns A Promise that resolves to `true` if the cart was successfully cleared.
 	 */
-	async clearCart(user: User) /*:Promise<Boolean> */ {}
+	async clearCart(user: User): Promise<Boolean> {
+		return new Promise<boolean>(async (resolve, reject) => {
+			try {
+				const id = await this.getCartId(user);
+				const products = (await this.getCart(user)).products;
+
+				for (const prod of products) this.dao.removeProductFromCart(prod.model, id);
+				resolve(true)
+			} catch (e) {
+				return reject(e);
+			}
+		});
+	}
 
 	/**
 	 * Deletes all carts of all users.

@@ -151,11 +151,16 @@ class CartRoutes {
 		 * It fails if the user does not have a current cart.
 		 * It returns a 200 status code if the products were removed from the cart.
 		 */
-		this.router.delete("/current", (req: any, res: any, next: any) =>
-			this.controller
-				.clearCart(req.user)
-				.then(() => res.status(200).end())
-				.catch((err) => next(err))
+		this.router.delete(
+			"/current",
+			this.authenticator.isLoggedIn,
+			this.authenticator.isCustomer,
+			this.errorHandler.validateRequest,
+			(req: any, res: any, next: any) =>
+				this.controller
+					.clearCart(req.user)
+					.then(() => res.status(200).end())
+					.catch((err) => next(err))
 		);
 
 		/**
