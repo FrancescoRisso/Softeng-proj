@@ -24,8 +24,8 @@ class CartDAO {
 		return new Promise<Cart>((resolve, reject) => {
 			const query = "SELECT * FROM cart WHERE customer = ? AND paid = 0";
 			db.get(query, [username], (err: Error | null, res: any) => {
-				if (err) reject(err);
-				if (!res) reject(CartNotFoundError);
+				if (err) return reject(err);
+				if (!res) return reject(CartNotFoundError);
 
 				this.getCartProducts(res.id)
 					.then((vec) => resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec)))
@@ -43,8 +43,8 @@ class CartDAO {
 		return new Promise<Cart>((resolve, reject) => {
 			const query = "SELECT * FROM cart WHERE id = ?";
 			db.get(query, [id], (err: Error | null, res: any) => {
-				if (err) reject(err);
-				if (!res) reject(CartNotFoundError);
+				if (err) return reject(err);
+				if (!res) return reject(CartNotFoundError);
 
 				this.getCartProducts(id)
 					.then((vec) => resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec)))
@@ -62,8 +62,8 @@ class CartDAO {
 		return new Promise<number>((resolve, reject) => {
 			const query = "SELECT id FROM cart WHERE customer = ? AND paid = 0";
 			db.get(query, [username], (err: Error | null, res: any) => {
-				if (err) reject(err);
-				if (!res) reject(CartNotFoundError);
+				if (err) return reject(err);
+				if (!res) return reject(CartNotFoundError);
 				resolve(res.id);
 			});
 		});
@@ -78,7 +78,7 @@ class CartDAO {
 		return new Promise<ProductInCart[]>((resolve, reject) => {
 			const query = "SELECT * FROM productincart WHERE cartId = ?";
 			db.all(query, [cartID], (err: Error | null, res: any[]) => {
-				if (err) reject(err);
+				if (err) return reject(err);
 
 				let vec: ProductInCart[] = [];
 
@@ -105,7 +105,7 @@ class CartDAO {
 
 					const query = 'INSERT INTO cart(customer, paid, paymentDate, total) VALUES (?, 0, "", 0)';
 					db.run(query, [username], (err: Error | null, res: any) => {
-						if (err) reject(err);
+						if (err) return reject(err);
 						resolve(true);
 					});
 				});
