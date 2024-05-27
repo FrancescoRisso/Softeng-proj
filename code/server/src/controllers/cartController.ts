@@ -128,8 +128,8 @@ class CartController {
 				product = await new ProductController().getProductByModel(model);
 
 				const productInCart = await this.dao.getProductInCart(product, id);
-				if (productInCart.quantity <= 1) this.dao.removeProductFromCart(product, id);
-				else this.dao.decreaseProductQuantityInCart(product, id);
+				if (productInCart.quantity <= 1) this.dao.removeProductFromCart(product.category, id);
+				else this.dao.decreaseProductQuantityInCart(product.model, id);
 			} catch (e) {
 				return reject(e);
 			}
