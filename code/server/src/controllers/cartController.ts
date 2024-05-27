@@ -2,9 +2,8 @@ import { Product } from "../components/product";
 import { Cart } from "../components/cart";
 import { User } from "../components/user";
 import CartDAO from "../dao/cartDAO";
-import { CartNotFoundError, ProductNotInCartError } from "../errors/cartError";
+import { CartNotFoundError, ProductNotInCartError, NegativeQuantityError } from "../errors/cartError";
 import ProductController from "./productController";
-import { NegativeQuantityError } from "../errors/productError";
 
 /**
  * Represents a controller for managing shopping carts.

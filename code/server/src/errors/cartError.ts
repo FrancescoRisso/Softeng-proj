@@ -4,6 +4,7 @@ const PRODUCT_NOT_IN_CART = "Product not in cart";
 const WRONG_USER_CART = "Cart belongs to another user";
 const EMPTY_CART = "Cart is empty";
 const CART_EXIST = "The user already has a cart";
+const NEGATIVE_QUANTITY = "There is not enough availability for a product";
 
 /**
  * Represents an error that occurs when a cart is not found.
@@ -83,11 +84,23 @@ class CartAlreadyExistsError extends Error {
 	}
 }
 
+class NegativeQuantityError extends Error {
+	customMessage: string;
+	customCode: number;
+
+	constructor() {
+		super();
+		this.customMessage = NEGATIVE_QUANTITY;
+		this.customCode = 409;
+	}
+}
+
 export {
 	CartNotFoundError,
 	ProductInCartError,
 	ProductNotInCartError,
 	WrongUserCartError,
 	EmptyCartError,
-	CartAlreadyExistsError
+	CartAlreadyExistsError,
+	NegativeQuantityError
 };
