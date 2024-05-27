@@ -9,6 +9,8 @@ import {
 	CartAlreadyExistsError
 } from "../errors/cartError";
 import { Product } from "../components/product";
+import ProductController from "../controllers/productController";
+import { NegativeQuantityError } from "../errors/cartError";
 
 /**
  * A class that implements the interaction with the database for all cart-related operations.
@@ -163,6 +165,36 @@ class CartDAO {
 					resolve(true);
 				}
 			);
+		});
+	}
+
+	/**
+	 * 	Marks a cart as paid
+	 * @param cardID - the id of the cart to be checked out
+	 * @returns A Promise that resolves to `true` if the cart was successfully checked out.
+	 */
+	checkoutCart(cartID: number): Promise<boolean> {
+		return new Promise<boolean>(async (resolve, reject) => {
+			try {
+				const products = await this.getCartProducts(cartID);
+				const prodContr = new ProductController();
+				const today = new Date().toString();
+
+				for (const order of products) {
+					const product = await prodContr.getProductByModel(order.model);
+					if (product.quantity < order.quantity) return reject(NegativeQuantityError);
+				}
+
+				for (const order of products) await prodContr.sellProduct(order.model, order.quantity, today);
+
+				const query = "UPDATE cart SET paid = 1 WHERE id = ?";
+				db.run(query, [cartID], (err: Error | null, res: any) => {
+					if (err) return reject(err);
+					resolve(true);
+				});
+			} catch (e) {
+				return reject(e);
+			}
 		});
 	}
 }

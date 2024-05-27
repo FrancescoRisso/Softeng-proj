@@ -33,7 +33,7 @@ class CartController {
 				id = await this.getCartId(user);
 				product = await new ProductController().getProductByModel(model);
 
-				if (product.quantity === 0) return reject(NegativeQuantityError);
+				if (product.quantity <= 0) return reject(NegativeQuantityError);
 
 				await this.dao.getProductInCart(product, id);
 				this.dao.increaseProductQuantityInCart(product, id);
@@ -90,9 +90,15 @@ class CartController {
 	 * Checks out the user's cart. We assume that payment is always successful, there is no need to implement anything related to payment.
 	 * @param user - The user whose cart should be checked out.
 	 * @returns A Promise that resolves to `true` if the cart was successfully checked out.
-	 *
 	 */
-	async checkoutCart(user: User) /**Promise<Boolean> */ {}
+	async checkoutCart(user: User): Promise<Boolean> {
+		return new Promise<boolean>(async (resolve, reject) => {
+			this.dao
+				.checkoutCart(await this.getCartId(user))
+				.then(resolve)
+				.catch(reject);
+		});
+	}
 
 	/**
 	 * Retrieves all paid carts for a specific customer.
