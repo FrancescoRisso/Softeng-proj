@@ -131,13 +131,18 @@ class CartRoutes {
 		 * It requires the model of the product to remove as a route parameter. The model must be a non-empty string, the product must exist, must be in the current cart, and the customer must have a current cart
 		 * It returns a 200 status code if the product was removed from the cart.
 		 */
-		this.router.delete("/products/:model", (req: any, res: any, next: any) =>
-			this.controller
-				.removeProductFromCart(req.user, req.params.model)
-				.then(() => res.status(200).end())
-				.catch((err) => {
-					next(err);
-				})
+		this.router.delete(
+			"/products/:model",
+			this.authenticator.isLoggedIn,
+			this.authenticator.isCustomer,
+			this.errorHandler.validateRequest,
+			(req: any, res: any, next: any) =>
+				this.controller
+					.removeProductFromCart(req.user, req.params.model)
+					.then(() => res.status(200).end())
+					.catch((err) => {
+						next(err);
+					})
 		);
 
 		/**

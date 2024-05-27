@@ -113,7 +113,7 @@ class CartDAO {
 	}
 
 	/**
-	 *	Creates an empty cart for a given user
+	 *	Increases the quantity of a product in a given cart
 	 * @param product The model of the product
 	 * @param cartID The ID of the cart where to search
 	 * @returns A Promise that resolves when the quantity is updated.
@@ -201,6 +201,39 @@ class CartDAO {
 					}
 
 				resolve(returnVal);
+			});
+		});
+	}
+
+	/**
+	 *	Decreases the quantity of a product in a given cart
+	 * @param product The model of the product
+	 * @param cartID The ID of the cart where to search
+	 * @returns A Promise that resolves when the quantity is updated.
+	 */
+	decreaseProductQuantityInCart(product: Product, cartID: number): Promise<null> {
+		return new Promise<null>((resolve, reject) => {
+			const query = "UPDATE productincart SET quantity = quantity - 1 WHERE cartId = ? AND model = ?";
+			db.run(query, [cartID, product.model], (err: Error | null, res: any) => {
+				if (err) reject(err);
+				resolve(null);
+			});
+		});
+	}
+
+	/**
+	 *	Inserts a new product inside a given cart
+	 * @param product The model of the product
+	 * @param cartID The ID of the cart where to search
+	 * @returns A Promise that resolves when the product is inserted.
+	 */
+	removeProductFromCart(product: Product, cartID: number): Promise<boolean> {
+		return new Promise<boolean>(async (resolve, reject) => {
+			const query = "DELETE FROM productincart WHERE model = ? AND cartId = ?";
+
+			db.run(query, [product.model, cartID], (err: Error | null, res: any) => {
+				if (err) reject(err);
+				resolve(true);
 			});
 		});
 	}

@@ -21,7 +21,7 @@ class CartController {
 	 * If the product is not in the cart, it should be added with a quantity of 1.
 	 * If there is no current unpaid cart in the database, then a new cart should be created.
 	 * @param user - The user to whom the product should be added.
-	 * @param productId - The model of the product to add.
+	 * @param model (formerly called productId)  - The model of the product to add.
 	 * @returns A Promise that resolves to `true` if the product was successfully added.
 	 */
 	async addToCart(user: User, model: string): Promise<Boolean> {
@@ -115,10 +115,28 @@ class CartController {
 	/**
 	 * Removes one product unit from the current cart. In case there is more than one unit in the cart, only one should be removed.
 	 * @param user The user who owns the cart.
-	 * @param product The model of the product to remove.
+	 * @param model (formerly called product) The model of the product to remove.
 	 * @returns A Promise that resolves to `true` if the product was successfully removed.
 	 */
-	async removeProductFromCart(user: User, product: string) /**Promise<Boolean> */ {}
+	async removeProductFromCart(user: User, model: string): Promise<Boolean> {
+		return new Promise<boolean>(async (resolve, reject) => {
+			let id: number;
+			let product: Product;
+
+			try {
+				id = await this.getCartId(user);
+				product = await new ProductController().getProductByModel(model);
+
+				const productInCart = await this.dao.getProductInCart(product, id);
+				if (productInCart.quantity <= 1) this.dao.removeProductFromCart(product, id);
+				else this.dao.decreaseProductQuantityInCart(product, id);
+			} catch (e) {
+				return reject(e);
+			}
+
+			resolve(true);
+		});
+	}
 
 	/**
 	 * Removes all products from the current cart.
