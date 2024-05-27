@@ -94,13 +94,18 @@ class CartRoutes {
 		 * It returns a 200 status code if the cart was checked out.
 		 * It fails if the cart is empty, there is no current cart in the database, or at least one of the products in the cart is not available in the required quantity.
 		 */
-		this.router.patch("/", (req: any, res: any, next: any) =>
-			this.controller
-				.checkoutCart(req.user)
-				.then(() => res.status(200).end())
-				.catch((err) => {
-					next(err);
-				})
+		this.router.patch(
+			"/",
+			this.authenticator.isLoggedIn,
+			this.authenticator.isCustomer,
+			this.errorHandler.validateRequest,
+			(req: any, res: any, next: any) =>
+				this.controller
+					.checkoutCart(req.user)
+					.then(() => res.status(200).end())
+					.catch((err) => {
+						next(err);
+					})
 		);
 
 		/**
@@ -108,11 +113,16 @@ class CartRoutes {
 		 * It requires the user to be logged in and to be a customer.
 		 * It returns the history of the logged in customer's carts (only carts that have been paid for are returned - the current cart is not included in the list).
 		 */
-		this.router.get("/history", (req: any, res: any, next: any) =>
-			this.controller
-				.getCustomerCarts(req.user)
-				.then((carts: any /**Cart[] */) => res.status(200).json(carts))
-				.catch((err) => next(err))
+		this.router.get(
+			"/history",
+			this.authenticator.isLoggedIn,
+			this.authenticator.isCustomer,
+			this.errorHandler.validateRequest,
+			(req: any, res: any, next: any) =>
+				this.controller
+					.getCustomerCarts(req.user)
+					.then((carts: any /**Cart[] */) => res.status(200).json(carts))
+					.catch((err) => next(err))
 		);
 
 		/**
