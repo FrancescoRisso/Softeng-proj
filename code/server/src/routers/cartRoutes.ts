@@ -180,11 +180,16 @@ class CartRoutes {
 		 * It requires the user to be authenticated and to be either an admin or a manager.
 		 * It returns an array of carts.
 		 */
-		this.router.get("/all", (req: any, res: any, next: any) =>
-			this.controller
-				.getAllCarts()
-				.then((carts: any /**Cart[] */) => res.status(200).json(carts))
-				.catch((err: any) => next(err))
+		this.router.get(
+			"/all",
+			this.authenticator.isLoggedIn,
+			this.authenticator.isAdminOrManager,
+			this.errorHandler.validateRequest,
+			(req: any, res: any, next: any) =>
+				this.controller
+					.getAllCarts()
+					.then((carts: Cart[]) => res.status(200).json(carts))
+					.catch((err: any) => next(err))
 		);
 	}
 }
