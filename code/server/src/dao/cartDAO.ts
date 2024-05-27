@@ -159,7 +159,7 @@ class CartDAO {
 			try {
 				const products = await this.getCartProducts(cartID);
 				const prodContr = new ProductController();
-				const today = new Date().toString();
+				const today = new Date().toISOString().split("T")[0];
 
 				for (const order of products) {
 					const product = await prodContr.getProductByModel(order.model);
@@ -168,8 +168,8 @@ class CartDAO {
 
 				for (const order of products) await prodContr.sellProduct(order.model, order.quantity, today);
 
-				const query = "UPDATE cart SET paid = 1 WHERE id = ?";
-				db.run(query, [cartID], (err: Error | null, res: any) => {
+				const query = "UPDATE cart SET paid = 1, paymentDate = ? WHERE id = ?";
+				db.run(query, [today, cartID], (err: Error | null, res: any) => {
 					if (err) return reject(err);
 					resolve(true);
 				});
