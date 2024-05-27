@@ -22,25 +22,6 @@ class CartDAO {
 	 * @param id The cart id to retreive
 	 * @returns A Promise that either resolves to the cart item, or rejects telling that the user has no active cart
 	 */
-	getUserCart(username: string): Promise<Cart> {
-		return new Promise<Cart>((resolve, reject) => {
-			const query = "SELECT * FROM cart WHERE customer = ? AND paid = 0";
-			db.get(query, [username], (err: Error | null, res: any) => {
-				if (err) return reject(err);
-				if (!res) return reject(CartNotFoundError);
-
-				this.getCartProducts(res.id)
-					.then((vec) => resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec)))
-					.catch(reject);
-			});
-		});
-	}
-
-	/**
-	 *	Given a cart ID, returns the corresponding Cart object
-	 * @param id The cart id to retreive
-	 * @returns A Promise that either resolves to the cart item, or rejects telling that the user has no active cart
-	 */
 	getCart(id: number): Promise<Cart> {
 		return new Promise<Cart>((resolve, reject) => {
 			const query = "SELECT * FROM cart WHERE id = ?";
