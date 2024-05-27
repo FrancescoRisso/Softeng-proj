@@ -237,6 +237,31 @@ class CartDAO {
 			});
 		});
 	}
+
+	/**
+	 *	Returns all the carts existing in the database (both paid an unpaid)
+	 * @returns A Promise that resolves to the array of paid carts
+	 */
+	getAllCarts(): Promise<Cart[]> {
+		return new Promise<Cart[]>((resolve, reject) => {
+			const query = "SELECT id FROM cart";
+			let returnVal: Cart[] = [];
+
+			db.all(query, [], async (err: Error | null, res: any[]) => {
+				if (err) return reject(err);
+
+				for (const cart of res)
+					try {
+						returnVal.push(await this.getCart(cart.id));
+					} catch (e) {
+						console.log(e);
+						return reject(e);
+					}
+
+				resolve(returnVal);
+			});
+		});
+	}
 }
 
 export default CartDAO;

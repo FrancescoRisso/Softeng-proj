@@ -150,7 +150,7 @@ class CartController {
 				const products = (await this.getCart(user)).products;
 
 				for (const prod of products) this.dao.removeProductFromCart(prod.model, id);
-				resolve(true)
+				resolve(true);
 			} catch (e) {
 				return reject(e);
 			}
@@ -167,7 +167,11 @@ class CartController {
 	 * Retrieves all carts in the database.
 	 * @returns A Promise that resolves to an array of carts.
 	 */
-	async getAllCarts() /*:Promise<Cart[]> */ {}
+	async getAllCarts(): Promise<Cart[]> {
+		return new Promise<Cart[]>((resolve, reject) => {
+			this.dao.getAllCarts().then(resolve).catch(reject);
+		});
+	}
 }
 
 export default CartController;
