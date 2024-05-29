@@ -61,11 +61,8 @@ class ProductController {
      * @param model An optional parameter. It can only be present if grouping is equal to "model" (in which case it must be present and not empty).
      * @returns A Promise that resolves to an array of Product objects.
      */
-    async getProducts(grouping: string | null, category: string | null, model: string | null) /**Promise<Product[]> */ {
-        if(!grouping) {
-            return await this.dao.getProducts();
-        }
-        //else if((grouping == "category") && (["Smartphone", "Laptop", "Appliance"].includes(category)));
+    async getProducts(grouping: string | null, category: string | null, model: string | null): Promise<Product[]> {
+        return await this.dao.getProducts(grouping, category, model);
      }
 
     /**
@@ -75,8 +72,8 @@ class ProductController {
      * @param model An optional parameter. It can only be present if grouping is equal to "model" (in which case it must be present and not empty).
      * @returns A Promise that resolves to an array of Product objects.
      */
-    async getAvailableProducts(grouping: string | null, category: string | null, model: string | null) /**:Promise<Product[]> */ {
-        return await this.dao.getAvailableProducts();
+    async getAvailableProducts(grouping: string | null, category: string | null, model: string | null): Promise<Product[]> {
+        return await this.dao.getAvailableProducts(grouping, category, model);
      }
 
     /**
