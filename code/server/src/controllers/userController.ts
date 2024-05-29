@@ -85,7 +85,6 @@ class UserController {
 	 * @returns A Promise that resolves to true if all non-Admin users have been deleted.
 	 */
 	async deleteAll(): Promise<boolean> {
-		this.dao.deleteNonAdmin().catch(console.log);
 		return this.dao.deleteNonAdmin();
 	}
 
