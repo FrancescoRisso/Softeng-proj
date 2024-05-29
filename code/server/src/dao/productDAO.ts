@@ -41,7 +41,7 @@ class ProductDAO {
      */
     async changeProductQuantity(model: string, quantity: number): Promise<void> {
         return new Promise<void>((resolve, reject) => {
-            db.run("UPDATE products SET quantity = ? WHERE model = ?", [quantity, model], (err) => {
+            db.run("UPDATE products SET quantity = quantity + ? WHERE model = ?", [quantity, model], (err) => {
                 if (err) reject(err);
                 resolve();
             });
