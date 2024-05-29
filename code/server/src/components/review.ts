@@ -1,3 +1,5 @@
+import moment from "moment";
+
 /**
  * Represents a review given by a customer to a purchased product
  */
@@ -22,6 +24,10 @@ class ProductReview {
         this.score = score
         this.date = date
         this.comment = comment
+    }
+
+    setReviewDate(){
+        this.date  = moment().format('YYYY-MM-DD');
     }
 }
 

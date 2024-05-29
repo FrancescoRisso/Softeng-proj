@@ -1,5 +1,8 @@
-import { User } from "../components/user";
+import {User} from "../components/user";
 import ReviewDAO from "../dao/reviewDAO";
+import {ProductReview} from "../components/review"
+import {NoReviewProductError, ExistingReviewError} from "../errors/reviewError";
+import {Role} from "../components/user";
 
 class ReviewController {
     private dao: ReviewDAO
@@ -16,14 +19,34 @@ class ReviewController {
      * @param comment The comment made by the user
      * @returns A Promise that resolves to nothing
      */
-    async addReview(model: string, user: User, score: number, comment: string) /**:Promise<void> */ { }
+    async addReview(model: string, user: User, score: number, comment: string) /**:Promise<void> */ {
+        try {
+            const u = new User('admin', 'vvvv', 'vvvv', Role.ADMIN, 'vvvv', 'vvvv')
+            if (await this.dao.userHasReview(model, u.username)){
+                return Promise.reject(new ExistingReviewError());
+            }
+            const productReview = new ProductReview(model, u.username, score, '', comment)
+            productReview.setReviewDate();
+            await this.dao.addReview(productReview);
+            return Promise.resolve(true);
+        } catch (error) {
+            return Promise.reject(error);
+        }
+    }
 
     /**
      * Returns all reviews for a product
      * @param model The model of the product to get reviews from
      * @returns A Promise that resolves to an array of ProductReview objects
      */
-    async getProductReviews(model: string) /**:Promise<ProductReview[]> */ { }
+    async getProductReviews(model: string) /**:Promise<ProductReview[]> */ {
+        try {
+            const reviews = await this.dao.getReviews(model);
+            return Promise.resolve(reviews);
+        } catch (error) {
+            return Promise.reject(error);
+        }
+    }
 
     /**
      * Deletes the review made by a user for a product
@@ -31,20 +54,47 @@ class ReviewController {
      * @param user The user who made the review to delete
      * @returns A Promise that resolves to nothing
      */
-    async deleteReview(model: string, user: User) /**:Promise<void> */ { }
+    async deleteReview(model: string, user: User) /**:Promise<void> */ {
+        try {
+            const u = new User('admin','vvvv','vvvv',Role.ADMIN,'vvvv','vvvv')
+            // todo check if product exist and return error if not
+            if (!await this.dao.userHasReview(model, u.username)){
+                return Promise.reject(new NoReviewProductError())
+            }
+            await this.dao.deleteUserReview(model, u.username);
+            return Promise.resolve();
+        }  catch (error) {
+            return Promise.reject(error);
+        }
+    }
 
     /**
      * Deletes all reviews for a product
      * @param model The model of the product to delete the reviews from
      * @returns A Promise that resolves to nothing
      */
-    async deleteReviewsOfProduct(model: string) /**:Promise<void> */ { }
+    async deleteReviewsOfProduct(model: string) /**:Promise<void> */ {
+        try {
+            //todo check if product exist and return error if not
+            await this.dao.deleteModelReviews(model);
+            return Promise.resolve();
+        }  catch (error) {
+            return Promise.reject(error);
+        }
+    }
 
     /**
      * Deletes all reviews of all products
      * @returns A Promise that resolves to nothing
      */
-    async deleteAllReviews() /**:Promise<void> */ { }
+    async deleteAllReviews() /**:Promise<void> */ {
+        try {
+            await this.dao.deleteAllReviews();
+            return Promise.resolve();
+        }  catch (error) {
+            return Promise.reject(error);
+        }
+    }
 }
 
 export default ReviewController;
