@@ -136,5 +136,23 @@ class UserDAO {
 			}
 		});
 	}
+
+	getUsersByRole(role: string): Promise<User[]> {
+		return new Promise<User[]>((resolve, reject) => {
+			try {
+				const sql = "SELECT * FROM users WHERE role = ?";
+				db.all(sql, [role], (err: Error | null, rows: any[]) => {
+					if (err) return reject(err);
+					return resolve(
+						rows.map(
+							(row) => new User(row.username, row.name, row.surname, row.role, row.address, row.birthdate)
+						)
+					);
+				});
+			} catch (error) {
+				reject(error);
+			}
+		});
+	}
 }
 export default UserDAO;
