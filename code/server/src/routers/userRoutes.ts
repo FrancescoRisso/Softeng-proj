@@ -258,12 +258,12 @@ class AuthRoutes {
 		 */
 		this.router.post(
 			"/",
-			param("username").exists(),
-			param("username").isString(),
-			param("username").notEmpty(),
-			param("password").exists(),
-			param("password").isString(),
-			param("password").notEmpty(),
+			body("username").exists(),
+			body("username").isString(),
+			body("username").notEmpty(),
+			body("password").exists(),
+			body("password").isString(),
+			body("password").notEmpty(),
 			this.errorHandler.validateRequest,
 			(req, res, next) =>
 				this.authService
