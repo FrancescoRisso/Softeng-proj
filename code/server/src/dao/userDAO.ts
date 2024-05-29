@@ -100,5 +100,35 @@ class UserDAO {
 
         })
     }
+
+
+    getUsers() :Promise <User[]>{
+        return new Promise<User[]>((resolve, reject) =>{
+
+
+            try {
+                const sql = "SELECT * FROM users "
+                db.all(sql, [], (err: Error | null, rows: any[]) => {
+                    if (err) {
+                        reject(err)
+                        return
+                    }
+                    if (!rows) {
+                        reject(new UserNotFoundError())
+                        return
+                    }
+                    let resault = [];
+                    for(const row of rows ){
+                         const user: User = new User(row.username, row.name, row.surname, row.role, row.address, row.birthdate)
+                    resault.push(user)
+                    }
+                   resolve(resault)
+                })
+            } catch (error) {
+                reject(error)
+            }
+        })
+
+    }
 }
 export default UserDAO
