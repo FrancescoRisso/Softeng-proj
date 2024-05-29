@@ -111,7 +111,7 @@ class UserRoutes {
 			(req: any, res: any, next: any) =>
 				this.controller
 					.getUsersByRole(req.params.role)
-					.then((users: any /**User[] */) => res.status(200).json(users))
+					.then((users: User[]) => res.status(200).json(users))
 					.catch((err) => next(err))
 		);
 
@@ -131,7 +131,7 @@ class UserRoutes {
 			(req: any, res: any, next: any) =>
 				this.controller
 					.getUserByUsername(req.user, req.params.username)
-					.then((user: any /**User */) => res.status(200).json(user))
+					.then((user: User) => res.status(200).json(user))
 					.catch((err) => next(err))
 		);
 

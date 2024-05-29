@@ -1,3 +1,4 @@
+import { UserNotAdminError } from "../errors/userError";
 import { User } from "../components/user";
 import UserDAO from "../dao/userDAO";
 
@@ -56,7 +57,13 @@ class UserController {
 	 * @param username - The username of the user to retrieve. The user must exist.
 	 * @returns A Promise that resolves to the user with the specified username.
 	 */
-	async getUserByUsername(user: User, username: string) /**:Promise<User> */ {}
+	async getUserByUsername(user: User, username: string): Promise<User> {
+		return new Promise<User>((resolve, reject) => {
+			if (user.role === "Admin") return resolve(this.dao.getUserByUsername(username));
+			else if (user.username === username) return resolve(user);
+			else return reject(UserNotAdminError);
+		});
+	}
 
 	/**
 	 * Deletes a specific user
