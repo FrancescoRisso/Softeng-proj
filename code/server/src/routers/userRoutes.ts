@@ -210,7 +210,7 @@ class UserRoutes {
 						req.body.birthdate,
 						req.params.username
 					)
-					.then((user: any /**User */) => res.status(200).json(user))
+					.then((user: User ) => res.status(200).json(user))
 					.catch((err: any) => next(err))
 		);
 	}

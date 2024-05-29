@@ -105,7 +105,17 @@ class UserController {
 		address: string,
 		birthdate: string,
 		username: string
-	) /**:Promise<User> */ {}
+	): Promise<User> {
+		return new Promise<User>((resolve, reject) => {
+			const newUser = new User(username, name, surname, user.role, address, birthdate);
+			if (user.username === username || user.role === "Admin")
+				this.dao
+					.updateInfo(newUser)
+					.then(() => resolve(newUser))
+					.catch(reject);
+			else return reject(UserNotAdminError);
+		});
+	}
 }
 
 export default UserController;
