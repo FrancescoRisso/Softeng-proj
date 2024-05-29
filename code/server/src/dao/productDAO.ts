@@ -72,36 +72,6 @@ class ProductDAO {
      * Retrieves all products from the database.
      * @returns A Promise that resolves to an array of Products or rejects with an error
      */
-    /*
-    async getProducts(): Promise<Product[]> {
-        return new Promise<Product[]>((resolve, reject) => {
-            db.all("SELECT * FROM products", (err, rows:any[]) => {
-                if (err) reject(err);
-                else resolve(rows.map(row => new Product(row.sellingPrice, row.model, row.category, row.arrivalDate, row.details, row.quantity)));
-            });
-        });
-    }
-    */
-
-    /**
-     * Retrieves all available products (quantity > 0) from the database.
-     * @returns A Promise that resolves to an array of Products or rejects with an error
-     */
-    /*
-    async getAvailableProducts(): Promise<Product[]> {
-        return new Promise<Product[]>((resolve, reject) => {
-            db.all("SELECT * FROM products WHERE quantity > 0", (err, rows:any[]) => {
-                if (err) reject(err);
-                else resolve(rows.map(row => new Product(row.sellingPrice, row.model, row.category, row.arrivalDate, row.details, row.quantity)));
-            });
-        });
-    }
-    */
-
-    /**
-     * Retrieves all products from the database.
-     * @returns A Promise that resolves to an array of Products or rejects with an error
-     */
     async getProducts(grouping?: string, category?: string, model?: string): Promise<Product[]> {
         let query = "SELECT * FROM products";
         if (grouping === 'category' && category) {

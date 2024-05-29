@@ -23,11 +23,6 @@ class ProductController {
      * @returns A Promise that resolves to nothing.
      */
     async registerProducts(model: string, category: string, quantity: number, details: string | null, sellingPrice: number, arrivalDate: string | null) /**:Promise<void> */ {
-        //const categoryEnum: Category = Category[category as keyof typeof Category];
-        //if (!categoryEnum) {
-        //    throw new Error(`Invalid category: ${category}`);
-        //}
-        //const product = new Product(sellingPrice, model, categoryEnum, arrivalDate, details, quantity);
         const product = new Product(sellingPrice, model, category as Category, arrivalDate, details, quantity);
         await this.dao.registerProduct(product);
      }
