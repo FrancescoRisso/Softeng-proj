@@ -79,6 +79,9 @@ class CartRoutes {
 			this.authenticator.isLoggedIn,
 			this.authenticator.isCustomer,
 			this.errorHandler.validateRequest,
+			body("model").exists(),
+			body("model").notEmpty(),
+			body("model").isString(),
 			(req: any, res: any, next: any) =>
 				this.controller
 					.addToCart(req.user, req.body.model)
@@ -136,6 +139,9 @@ class CartRoutes {
 			this.authenticator.isLoggedIn,
 			this.authenticator.isCustomer,
 			this.errorHandler.validateRequest,
+			param("model").exists(),
+			param("model").notEmpty(),
+			param("model").isString(),
 			(req: any, res: any, next: any) =>
 				this.controller
 					.removeProductFromCart(req.user, req.params.model)
