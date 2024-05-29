@@ -70,7 +70,7 @@ class UserRoutes {
 			body("role").exists(),
 			body("role").isString(),
 			body("role").notEmpty(),
-			body("role").matches(new RegExp("(Manager)|(User)|(Admin)")),
+			body("role").matches(new RegExp("(Manager)|(Customer)|(Admin)")),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
@@ -106,7 +106,7 @@ class UserRoutes {
 			param("role").exists(),
 			param("role").isString(),
 			param("role").notEmpty(),
-			param("role").matches(new RegExp("(Manager)|(User)|(Admin)")),
+			param("role").matches(new RegExp("(Manager)|(Customer)|(Admin)")),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
