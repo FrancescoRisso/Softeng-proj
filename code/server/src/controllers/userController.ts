@@ -84,7 +84,10 @@ class UserController {
 	 * Deletes all non-Admin users
 	 * @returns A Promise that resolves to true if all non-Admin users have been deleted.
 	 */
-	async deleteAll() {}
+	async deleteAll(): Promise<boolean> {
+		this.dao.deleteNonAdmin().catch(console.log);
+		return this.dao.deleteNonAdmin();
+	}
 
 	/**
 	 * Updates the personal information of one user. The user can only update their own information.

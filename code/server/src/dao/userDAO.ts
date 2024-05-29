@@ -168,5 +168,19 @@ class UserDAO {
 			}
 		});
 	}
+
+	deleteNonAdmin(): Promise<boolean> {
+		return new Promise<boolean>((resolve, reject) => {
+			try {
+				const sql = 'DELETE FROM users WHERE role != "Admin"';
+				db.run(sql, [], (err: Error | null, rows: any) => {
+					if (err) return reject(err);
+					return resolve(true);
+				});
+			} catch (error) {
+				reject(error);
+			}
+		});
+	}
 }
 export default UserDAO;
