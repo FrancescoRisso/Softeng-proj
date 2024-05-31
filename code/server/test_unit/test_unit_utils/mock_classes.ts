@@ -1,5 +1,9 @@
 import { jest } from "@jest/globals";
 import { Database } from "sqlite3";
+import ProductDAO from "../../src/dao/productDAO";
+import { Product } from "../../src/components/product";
+
+// general mock
 
 class mockGenerator<implType extends (...p: any[]) => any> {
 	mockItem;
@@ -25,7 +29,9 @@ class mockGenerator<implType extends (...p: any[]) => any> {
 	}
 }
 
-class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any) => Function> {
+// database mocks
+
+export class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any) => Function> {
 	constructor(object: any, funcName: string) {
 		super(
 			object,
@@ -39,4 +45,84 @@ class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any
 	}
 }
 
-export { mockGenerator, DBmockGenerator };
+// ProductDAO mocks
+
+export class ProdDAO_registerProduct_MockGenerator extends mockGenerator<
+	(ok: boolean, rej: Error | null) => (product: Product) => Promise<void>
+> {
+	constructor() {
+		super(
+			ProductDAO.prototype,
+			"registerProduct",
+			(ok: boolean, rej: Error | null) => (product: Product) =>
+				new Promise<void>((resolve, reject) => {
+					if (ok) resolve();
+					else reject(rej);
+				})
+		);
+	}
+}
+
+export class ProdDAO_sellProduct_MockGenerator extends mockGenerator<
+	(ok: boolean, rej: Error | null) => (model: string, quantity: number) => Promise<void>
+> {
+	constructor() {
+		super(
+			ProductDAO.prototype,
+			"sellProduct",
+			(ok: boolean, rej: Error | null) => (model: string, quantity: number) =>
+				new Promise<void>((resolve, reject) => {
+					if (ok) resolve();
+					else reject(rej);
+				})
+		);
+	}
+}
+
+export class ProdDAO_getProducts_MockGenerator extends mockGenerator<
+	(ok: Product[] | null, rej: Error | null) => () => Promise<Product[]>
+> {
+	constructor() {
+		super(
+			ProductDAO.prototype,
+			"getProducts",
+			(ok: Product[] | null, rej: Error | null) => () =>
+				new Promise<Product[]>((resolve, reject) => {
+					if (ok) resolve(ok);
+					else reject(rej);
+				})
+		);
+	}
+}
+
+export class ProdDAO_getAvailableProducts_MockGenerator extends mockGenerator<
+	(ok: Product[] | null, rej: Error | null) => () => Promise<Product[]>
+> {
+	constructor() {
+		super(
+			ProductDAO.prototype,
+			"getAvailableProducts",
+			(ok: Product[] | null, rej: Error | null) => () =>
+				new Promise<Product[]>((resolve, reject) => {
+					if (ok) resolve(ok);
+					else reject(rej);
+				})
+		);
+	}
+}
+
+export class ProdDAO_deleteAllProducts_MockGenerator extends mockGenerator<
+	(ok: boolean, rej: Error | null) => () => Promise<void>
+> {
+	constructor() {
+		super(
+			ProductDAO.prototype,
+			"deleteAllProducts",
+			(ok: boolean, rej: Error | null) => () =>
+				new Promise<void>((resolve, reject) => {
+					if (ok) resolve();
+					else reject(rej);
+				})
+		);
+	}
+}
