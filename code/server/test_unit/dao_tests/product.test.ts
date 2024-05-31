@@ -134,5 +134,16 @@ describe("ProductDAO", () => {
 
 			dbRunMock.mockClear();
 		});
+
+		test("Change quantity to a negative value", async () => {
+			const dao = new ProductDAO();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.changeProductQuantity("model", -10);
+			await expect(res).rejects.toBeDefined();
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+
+			dbRunMock.mockClear();
+		});
 	});
 });
