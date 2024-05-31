@@ -11,61 +11,42 @@ test("", () => {
 
 jest.mock("../../src/db/db.ts");
 
-const dbGet_mockGenerator = (mockErr: Error | null, mockRes: any) => {
-	return jest
-		.spyOn(db, "get")
-		.mockImplementation(
-			(query: string, params: any[], callback: (err: Error | null, res: any) => void): Database => {
-				callback(mockErr, mockRes);
-				return {} as Database;
-			}
+class mockGenerator<implType extends (...p: any[]) => any> {
+	mockItem;
+	impl: implType;
+
+	constructor(object: any, funcName: string, impl: implType) {
+		this.impl = impl;
+		this.mockItem = jest.spyOn(object, funcName);
+	}
+
+	mockAll(...params: Parameters<implType>) {
+		this.mockItem.mockImplementation(this.impl(...params));
+		return this;
+	}
+
+	mockSequence(paramsArray: Parameters<implType>[]) {
+		paramsArray.forEach((params) => this.mockItem.mockImplementationOnce(this.impl(...params)));
+		return this;
+	}
+
+	getMock() {
+		return this.mockItem;
+	}
+}
+
+class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any) => Function> {
+	constructor(object: any, funcName: string) {
+		super(
+			object,
+			funcName,
+			(mockErr, mockRes) =>
+				(query: string, params: any[], callback: (err: Error | null, res: any) => void): Database => {
+					callback(mockErr, mockRes);
+					return {} as Database;
+				}
 		);
-};
-
-const dbRun_mockGenerator = (mockErr: Error | null, mockRes: any) => {
-	return jest
-		.spyOn(db, "run")
-		.mockImplementation(
-			(query: string, params: any[], callback: (err: Error | null, res: any) => void): Database => {
-				callback(mockErr, mockRes);
-				return {} as Database;
-			}
-		);
-};
-
-const dbGet_mockGenerator_multiple = (params: [Error | null, any][]) => {
-	const mock = jest.spyOn(db, "get");
-
-	params.forEach(([mockErr, mockRes]) => {
-		mock.mockImplementationOnce(
-			(query: string, params: any[], callback: (err: Error | null, res: any) => void): Database => {
-				callback(mockErr, mockRes);
-				return {} as Database;
-			}
-		);
-	});
-
-	return mock;
-};
-
-const dbRun_mockGenerator_multiple = (params: [Error | null, any][]) => {
-	const mock = jest.spyOn(db, "run");
-
-	params.forEach(([mockErr, mockRes]) => {
-		mock.mockImplementationOnce(
-			(query: string, params: any[], callback: (err: Error | null, res: any) => void): Database => {
-				callback(mockErr, mockRes);
-				return {} as Database;
-			}
-		);
-	});
-
-	return mock;
-};
-
-class counter {
-	val: number;
-	sum = (newVal: number): number => (this.val += newVal);
+	}
 }
 
 describe("ProductDAO", () => {
@@ -74,8 +55,8 @@ describe("ProductDAO", () => {
 			const prod = new Product(1, "prod", Category.APPLIANCE, null, null, 1);
 			const dao = new ProductDAO();
 
-			const dbGetMock = dbGet_mockGenerator(null, null);
-			const dbRunMock = dbRun_mockGenerator(null, null);
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, null).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res = dao.registerProduct(prod);
 			expect(res).resolves.toBeUndefined();
@@ -90,8 +71,8 @@ describe("ProductDAO", () => {
 			const prod2 = new Product(1, "prod2", Category.APPLIANCE, null, null, 1);
 			const dao = new ProductDAO();
 
-			const dbGetMock = dbGet_mockGenerator(null, null);
-			const dbRunMock = dbRun_mockGenerator(null, null);
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, null).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res1 = dao.registerProduct(prod1);
 			const res2 = dao.registerProduct(prod2);
@@ -110,11 +91,13 @@ describe("ProductDAO", () => {
 			const prod2 = new Product(1, "prod1", Category.APPLIANCE, null, null, 1);
 			const dao = new ProductDAO();
 
-			const dbGetMock = dbGet_mockGenerator_multiple([
-				[null, null],
-				[null, JSON.stringify({ model: "prod1" })]
-			]);
-			const dbRunMock = dbRun_mockGenerator(null, null);
+			const dbGetMock = new DBmockGenerator(db, "get")
+				.mockSequence([
+					[null, null],
+					[null, JSON.stringify({ model: "prod1" })]
+				])
+				.getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res1 = dao.registerProduct(prod1);
 			const res2 = dao.registerProduct(prod2);
