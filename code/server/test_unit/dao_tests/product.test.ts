@@ -1,4 +1,4 @@
-import { describe, test, expect, jest } from "@jest/globals";
+import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductDAO from "../../src/dao/productDAO";
 import { Product, Category } from "../../src/components/product";
 import db from "../../src/db/db";
@@ -49,6 +49,10 @@ class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any
 	}
 }
 
+afterEach(() => {
+	jest.clearAllMocks();
+});
+
 describe("ProductDAO", () => {
 	describe("registerProduct", () => {
 		test("Successfully register new product", async () => {
@@ -61,9 +65,6 @@ describe("ProductDAO", () => {
 			const res = dao.registerProduct(prod);
 			await expect(res).resolves.toBeUndefined();
 			expect(dbGetMock).toHaveBeenCalledTimes(1);
-
-			dbGetMock.mockClear();
-			dbRunMock.mockClear();
 		});
 
 		test("Successfully register 2 products", async () => {
@@ -81,9 +82,6 @@ describe("ProductDAO", () => {
 			await expect(res2).resolves.toBeUndefined();
 			expect(dbGetMock).toHaveBeenCalledTimes(2);
 			expect(dbRunMock).toHaveBeenCalledTimes(2);
-
-			dbGetMock.mockClear();
-			dbRunMock.mockClear();
 		});
 
 		test("Register twice the same product", async () => {
@@ -106,9 +104,6 @@ describe("ProductDAO", () => {
 			await expect(res2).rejects.toBeInstanceOf(ProductAlreadyExistsError);
 			expect(dbGetMock).toHaveBeenCalledTimes(2);
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
-
-			dbGetMock.mockClear();
-			dbRunMock.mockClear();
 		});
 	});
 
@@ -120,8 +115,6 @@ describe("ProductDAO", () => {
 			const res = dao.changeProductQuantity("model", 10);
 			await expect(res).resolves.toBeUndefined();
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
-
-			dbRunMock.mockClear();
 		});
 
 		test("Change quantity of non existing product", async () => {
@@ -131,8 +124,6 @@ describe("ProductDAO", () => {
 			const res = dao.changeProductQuantity("model", 10);
 			await expect(res).rejects.toBeDefined();
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
-
-			dbRunMock.mockClear();
 		});
 
 		test("Change quantity to a negative value", async () => {
