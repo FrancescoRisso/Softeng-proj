@@ -111,4 +111,28 @@ describe("ProductDAO", () => {
 			dbRunMock.mockClear();
 		});
 	});
+
+	describe("changeProductQuantity", () => {
+		test("Change quantity of existing product", async () => {
+			const dao = new ProductDAO();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.changeProductQuantity("model", 10);
+			expect(res).resolves.toBeUndefined();
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+
+			dbRunMock.mockClear();
+		});
+
+		test("Change quantity of non existing product", async () => {
+			const dao = new ProductDAO();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(Error(), null).getMock();
+
+			const res = dao.changeProductQuantity("model", 10);
+			expect(res).rejects.toBeDefined();
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+
+			dbRunMock.mockClear();
+		});
+	});
 });
