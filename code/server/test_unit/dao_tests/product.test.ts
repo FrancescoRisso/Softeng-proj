@@ -2,8 +2,9 @@ import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductDAO from "../../src/dao/productDAO";
 import { Product, Category } from "../../src/components/product";
 import db from "../../src/db/db";
-import { Database, Statement } from "sqlite3";
+import { Database } from "sqlite3";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
+import _ from "underscore";
 
 test("", () => {
 	expect(1).toEqual(1);
@@ -48,6 +49,30 @@ class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any
 		);
 	}
 }
+
+type ProductObj = {
+	sellingPrice: number;
+	model: string;
+	category: Category;
+	arrivalDate: string;
+	details: string;
+	quantity: number;
+};
+
+const getRandomProduct = (): ProductObj => {
+	const id = _.random(1000);
+	return {
+		sellingPrice: _.random(100),
+		model: `Random product #${id}`,
+		arrivalDate: "2024-01-01",
+		details: `Description of random product #${id}`,
+		quantity: _.random(100),
+		category: _.sample([Category.APPLIANCE, Category.LAPTOP, Category.SMARTPHONE]) || Category.APPLIANCE
+	};
+};
+
+const productObjToClass = ({ sellingPrice, model, category, arrivalDate, details, quantity }: ProductObj) =>
+	new Product(sellingPrice, model, category, arrivalDate, details, quantity);
 
 afterEach(() => {
 	jest.clearAllMocks();
