@@ -232,7 +232,7 @@ describe("ProductDAO", () => {
 	});
 
 	describe("getAvailableProducts", () => {
-		test("Successfully get all products", async () => {
+		test("Successfully get all available products", async () => {
 			const dao = new ProductDAO();
 
 			const products_asObj = new Array(5).map(getRandomProduct);
@@ -248,7 +248,7 @@ describe("ProductDAO", () => {
 	});
 
 	describe("deleteAllProducts", () => {
-		test("Successfully get all products", async () => {
+		test("Successfully delete all products", async () => {
 			const dao = new ProductDAO();
 			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
