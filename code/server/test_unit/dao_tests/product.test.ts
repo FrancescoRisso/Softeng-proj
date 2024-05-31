@@ -230,4 +230,20 @@ describe("ProductDAO", () => {
 			expect(dbAllMock).toHaveBeenCalledTimes(1);
 		});
 	});
+
+	describe("getAvailableProducts", () => {
+		test("Successfully get all products", async () => {
+			const dao = new ProductDAO();
+
+			const products_asObj = new Array(5).map(getRandomProduct);
+			const products_asProd = products_asObj.map(productObjToClass);
+
+			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
+
+			const res = dao.getAvailableProducts();
+			await expect(res).resolves.toEqual(products_asProd);
+
+			expect(dbAllMock).toHaveBeenCalledTimes(1);
+		});
+	});
 });
