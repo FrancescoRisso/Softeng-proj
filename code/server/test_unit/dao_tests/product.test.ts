@@ -130,6 +130,34 @@ describe("ProductDAO", () => {
 			expect(dbGetMock).toHaveBeenCalledTimes(2);
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 		});
+
+		test("Error in the db during db.get", async () => {
+			const prod = new Product(1, "prod", Category.APPLIANCE, null, null, 1);
+			const dao = new ProductDAO();
+
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(Error(), null).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.registerProduct(prod);
+			await expect(res).rejects.toBeDefined();
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+			expect(dbRunMock).toHaveBeenCalledTimes(0);
+		});
+
+		test("Error in the db during db.run", async () => {
+			const prod = new Product(1, "prod", Category.APPLIANCE, null, null, 1);
+			const dao = new ProductDAO();
+
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, null).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(Error(), null).getMock();
+
+			const res = dao.registerProduct(prod);
+			await expect(res).rejects.toBeDefined();
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+		});
 	});
 
 	describe("changeProductQuantity", () => {
@@ -213,6 +241,32 @@ describe("ProductDAO", () => {
 			expect(dbGetMock).toHaveBeenCalledTimes(1);
 			expect(dbRunMock).toHaveBeenCalledTimes(0);
 		});
+
+		test("Error in the db during db.get", async () => {
+			jest.clearAllMocks();
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(Error(), null).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.sellProduct("model", 5);
+			await expect(res).rejects.toBeDefined();
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+			expect(dbRunMock).toHaveBeenCalledTimes(0);
+		});
+
+		test("Error in the db during db.get", async () => {
+			jest.clearAllMocks();
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, { quantity: 10 }).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(Error(), null).getMock();
+
+			const res = dao.sellProduct("model", 5);
+			await expect(res).rejects.toBeDefined();
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+		});
 	});
 
 	describe("getProducts", () => {
@@ -226,6 +280,16 @@ describe("ProductDAO", () => {
 
 			const res = dao.getProducts();
 			await expect(res).resolves.toEqual(products_asProd);
+
+			expect(dbAllMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Error in the db during db.all", async () => {
+			const dao = new ProductDAO();
+			const dbAllMock = new DBmockGenerator(db, "all").mockAll(Error(), null).getMock();
+
+			const res = dao.getProducts();
+			await expect(res).rejects.toBeDefined();
 
 			expect(dbAllMock).toHaveBeenCalledTimes(1);
 		});
@@ -245,6 +309,16 @@ describe("ProductDAO", () => {
 
 			expect(dbAllMock).toHaveBeenCalledTimes(1);
 		});
+
+		test("Error in the db during db.all", async () => {
+			const dao = new ProductDAO();
+			const dbAllMock = new DBmockGenerator(db, "all").mockAll(Error(), null).getMock();
+
+			const res = dao.getAvailableProducts();
+			await expect(res).rejects.toBeDefined();
+
+			expect(dbAllMock).toHaveBeenCalledTimes(1);
+		});
 	});
 
 	describe("deleteAllProducts", () => {
@@ -254,6 +328,16 @@ describe("ProductDAO", () => {
 
 			const res = dao.deleteAllProducts();
 			await expect(res).resolves.toBeUndefined();
+
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Error in the db during db.run", async () => {
+			const dao = new ProductDAO();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(Error(), null).getMock();
+
+			const res = dao.deleteAllProducts();
+			await expect(res).rejects.toBeDefined();
 
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 		});
@@ -276,6 +360,16 @@ describe("ProductDAO", () => {
 
 			const res = dao.deleteProduct("prod");
 			await expect(res).rejects.toBeUndefined();
+
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Error in the db during db.run", async () => {
+			const dao = new ProductDAO();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(Error(), null).getMock();
+
+			const res = dao.deleteProduct("prod");
+			await expect(res).rejects.toBeDefined();
 
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 		});
