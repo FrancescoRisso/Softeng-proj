@@ -2,53 +2,15 @@ import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductDAO from "../../src/dao/productDAO";
 import { Product, Category } from "../../src/components/product";
 import db from "../../src/db/db";
-import { Database } from "sqlite3";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
 import _ from "underscore";
+import { DBmockGenerator } from "../test_unit_utils/mock_classes";
 
 test("", () => {
 	expect(1).toEqual(1);
 });
 
 jest.mock("../../src/db/db.ts");
-
-class mockGenerator<implType extends (...p: any[]) => any> {
-	mockItem;
-	impl: implType;
-
-	constructor(object: any, funcName: string, impl: implType) {
-		this.impl = impl;
-		this.mockItem = jest.spyOn(object, funcName);
-	}
-
-	mockAll(...params: Parameters<implType>) {
-		this.mockItem.mockImplementation(this.impl(...params));
-		return this;
-	}
-
-	mockSequence(paramsArray: Parameters<implType>[]) {
-		paramsArray.forEach((params) => this.mockItem.mockImplementationOnce(this.impl(...params)));
-		return this;
-	}
-
-	getMock() {
-		return this.mockItem;
-	}
-}
-
-class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any) => Function> {
-	constructor(object: any, funcName: string) {
-		super(
-			object,
-			funcName,
-			(mockErr, mockRes) =>
-				(query: string, params: any[], callback: (err: Error | null, res: any) => void): Database => {
-					callback(mockErr, mockRes);
-					return {} as Database;
-				}
-		);
-	}
-}
 
 type ProductObj = {
 	sellingPrice: number;
