@@ -59,7 +59,7 @@ describe("ProductDAO", () => {
 			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res = dao.registerProduct(prod);
-			expect(res).resolves.toBeUndefined();
+			await expect(res).resolves.toBeUndefined();
 			expect(dbGetMock).toHaveBeenCalledTimes(1);
 
 			dbGetMock.mockClear();
@@ -77,8 +77,8 @@ describe("ProductDAO", () => {
 			const res1 = dao.registerProduct(prod1);
 			const res2 = dao.registerProduct(prod2);
 
-			expect(res1).resolves.toBeUndefined();
-			expect(res2).resolves.toBeUndefined();
+			await expect(res1).resolves.toBeUndefined();
+			await expect(res2).resolves.toBeUndefined();
 			expect(dbGetMock).toHaveBeenCalledTimes(2);
 			expect(dbRunMock).toHaveBeenCalledTimes(2);
 
@@ -102,8 +102,8 @@ describe("ProductDAO", () => {
 			const res1 = dao.registerProduct(prod1);
 			const res2 = dao.registerProduct(prod2);
 
-			expect(res1).resolves.toBeUndefined();
-			expect(res2).rejects.toBeInstanceOf(ProductAlreadyExistsError);
+			await expect(res1).resolves.toBeUndefined();
+			await expect(res2).rejects.toBeInstanceOf(ProductAlreadyExistsError);
 			expect(dbGetMock).toHaveBeenCalledTimes(2);
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 
@@ -118,7 +118,7 @@ describe("ProductDAO", () => {
 			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res = dao.changeProductQuantity("model", 10);
-			expect(res).resolves.toBeUndefined();
+			await expect(res).resolves.toBeUndefined();
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 
 			dbRunMock.mockClear();
@@ -129,7 +129,7 @@ describe("ProductDAO", () => {
 			const dbRunMock = new DBmockGenerator(db, "run").mockAll(Error(), null).getMock();
 
 			const res = dao.changeProductQuantity("model", 10);
-			expect(res).rejects.toBeDefined();
+			await expect(res).rejects.toBeDefined();
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 
 			dbRunMock.mockClear();
