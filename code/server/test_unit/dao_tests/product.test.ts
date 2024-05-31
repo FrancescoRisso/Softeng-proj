@@ -246,4 +246,16 @@ describe("ProductDAO", () => {
 			expect(dbAllMock).toHaveBeenCalledTimes(1);
 		});
 	});
+
+	describe("deleteAllProducts", () => {
+		test("Successfully get all products", async () => {
+			const dao = new ProductDAO();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.deleteAllProducts();
+			await expect(res).resolves.toBeUndefined();
+
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+		});
+	});
 });
