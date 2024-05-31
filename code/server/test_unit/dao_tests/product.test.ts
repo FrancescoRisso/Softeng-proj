@@ -3,7 +3,7 @@ import ProductDAO from "../../src/dao/productDAO";
 import { Product, Category } from "../../src/components/product";
 import db from "../../src/db/db";
 import { Database, Statement } from "sqlite3";
-import { ProductAlreadyExistsError } from "../../src/errors/productError";
+import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
 
 test("", () => {
 	expect(1).toEqual(1);
@@ -133,8 +133,60 @@ describe("ProductDAO", () => {
 			const res = dao.changeProductQuantity("model", -10);
 			await expect(res).rejects.toBeDefined();
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
+		});
+	});
 
-			dbRunMock.mockClear();
+	describe("sellProduct", () => {
+		test("Sell a correct amount of an existing product", async () => {
+			jest.clearAllMocks();
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, { quantity: 10 }).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.sellProduct("model", 5);
+			await expect(res).resolves.toBeUndefined();
+
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Sell a negative amount of an existing product", async () => {
+			jest.clearAllMocks();
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, { quantity: 10 }).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.sellProduct("model", -5);
+			await expect(res).rejects.toBeUndefined();
+
+			expect(dbRunMock).toHaveBeenCalledTimes(1);
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Sell an amount of an existing product, greater than the available quantity", async () => {
+			jest.clearAllMocks();
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, { quantity: 10 }).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.sellProduct("model", 15);
+			await expect(res).rejects.toBeInstanceOf(LowProductStockError);
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+			expect(dbRunMock).toHaveBeenCalledTimes(0);
+		});
+
+		test("Sell an amount of a non-existing product", async () => {
+			jest.clearAllMocks();
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, null).getMock();
+			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
+
+			const res = dao.sellProduct("model", 15);
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+			expect(dbRunMock).toHaveBeenCalledTimes(0);
 		});
 	});
 });
