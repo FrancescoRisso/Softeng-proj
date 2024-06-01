@@ -1,11 +1,12 @@
 import {
 	ProdDAO_registerProduct_MockGenerator,
-	ProdDAO_changeProductQuantity_MockGenerator
+	ProdDAO_changeProductQuantity_MockGenerator,
+	ProdDAO_sellProduct_MockGenerator
 } from "../test_unit_utils/mock_classes";
 import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductController from "../../src/controllers/productController";
 import ProductDAO from "../../src/dao/productDAO";
-import { ProductAlreadyExistsError } from "../../src/errors/productError";
+import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
 import { Category } from "../../src/components/product";
 
 test("", () => {
@@ -139,8 +140,9 @@ describe("productController", () => {
 			const controller = new ProductController();
 			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
 
+			// assuming the current product quantity is 5
 			const res = controller.changeProductQuantity("model", 10, null);
-			await expect(res).rejects.toBeDefined();
+			await expect(res).resolves.toBe(15);
 
 			expect(mock).toHaveBeenCalledTimes(1);
 		});
@@ -150,6 +152,74 @@ describe("productController", () => {
 			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
 
 			const res = controller.changeProductQuantity("model", 10, "01-01-2024");
+			await expect(res).rejects.toBeDefined();
+
+			expect(mock).toHaveBeenCalledTimes(0);
+		});
+
+		test("Date is in the future", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+
+			const res = controller.changeProductQuantity("model", 10, tomorrow);
+			await expect(res).rejects.toBeDefined();
+
+			expect(mock).toHaveBeenCalledTimes(0);
+		});
+	});
+
+	describe("sellProduct", () => {
+		test("Correctly sell a product", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
+			const today = new Date().toISOString().split("T")[0];
+
+			// assuming the current product quantity is 10
+			const res = controller.sellProduct("model", 5, today);
+			await expect(res).resolves.toBe(5);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Sell a non-existing product", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(false, new ProductNotFoundError()).getMock();
+			const today = new Date().toISOString().split("T")[0];
+
+			const res = controller.sellProduct("model", 10, today);
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Sell more than the available quantity", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(false, new LowProductStockError()).getMock();
+			const today = new Date().toISOString().split("T")[0];
+
+			const res = controller.sellProduct("model", 10, today);
+			await expect(res).rejects.toBeInstanceOf(LowProductStockError);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Date is not present", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
+
+			// assuming there is 15 in stock
+			const res = controller.sellProduct("model", 10, null);
+			await expect(res).resolves.toBe(5);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Date is in the wrong format", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
+
+			const res = controller.sellProduct("model", 10, "01-01-2024");
 			await expect(res).rejects.toBeDefined();
 
 			expect(mock).toHaveBeenCalledTimes(0);
