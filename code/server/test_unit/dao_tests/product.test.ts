@@ -297,7 +297,7 @@ describe("ProductDAO", () => {
 			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res = dao.deleteProduct("prod");
-			await expect(res).rejects.toBeUndefined();
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 		});
