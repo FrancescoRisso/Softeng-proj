@@ -4,7 +4,8 @@ import {
 	ProdDAO_sellProduct_MockGenerator,
 	ProdDAO_getProducts_MockGenerator,
 	ProdDAO_getAvailableProducts_MockGenerator,
-	ProdDAO_deleteAllProducts_MockGenerator
+	ProdDAO_deleteAllProducts_MockGenerator,
+	ProdDAO_deleteProduct_MockGenerator
 } from "../test_unit_utils/mock_classes";
 import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductController from "../../src/controllers/productController";
@@ -533,6 +534,28 @@ describe("productController", () => {
 
 			const res = controller.deleteAllProducts();
 			await expect(res).rejects.toBeDefined();
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("deleteProduct", () => {
+		test("Successfully delete an existing product", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_deleteProduct_MockGenerator().mockAll(true, null).getMock();
+
+			const res = controller.deleteProduct("test");
+			await expect(res).resolves.toBe(true);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Delete a non-existing product", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_deleteProduct_MockGenerator().mockAll(false, new ProductNotFoundError()).getMock();
+
+			const res = controller.deleteProduct("test");
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 
 			expect(mock).toHaveBeenCalledTimes(1);
 		});
