@@ -305,7 +305,7 @@ describe("productController", () => {
 			const res = controller.getProducts("category", "test", null);
 			await expect(res).rejects.toBeDefined();
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock).toHaveBeenCalledTimes(0);
 		});
 
 		test("Filter (with results) by model", async () => {
@@ -349,7 +349,7 @@ describe("productController", () => {
 			const res = controller.getProducts("test", null, null);
 			await expect(res).rejects.toBeDefined();
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock).toHaveBeenCalledTimes(0);
 		});
 	});
 
@@ -447,7 +447,7 @@ describe("productController", () => {
 			const res = controller.getAvailableProducts("category", "test", null);
 			await expect(res).rejects.toBeDefined();
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock).toHaveBeenCalledTimes(0);
 		});
 
 		test("Filter (with results) by model", async () => {
@@ -513,7 +513,7 @@ describe("productController", () => {
 			const res = controller.getAvailableProducts("test", null, null);
 			await expect(res).rejects.toBeDefined();
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock).toHaveBeenCalledTimes(0);
 		});
 	});
 });
