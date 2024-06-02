@@ -211,7 +211,7 @@ describe("ProductDAO", () => {
 		test("Successfully get all products", async () => {
 			const dao = new ProductDAO();
 
-			const products_asObj = new Array(5).map(getRandomProductObj);
+			const products_asObj = new Array(5).fill(0).map(getRandomProductObj);
 			const products_asProd = products_asObj.map(productObjToClass);
 
 			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
@@ -237,7 +237,7 @@ describe("ProductDAO", () => {
 		test("Successfully get all available products", async () => {
 			const dao = new ProductDAO();
 
-			const products_asObj = new Array(5).map(getRandomProductObj);
+			const products_asObj = new Array(5).fill(0).map(getRandomProductObj);
 			const products_asProd = products_asObj.map(productObjToClass);
 
 			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
