@@ -93,9 +93,8 @@ class CartController {
 	 */
 	async checkoutCart(user: User): Promise<Boolean> {
 		return new Promise<boolean>(async (resolve, reject) => {
-			this.dao
-				.checkoutCart(await this.getCartId(user))
-				.then(resolve)
+			this.getCartId(user)
+				.then((cart) => this.dao.checkoutCart(cart).then(resolve).catch(reject))
 				.catch(reject);
 		});
 	}
