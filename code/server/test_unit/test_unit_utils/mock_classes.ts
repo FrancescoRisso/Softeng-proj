@@ -127,6 +127,22 @@ export class ProdDAO_deleteAllProducts_MockGenerator extends mockGenerator<
 	}
 }
 
+export class ProdDAO_deleteProduct_MockGenerator extends mockGenerator<
+	(ok: boolean, rej: Error | null) => (model: string) => Promise<void>
+> {
+	constructor() {
+		super(
+			ProductDAO.prototype,
+			"deleteAllProducts",
+			(ok: boolean, rej: Error | null) => (model: string) =>
+				new Promise<void>((resolve, reject) => {
+					if (ok) resolve();
+					else reject(rej);
+				})
+		);
+	}
+}
+
 export class ProdDAO_changeProductQuantity_MockGenerator extends mockGenerator<
 	(ok: boolean, rej: Error | null) => (model: string, quantity: number) => Promise<void>
 > {
