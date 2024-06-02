@@ -101,16 +101,16 @@ describe('checkoutCart', () => {
     });
     test("fail", async () => {
         jest.spyOn(CartController.prototype, "getCartId").mockRejectedValueOnce(new Error());
-        jest.spyOn(CartDAO.prototype, "checkoutCart").mockRejectedValueOnce(new Error());
+        jest.spyOn(CartDAO.prototype, "checkoutCart")
 
         const cartController = new CartController();
         try {
             await cartController.checkoutCart(user)
             fail()
         } catch (err) {
-            // todo to be updated when fixed
             expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
-            expect(CartDAO.prototype.checkoutCart).toHaveBeenCalledTimes(1)
+            expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user)
+            expect(CartDAO.prototype.checkoutCart).toHaveBeenCalledTimes(0)
         }
     });
 })
