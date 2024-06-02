@@ -9,7 +9,7 @@ import ProductController from "../../src/controllers/productController";
 import ProductDAO from "../../src/dao/productDAO";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
 import { Category } from "../../src/components/product";
-import { getRandomProduct } from "../test_unit_utils/product_utils";
+import { getRandomProduct, getRandomProductObj, productObjToClass } from "../test_unit_utils/product_utils";
 
 test("", () => {
 	expect(1).toEqual(1);
@@ -242,7 +242,7 @@ describe("productController", () => {
 	describe("getProducts", () => {
 		test("Get all products (with all null parameters)", async () => {
 			const controller = new ProductController();
-			const array = Array(5).map(getRandomProduct);
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts(null, null, null);
@@ -253,7 +253,7 @@ describe("productController", () => {
 
 		test("Get all products (with non-null category)", async () => {
 			const controller = new ProductController();
-			const array = Array(5).map(getRandomProduct);
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts(null, "test", null);
@@ -264,7 +264,7 @@ describe("productController", () => {
 
 		test("Get all products (with non-null model)", async () => {
 			const controller = new ProductController();
-			const array = Array(5).map(getRandomProduct);
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts(null, null, "test");
@@ -275,12 +275,7 @@ describe("productController", () => {
 
 		test("Filter by category", async () => {
 			const controller = new ProductController();
-
-			const array = Array(5).map(getRandomProduct);
-			array[0].category = Category.SMARTPHONE;
-			array[1].category = Category.APPLIANCE;
-			array[2].category = Category.LAPTOP;
-
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts("category", "Laptop", null);
@@ -291,12 +286,7 @@ describe("productController", () => {
 
 		test("Filter by category (with non-null model)", async () => {
 			const controller = new ProductController();
-
-			const array = Array(5).map(getRandomProduct);
-			array[0].category = Category.SMARTPHONE;
-			array[1].category = Category.APPLIANCE;
-			array[2].category = Category.LAPTOP;
-
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts("category", "Laptop", "model");
@@ -308,7 +298,7 @@ describe("productController", () => {
 		test("Filter by invalid category", async () => {
 			const controller = new ProductController();
 
-			const array = Array(5).map(getRandomProduct);
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts("category", "test", null);
@@ -319,23 +309,18 @@ describe("productController", () => {
 
 		test("Filter (with results) by model", async () => {
 			const controller = new ProductController();
+			const array = new Array(5).fill(0).map(getRandomProductObj);
+			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array.map(productObjToClass), null).getMock();
 
-			const array = Array(5).map(getRandomProduct);
-			array[0].model = "model";
-
-			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
-
-			const res = controller.getProducts("model", null, "model");
-			await expect(res).resolves.toEqual([array[0]]);
+			const res = controller.getProducts("model", null, array[0].model);
+			await expect(res).resolves.toEqual([productObjToClass(array[0])]);
 
 			expect(mock).toHaveBeenCalledTimes(1);
 		});
 
 		test("Filter (without results) by model", async () => {
 			const controller = new ProductController();
-
-			const array = Array(5).map(getRandomProduct);
-
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts("model", null, "model");
@@ -346,14 +331,22 @@ describe("productController", () => {
 
 		test("Filter by model (with non-null category)", async () => {
 			const controller = new ProductController();
+			const array = new Array(5).fill(0).map(getRandomProductObj);
+			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array.map(productObjToClass), null).getMock();
 
-			const array = Array(5).map(getRandomProduct);
-			array[0].model = "model";
+			const res = controller.getProducts("model", "category", array[0].model);
+			await expect(res).resolves.toEqual([productObjToClass(array[0])]);
 
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Invalid grouping setting", async () => {
+			const controller = new ProductController();
+			const array = new Array(5).fill(0).map(getRandomProduct);
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
-			const res = controller.getProducts("model", "category", "model");
-			await expect(res).resolves.toEqual([array[0]]);
+			const res = controller.getProducts("test", null, null);
+			await expect(res).rejects.toBeDefined();
 
 			expect(mock).toHaveBeenCalledTimes(1);
 		});
