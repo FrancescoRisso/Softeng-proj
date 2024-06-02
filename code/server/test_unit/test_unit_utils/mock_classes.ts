@@ -2,8 +2,9 @@ import { jest } from "@jest/globals";
 import { Database } from "sqlite3";
 import ProductDAO from "../../src/dao/productDAO";
 import { Product } from "../../src/components/product";
+import ProductController from "../../src/controllers/productController";
 
-// general mock
+// #region general mock
 
 class mockGenerator<implType extends (...p: any[]) => any> {
 	mockItem;
@@ -29,7 +30,7 @@ class mockGenerator<implType extends (...p: any[]) => any> {
 	}
 }
 
-// database mocks
+// #region database mocks
 
 export class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockRes: any) => Function> {
 	constructor(object: any, funcName: string) {
@@ -45,7 +46,7 @@ export class DBmockGenerator extends mockGenerator<(mockErr: Error | null, mockR
 	}
 }
 
-// ProductDAO mocks
+// #region ProductDAO mocks
 
 export class ProdDAO_registerProduct_MockGenerator extends mockGenerator<
 	(ok: boolean, rej: Error | null) => (product: Product) => Promise<void>
@@ -153,6 +154,151 @@ export class ProdDAO_changeProductQuantity_MockGenerator extends mockGenerator<
 			(ok: boolean, rej: Error | null) => (model: string, quantity: number) =>
 				new Promise<void>((resolve, reject) => {
 					if (ok) resolve();
+					else reject(rej);
+				})
+		);
+	}
+}
+
+// #region productController mocks
+
+export class ProdContr_registerProducts_MockGenerator extends mockGenerator<
+	(
+		rej: Error | null
+	) => (
+		model: string,
+		category: string,
+		quantity: number,
+		details: string | null,
+		sellingPrice: number,
+		arrivalDate: string | null
+	) => Promise<void>
+> {
+	constructor() {
+		super(
+			ProductController.prototype,
+			"registerProduct",
+			(rej: Error | null) =>
+				(
+					model: string,
+					category: string,
+					quantity: number,
+					details: string | null,
+					sellingPrice: number,
+					arrivalDate: string | null
+				) =>
+					new Promise<void>((resolve, reject) => {
+						if (!rej) resolve();
+						else reject(rej);
+					})
+		);
+	}
+}
+
+export class ProdContr_changeProductQuantity_MockGenerator extends mockGenerator<
+	(
+		ok: number | null,
+		rej: Error | null
+	) => (model: string, quantity: number, changeDate: string | null) => Promise<number>
+> {
+	constructor() {
+		super(
+			ProductController.prototype,
+			"changeProductQuantity",
+			(ok: number | null, rej: Error | null) => (model: string, quantity: number, changeDate: string | null) =>
+				new Promise<number>((resolve, reject) => {
+					if (ok) resolve(ok);
+					else reject(rej);
+				})
+		);
+	}
+}
+
+export class ProdContr_sellProduct_MockGenerator extends mockGenerator<
+	(
+		ok: number | null,
+		rej: Error | null
+	) => (model: string, quantity: number, sellingDate: string | null) => Promise<number>
+> {
+	constructor() {
+		super(
+			ProductController.prototype,
+			"sellProduct",
+			(ok: number | null, rej: Error | null) => (model: string, quantity: number, sellingDate: string | null) =>
+				new Promise<number>((resolve, reject) => {
+					if (ok) resolve(ok);
+					else reject(rej);
+				})
+		);
+	}
+}
+
+export class ProdContr_getProducts_MockGenerator extends mockGenerator<
+	(
+		ok: Product[] | null,
+		rej: Error | null
+	) => (grouping: string | null, category: string | null, model: string | null) => Promise<Product[]>
+> {
+	constructor() {
+		super(
+			ProductController.prototype,
+			"getProducts",
+			(ok: Product[] | null, rej: Error | null) =>
+				(grouping: string | null, category: string | null, model: string | null) =>
+					new Promise<Product[]>((resolve, reject) => {
+						if (ok) resolve(ok);
+						else reject(rej);
+					})
+		);
+	}
+}
+
+export class ProdContr_getAvailableProducts_MockGenerator extends mockGenerator<
+	(
+		ok: Product[] | null,
+		rej: Error | null
+	) => (grouping: string | null, category: string | null, model: string | null) => Promise<Product[]>
+> {
+	constructor() {
+		super(
+			ProductController.prototype,
+			"getAvailableProducts",
+			(ok: Product[] | null, rej: Error | null) =>
+				(grouping: string | null, category: string | null, model: string | null) =>
+					new Promise<Product[]>((resolve, reject) => {
+						if (ok) resolve(ok);
+						else reject(rej);
+					})
+		);
+	}
+}
+
+export class ProdContr_deleteAllProducts_MockGenerator extends mockGenerator<
+	(ok: boolean, rej: Error | null) => () => Promise<boolean>
+> {
+	constructor() {
+		super(
+			ProductController.prototype,
+			"deleteAllProducts",
+			(ok: boolean, rej: Error | null) => () =>
+				new Promise<boolean>((resolve, reject) => {
+					if (ok) resolve(ok);
+					else reject(rej);
+				})
+		);
+	}
+}
+
+export class ProdContr_deleteProduct_MockGenerator extends mockGenerator<
+	(ok: boolean, rej: Error | null) => (model: string) => Promise<boolean>
+> {
+	constructor() {
+		super(
+			ProductController.prototype,
+			"deleteProduct",
+			(ok: boolean, rej: Error | null) => (model: string) =>
+				new Promise<boolean>((resolve, reject) => {
+					if (ok) resolve(ok);
 					else reject(rej);
 				})
 		);
