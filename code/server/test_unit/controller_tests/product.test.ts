@@ -2,7 +2,8 @@ import {
 	ProdDAO_registerProduct_MockGenerator,
 	ProdDAO_changeProductQuantity_MockGenerator,
 	ProdDAO_sellProduct_MockGenerator,
-	ProdDAO_getProducts_MockGenerator
+	ProdDAO_getProducts_MockGenerator,
+	ProdDAO_getAvailableProducts_MockGenerator
 } from "../test_unit_utils/mock_classes";
 import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductController from "../../src/controllers/productController";
@@ -346,6 +347,170 @@ describe("productController", () => {
 			const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getProducts("test", null, null);
+			await expect(res).rejects.toBeDefined();
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("getAvailableProducts", () => {
+		test("Get all available products (with all null parameters)", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts(null, null, null);
+			await expect(res).resolves.toEqual(array);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Get all available products (with non-null category)", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts(null, "test", null);
+			await expect(res).resolves.toEqual(array);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Get all available products (with non-null model)", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts(null, null, "test");
+			await expect(res).resolves.toEqual(array);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Filter by category", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts("category", "Laptop", null);
+			await expect(res).resolves.toEqual(array.filter((prod) => prod.category === Category.LAPTOP));
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Filter by category (with non-null model)", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts("category", "Laptop", "model");
+			await expect(res).resolves.toEqual(array.filter((prod) => prod.category === Category.LAPTOP));
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Filter by invalid category", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts("category", "test", null);
+			await expect(res).rejects.toBeDefined();
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Filter (with results) by model", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts("model", null, array[0].model);
+			await expect(res).resolves.toEqual([array[0]]);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Filter (without results) by model", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts("model", null, "model");
+			await expect(res).resolves.toEqual([]);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Filter by model (with non-null category)", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator()
+				.mockAll(array, null)
+				.getMock();
+
+			const res = controller.getAvailableProducts("model", "category", array[0].model);
+			await expect(res).resolves.toEqual([array[0]]);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Invalid grouping setting", async () => {
+			const controller = new ProductController();
+
+			const array = new Array(5)
+				.fill(0)
+				.map(getRandomProduct)
+				.filter((prod) => prod.quantity > 0);
+				
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+
+			const res = controller.getAvailableProducts("test", null, null);
 			await expect(res).rejects.toBeDefined();
 
 			expect(mock).toHaveBeenCalledTimes(1);
