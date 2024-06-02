@@ -78,10 +78,10 @@ class CartRoutes {
 			"/",
 			this.authenticator.isLoggedIn,
 			this.authenticator.isCustomer,
-			this.errorHandler.validateRequest,
 			body("model").exists(),
 			body("model").notEmpty(),
 			body("model").isString(),
+			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.addToCart(req.user, req.body.model)
@@ -138,10 +138,10 @@ class CartRoutes {
 			"/products/:model",
 			this.authenticator.isLoggedIn,
 			this.authenticator.isCustomer,
-			this.errorHandler.validateRequest,
 			param("model").exists(),
 			param("model").notEmpty(),
 			param("model").isString(),
+			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.removeProductFromCart(req.user, req.params.model)
