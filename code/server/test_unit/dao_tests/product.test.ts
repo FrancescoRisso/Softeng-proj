@@ -3,38 +3,14 @@ import ProductDAO from "../../src/dao/productDAO";
 import { Product, Category } from "../../src/components/product";
 import db from "../../src/db/db";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
-import _ from "underscore";
 import { DBmockGenerator } from "../test_unit_utils/mock_classes";
+import { getRandomProductObj, productObjToClass } from "../test_unit_utils/product_utils";
 
 test("", () => {
 	expect(1).toEqual(1);
 });
 
 jest.mock("../../src/db/db.ts");
-
-type ProductObj = {
-	sellingPrice: number;
-	model: string;
-	category: Category;
-	arrivalDate: string;
-	details: string;
-	quantity: number;
-};
-
-const getRandomProduct = (): ProductObj => {
-	const id = _.random(1000);
-	return {
-		sellingPrice: _.random(100),
-		model: `Random product #${id}`,
-		arrivalDate: "2024-01-01",
-		details: `Description of random product #${id}`,
-		quantity: _.random(100),
-		category: _.sample([Category.APPLIANCE, Category.LAPTOP, Category.SMARTPHONE]) || Category.APPLIANCE
-	};
-};
-
-const productObjToClass = ({ sellingPrice, model, category, arrivalDate, details, quantity }: ProductObj) =>
-	new Product(sellingPrice, model, category, arrivalDate, details, quantity);
 
 afterEach(() => {
 	jest.clearAllMocks();
@@ -235,7 +211,7 @@ describe("ProductDAO", () => {
 		test("Successfully get all products", async () => {
 			const dao = new ProductDAO();
 
-			const products_asObj = new Array(5).map(getRandomProduct);
+			const products_asObj = new Array(5).map(getRandomProductObj);
 			const products_asProd = products_asObj.map(productObjToClass);
 
 			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
@@ -261,7 +237,7 @@ describe("ProductDAO", () => {
 		test("Successfully get all available products", async () => {
 			const dao = new ProductDAO();
 
-			const products_asObj = new Array(5).map(getRandomProduct);
+			const products_asObj = new Array(5).map(getRandomProductObj);
 			const products_asProd = products_asObj.map(productObjToClass);
 
 			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
