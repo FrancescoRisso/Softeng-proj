@@ -3,7 +3,8 @@ import {
 	ProdDAO_changeProductQuantity_MockGenerator,
 	ProdDAO_sellProduct_MockGenerator,
 	ProdDAO_getProducts_MockGenerator,
-	ProdDAO_getAvailableProducts_MockGenerator
+	ProdDAO_getAvailableProducts_MockGenerator,
+	ProdDAO_deleteAllProducts_MockGenerator
 } from "../test_unit_utils/mock_classes";
 import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductController from "../../src/controllers/productController";
@@ -490,9 +491,7 @@ describe("productController", () => {
 				.map(getRandomProduct)
 				.filter((prod) => prod.quantity > 0);
 
-			const mock = new ProdDAO_getAvailableProducts_MockGenerator()
-				.mockAll(array, null)
-				.getMock();
+			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getAvailableProducts("model", "category", array[0].model);
 			await expect(res).resolves.toEqual([array[0]]);
@@ -507,13 +506,35 @@ describe("productController", () => {
 				.fill(0)
 				.map(getRandomProduct)
 				.filter((prod) => prod.quantity > 0);
-				
+
 			const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
 
 			const res = controller.getAvailableProducts("test", null, null);
 			await expect(res).rejects.toBeDefined();
 
 			expect(mock).toHaveBeenCalledTimes(0);
+		});
+	});
+
+	describe("deleteAllProducts", () => {
+		test("Successfully delete all products", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_deleteAllProducts_MockGenerator().mockAll(true, null).getMock();
+
+			const res = controller.deleteAllProducts();
+			await expect(res).resolves.toBe(true);
+
+			expect(mock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Db errors occurred", async () => {
+			const controller = new ProductController();
+			const mock = new ProdDAO_deleteAllProducts_MockGenerator().mockAll(false, Error()).getMock();
+
+			const res = controller.deleteAllProducts();
+			await expect(res).rejects.toBeDefined();
+
+			expect(mock).toHaveBeenCalledTimes(1);
 		});
 	});
 });
