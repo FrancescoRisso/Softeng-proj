@@ -133,7 +133,7 @@ export class ProdDAO_deleteProduct_MockGenerator extends mockGenerator<
 	constructor() {
 		super(
 			ProductDAO.prototype,
-			"deleteAllProducts",
+			"deleteProduct",
 			(ok: boolean, rej: Error | null) => (model: string) =>
 				new Promise<void>((resolve, reject) => {
 					if (ok) resolve();
