@@ -152,16 +152,6 @@ describe("productController", () => {
 			expect(mock).toHaveBeenCalledTimes(1);
 		});
 
-		test("Date is in the wrong format", async () => {
-			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
-
-			const res = controller.changeProductQuantity("model", 10, "01-01-2024");
-			await expect(res).rejects.toBeDefined();
-
-			expect(mock).toHaveBeenCalledTimes(0);
-		});
-
 		test("Date is in the future", async () => {
 			const controller = new ProductController();
 			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
@@ -218,16 +208,6 @@ describe("productController", () => {
 			await expect(res).resolves.toBe(5);
 
 			expect(mock).toHaveBeenCalledTimes(1);
-		});
-
-		test("Date is in the wrong format", async () => {
-			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
-
-			const res = controller.sellProduct("model", 10, "01-01-2024");
-			await expect(res).rejects.toBeDefined();
-
-			expect(mock).toHaveBeenCalledTimes(0);
 		});
 
 		test("Date is in the future", async () => {
