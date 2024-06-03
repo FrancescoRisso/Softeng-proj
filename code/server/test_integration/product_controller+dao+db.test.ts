@@ -408,4 +408,16 @@ describe("productController", () => {
 			await expect(res).rejects.toBeDefined();
 		});
 	});
+
+	describe("deleteAllProducts", () => {
+		test("Successfully delete all products", async () => {
+			const controller = new ProductController();
+
+			const res = controller.deleteAllProducts();
+			await expect(res).resolves.toBe(true);
+
+			const dbRes = query_db("SELECT model FROM products ORDER BY model");
+			await expect(dbRes).resolves.toEqual([]);
+		});
+	});
 });
