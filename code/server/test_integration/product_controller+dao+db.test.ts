@@ -1,7 +1,7 @@
 import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
 import { emptyDB, insertDefaultProduct, query_db } from "./utils";
 import ProductController from "../src/controllers/productController";
-import { ProductAlreadyExistsError } from "../src/errors/productError";
+import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../src/errors/productError";
 
 beforeEach(insertDefaultProduct);
 afterEach(async () => await emptyDB());
@@ -141,4 +141,59 @@ describe("productController", () => {
 		});
 	});
 
+	describe("sellProduct", () => {
+		test("Correctly sell a product", async () => {
+			const controller = new ProductController();
+			const today = new Date().toISOString().split("T")[0];
+
+			const res = controller.sellProduct("prod", 5, today);
+			await expect(res).resolves.toBe(5);
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 5 }]);
+		});
+
+		test("Sell a non-existing product", async () => {
+			const controller = new ProductController();
+			const today = new Date().toISOString().split("T")[0];
+
+			const res = controller.sellProduct("invalid_prod", 10, today);
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+
+		test("Sell more than the available quantity", async () => {
+			const controller = new ProductController();
+			const today = new Date().toISOString().split("T")[0];
+
+			const res = controller.sellProduct("prod", 20, today);
+			await expect(res).rejects.toBeInstanceOf(LowProductStockError);
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+
+		test("Date is not present", async () => {
+			const controller = new ProductController();
+
+			const res = controller.sellProduct("prod", 5, null);
+			await expect(res).resolves.toBe(5);
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 5 }]);
+		});
+
+		test("Date is in the future", async () => {
+			const controller = new ProductController();
+			const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+
+			const res = controller.changeProductQuantity("prod", 10, tomorrow);
+			await expect(res).rejects.toBeDefined();
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+	});
 });
