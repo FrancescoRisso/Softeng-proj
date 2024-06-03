@@ -206,4 +206,26 @@ describe("ProductDAO", () => {
 			await expect(dbRes).resolves.toEqual([]);
 		});
 	});
+
+	describe("deleteProduct", () => {
+		test("Successfully delete a product", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.deleteProduct("prod");
+			await expect(res).resolves.toBeUndefined();
+
+			const dbRes = query_db("SELECT model FROM products");
+			await expect(dbRes).resolves.toEqual([]);
+		});
+
+		test("Delete a non-existing product", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.deleteProduct("prod2");
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+
+			const dbRes = query_db("SELECT model FROM products");
+			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+		});
+	});
 });
