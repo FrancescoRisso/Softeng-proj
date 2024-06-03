@@ -420,4 +420,26 @@ describe("productController", () => {
 			await expect(dbRes).resolves.toEqual([]);
 		});
 	});
+
+	describe("deleteProduct", () => {
+		test("Successfully delete an existing product", async () => {
+			const controller = new ProductController();
+
+			const res = controller.deleteProduct("test");
+			await expect(res).resolves.toBe(true);
+
+			const dbRes = query_db("SELECT model FROM products ORDER BY model");
+			await expect(dbRes).resolves.toEqual([]);
+		});
+
+		test("Delete a non-existing product", async () => {
+			const controller = new ProductController();
+			
+			const res = controller.deleteProduct("test");
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+
+			const dbRes = query_db("SELECT model FROM products ORDER BY model");
+			await expect(dbRes).resolves.toEqual([{model: "prod"}]);
+		});
+	});
 });
