@@ -1,4 +1,4 @@
-import { describe, test, expect, jest, afterEach } from "@jest/globals";
+import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
 import ProductDAO from "../src/dao/productDAO";
 import { Product, Category } from "../src/components/product";
 import db from "../src/db/db";
@@ -10,25 +10,51 @@ test("", () => {
 	expect(1).toEqual(1);
 });
 
+const emptyDB = (): Promise<void> => {
+	return new Promise<void>((resolve, reject) => {
+		db.run("DELETE FROM productreview", (err: any, _: any) => {
+			if (err) return reject();
+			db.run("DELETE FROM productincart", (err: any, _: any) => {
+				if (err) return reject();
+				db.run("DELETE FROM cart", (err: any, _: any) => {
+					if (err) return reject();
+					db.run("DELETE FROM products", (err: any, _: any) => {
+						if (err) return reject();
+						db.run("DELETE FROM users", (err: any, _: any) => {
+							if (err) return reject();
+							resolve();
+						});
+					});
+				});
+			});
+		});
+	});
+};
+
 afterEach(async () => {
-	await db.run("DELETE FROM productreview");
-	await db.run("DELETE FROM productincart");
-	await db.run("DELETE FROM cart");
-	await db.run("DELETE FROM products");
-	await db.run("DELETE FROM users");
+	await emptyDB();
+});
+
+beforeEach(async () => {
+	await db.run(
+		`INSERT INTO products
+		(sellingPrice, model, category, arrivalDate, details, quantity)
+		VALUES
+		(1, "prod", "Laptop", null, null, 10)`
+	);
 });
 
 describe("ProductDAO", () => {
 	describe("registerProduct", () => {
 		test("Successfully register new product", async () => {
-			const prod = new Product(1, "prod", Category.APPLIANCE, null, null, 1);
+			const prod = new Product(1, "product", Category.APPLIANCE, null, null, 1);
 			const dao = new ProductDAO();
 
 			const res = dao.registerProduct(prod);
 			await expect(res).resolves.toBeUndefined();
 
-			const dbRes = query_db("SELECT model FROM products");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			const dbRes = query_db("SELECT model FROM products ORDER BY model");
+			await expect(dbRes).resolves.toEqual([{ model: "prod" }, { model: "product" }]);
 		});
 
 		test("Successfully register 2 products", async () => {
@@ -42,8 +68,8 @@ describe("ProductDAO", () => {
 			await expect(res1).resolves.toBeUndefined();
 			await expect(res2).resolves.toBeUndefined();
 
-			const dbRes = query_db("SELECT model FROM products");
-			await expect(dbRes).resolves.toEqual([{ model: "prod1" }, { model: "prod2" }]);
+			const dbRes = query_db("SELECT model FROM products ORDER BY model");
+			await expect(dbRes).resolves.toEqual([{ model: "prod" }, { model: "prod1" }, { model: "prod2" }]);
 		});
 
 		test("Register twice the same product", async () => {
@@ -57,8 +83,8 @@ describe("ProductDAO", () => {
 			await expect(res1).resolves.toBeUndefined();
 			await expect(res2).rejects.toBeInstanceOf(ProductAlreadyExistsError);
 
-			const dbRes = query_db("SELECT model FROM products");
-			await expect(dbRes).resolves.toEqual([{ model: "prod1" }]);
+			const dbRes = query_db("SELECT model FROM products ORDER BY MODEL");
+			await expect(dbRes).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
 		});
 	});
 });
