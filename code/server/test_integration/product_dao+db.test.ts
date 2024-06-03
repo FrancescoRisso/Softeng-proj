@@ -3,7 +3,7 @@ import ProductDAO from "../src/dao/productDAO";
 import { Product, Category } from "../src/components/product";
 import db from "../src/db/db";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../src/errors/productError";
-import { getRandomProductObj, productObjToClass } from "../test_unit/test_unit_utils/product_utils";
+import { getRandomProduct, productObjToClass } from "../test_unit/test_unit_utils/product_utils";
 import { query_db } from "./utils";
 
 test("", () => {
@@ -85,6 +85,38 @@ describe("ProductDAO", () => {
 
 			const dbRes = query_db("SELECT model FROM products ORDER BY MODEL");
 			await expect(dbRes).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+		});
+	});
+
+	describe("changeProductQuantity", () => {
+		test("Change quantity of existing product", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.changeProductQuantity("prod", 20);
+			await expect(res).resolves.toBeUndefined();
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 20 }]);
+		});
+
+		test("Change quantity of non existing product", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.changeProductQuantity("test", 20);
+			await expect(res).rejects.toBeDefined();
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+
+		test("Change quantity to a negative value", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.changeProductQuantity("prod", -20);
+			await expect(res).rejects.toBeDefined();
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
 		});
 	});
 });
