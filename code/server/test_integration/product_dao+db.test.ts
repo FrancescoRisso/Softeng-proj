@@ -194,4 +194,16 @@ describe("ProductDAO", () => {
 			await expect(dbRes).resolves.toEqual([{ model: "prod" }, { model: "prod2" }]);
 		});
 	});
+
+	describe("deleteAllProducts", () => {
+		test("Successfully delete all products", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.deleteAllProducts();
+			await expect(res).resolves.toBeUndefined();
+
+			const dbRes = query_db("SELECT model FROM products");
+			await expect(dbRes).resolves.toEqual([]);
+		});
+	});
 });
