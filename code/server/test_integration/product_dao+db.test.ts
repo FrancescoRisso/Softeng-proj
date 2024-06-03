@@ -44,6 +44,8 @@ beforeEach(async () => {
 	);
 });
 
+const getDefaultProduct = () => new Product(1, "prod", Category.LAPTOP, null, null, 10);
+
 describe("ProductDAO", () => {
 	describe("registerProduct", () => {
 		test("Successfully register new product", async () => {
@@ -159,6 +161,18 @@ describe("ProductDAO", () => {
 
 			const dbRes = query_db("SELECT quantity FROM products");
 			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+	});
+
+	describe("getProducts", () => {
+		test("Successfully get all products", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.getProducts();
+			await expect(res).resolves.toEqual([getDefaultProduct()]);
+
+			const dbRes = query_db("SELECT model FROM products");
+			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
 		});
 	});
 });
