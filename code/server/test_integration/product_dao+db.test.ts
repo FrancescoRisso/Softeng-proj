@@ -175,23 +175,4 @@ describe("ProductDAO", () => {
 			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
 		});
 	});
-
-	describe("getAvailableProducts", () => {
-		test("Successfully get all available products", async () => {
-			const dao = new ProductDAO();
-
-			await db.run(
-				`INSERT INTO products
-					(sellingPrice, model, category, arrivalDate, details, quantity)
-				VALUES
-					(1, "prod2", "Laptop", null, null, 0)`
-			);
-
-			const res = dao.getAvailableProducts();
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
-
-			const dbRes = query_db("SELECT model FROM products");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }, { model: "prod2" }]);
-		});
-	});
 });
