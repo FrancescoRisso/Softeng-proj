@@ -119,4 +119,46 @@ describe("ProductDAO", () => {
 			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
 		});
 	});
+
+	describe("sellProduct", () => {
+		test("Sell a correct amount of an existing product", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.sellProduct("prod", 5);
+			await expect(res).resolves.toBeUndefined();
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 5 }]);
+		});
+
+		test("Sell a negative amount of an existing product", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.sellProduct("prod", -5);
+			await expect(res).rejects.toBeUndefined();
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+
+		test("Sell an amount of an existing product, greater than the available quantity", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.sellProduct("prod", 15);
+			await expect(res).rejects.toBeInstanceOf(LowProductStockError);
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+
+		test("Sell an amount of a non-existing product", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.sellProduct("model", 5);
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+
+			const dbRes = query_db("SELECT quantity FROM products");
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
+		});
+	});
 });
