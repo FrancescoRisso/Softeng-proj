@@ -97,6 +97,18 @@ class ProductController {
         await this.dao.deleteProduct(model);
      }
 
+	 async getProductByModel(model: string): Promise<Product> {
+		return new Promise<Product>(async (resolve, reject) => {
+			try {
+				const products: Product[] = await new ProductController().getProducts("model", null, model);
+				console.log(products);
+				if (products.length < 1) return reject(Error);
+				return resolve(products[0]);
+			} catch (e) {
+				return reject(e);
+			}
+		});
+	}
 }
 
 export default ProductController;
