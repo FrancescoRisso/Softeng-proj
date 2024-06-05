@@ -4,6 +4,7 @@ import { User } from "../components/user";
 import CartDAO from "../dao/cartDAO";
 import { CartNotFoundError, ProductNotInCartError, NegativeQuantityError } from "../errors/cartError";
 import ProductController from "./productController";
+import ProductDAO from "../dao/productDAO";
 
 /**
  * Represents a controller for managing shopping carts.
@@ -31,7 +32,7 @@ class CartController {
 
 			try {
 				id = await this.getCartId(user);
-				product = await new ProductController().getProductByModel(model);
+				product = await new ProductDAO().getProductByModel(model);
 
 				if (product.quantity <= 0) return reject(NegativeQuantityError);
 
@@ -124,7 +125,7 @@ class CartController {
 
 			try {
 				id = await this.getCartId(user);
-				product = await new ProductController().getProductByModel(model);
+				product = await new ProductDAO().getProductByModel(model);
 
 				const productInCart = await this.dao.getProductInCart(product, id);
 				if (productInCart.quantity <= 1) this.dao.removeProductFromCart(product.category, id);

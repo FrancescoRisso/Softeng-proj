@@ -11,6 +11,7 @@ import {
 import { Product } from "../components/product";
 import ProductController from "../controllers/productController";
 import { NegativeQuantityError } from "../errors/cartError";
+import ProductDAO from "./productDAO";
 
 /**
  * A class that implements the interaction with the database for all cart-related operations.
@@ -162,7 +163,7 @@ class CartDAO {
 				const today = new Date().toISOString().split("T")[0];
 
 				for (const order of products) {
-					const product = await prodContr.getProductByModel(order.model);
+					const product = await new ProductDAO().getProductByModel(order.model);
 					if (product.quantity < order.quantity) return reject(NegativeQuantityError);
 				}
 
