@@ -23,11 +23,6 @@ class ProductController {
      * @returns A Promise that resolves to nothing.
      */
     async registerProducts(model: string, category: string, quantity: number, details: string | null, sellingPrice: number, arrivalDate: string | null) /**:Promise<void> */ {
-        //const categoryEnum: Category = Category[category as keyof typeof Category];
-        //if (!categoryEnum) {
-        //    throw new Error(`Invalid category: ${category}`);
-        //}
-        //const product = new Product(sellingPrice, model, categoryEnum, arrivalDate, details, quantity);
         const product = new Product(sellingPrice, model, category as Category, arrivalDate, details, quantity);
         await this.dao.registerProduct(product);
      }
@@ -61,11 +56,8 @@ class ProductController {
      * @param model An optional parameter. It can only be present if grouping is equal to "model" (in which case it must be present and not empty).
      * @returns A Promise that resolves to an array of Product objects.
      */
-    async getProducts(grouping: string | null, category: string | null, model: string | null) /**Promise<Product[]> */ {
-        if(!grouping) {
-            return await this.dao.getProducts();
-        }
-        //else if((grouping == "category") && (["Smartphone", "Laptop", "Appliance"].includes(category)));
+    async getProducts(grouping: string | null, category: string | null, model: string | null): Promise<Product[]> {
+        return await this.dao.getProducts(grouping, category, model);
      }
 
     /**
@@ -75,8 +67,8 @@ class ProductController {
      * @param model An optional parameter. It can only be present if grouping is equal to "model" (in which case it must be present and not empty).
      * @returns A Promise that resolves to an array of Product objects.
      */
-    async getAvailableProducts(grouping: string | null, category: string | null, model: string | null) /**:Promise<Product[]> */ {
-        return await this.dao.getAvailableProducts();
+    async getAvailableProducts(grouping: string | null, category: string | null, model: string | null): Promise<Product[]> {
+        return await this.dao.getAvailableProducts(grouping, category, model);
      }
 
     /**
