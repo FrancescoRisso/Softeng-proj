@@ -21,11 +21,10 @@ class ReviewController {
      */
     async addReview(model: string, user: User, score: number, comment: string) /**:Promise<void> */ {
         try {
-            const u = new User('admin', 'vvvv', 'vvvv', Role.ADMIN, 'vvvv', 'vvvv')
-            if (await this.dao.userHasReview(model, u.username)){
+            if (await this.dao.userHasReview(model, user.username)){
                 return Promise.reject(new ExistingReviewError());
             }
-            const productReview = new ProductReview(model, u.username, score, '', comment)
+            const productReview = new ProductReview(model, user.username, score, '', comment)
             productReview.setReviewDate();
             await this.dao.addReview(productReview);
             return Promise.resolve(true);
@@ -56,12 +55,11 @@ class ReviewController {
      */
     async deleteReview(model: string, user: User) /**:Promise<void> */ {
         try {
-            const u = new User('admin','vvvv','vvvv',Role.ADMIN,'vvvv','vvvv')
             // todo check if product exist and return error if not
-            if (!await this.dao.userHasReview(model, u.username)){
+            if (!await this.dao.userHasReview(model, user.username)){
                 return Promise.reject(new NoReviewProductError())
             }
-            await this.dao.deleteUserReview(model, u.username);
+            await this.dao.deleteUserReview(model, user.username);
             return Promise.resolve();
         }  catch (error) {
             return Promise.reject(error);
