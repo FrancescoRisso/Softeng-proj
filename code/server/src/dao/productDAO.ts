@@ -41,7 +41,7 @@ class ProductDAO {
      */
     async changeProductQuantity(model: string, quantity: number): Promise<void> {
         return new Promise<void>((resolve, reject) => {
-            db.run("UPDATE products SET quantity = ? WHERE model = ?", [quantity, model], (err) => {
+            db.run("UPDATE products SET quantity = quantity + ? WHERE model = ?", [quantity, model], (err) => {
                 if (err) reject(err);
                 resolve();
             });
@@ -72,22 +72,34 @@ class ProductDAO {
      * Retrieves all products from the database.
      * @returns A Promise that resolves to an array of Products or rejects with an error
      */
-    async getProducts(): Promise<Product[]> {
+    async getProducts(grouping?: string, category?: string, model?: string): Promise<Product[]> {
+        let query = "SELECT * FROM products";
+        if (grouping === 'category' && category) {
+            query += ` WHERE category = '${category}'`;
+        } else if (grouping === 'model' && model) {
+            query += ` WHERE model = '${model}'`;
+        }
         return new Promise<Product[]>((resolve, reject) => {
-            db.all("SELECT * FROM products", (err, rows:any[]) => {
+            db.all(query, (err, rows: any[]) => {
                 if (err) reject(err);
                 else resolve(rows.map(row => new Product(row.sellingPrice, row.model, row.category, row.arrivalDate, row.details, row.quantity)));
             });
         });
     }
-
+    
     /**
      * Retrieves all available products (quantity > 0) from the database.
      * @returns A Promise that resolves to an array of Products or rejects with an error
      */
-    async getAvailableProducts(): Promise<Product[]> {
+    async getAvailableProducts(grouping?: string, category?: string, model?: string): Promise<Product[]> {
+        let query = "SELECT * FROM products WHERE quantity > 0";
+        if (grouping === 'category' && category) {
+            query += ` AND category = '${category}'`;
+        } else if (grouping === 'model' && model) {
+            query += ` AND model = '${model}'`;
+        }
         return new Promise<Product[]>((resolve, reject) => {
-            db.all("SELECT * FROM products WHERE quantity > 0", (err, rows:any[]) => {
+            db.all(query, (err, rows: any[]) => {
                 if (err) reject(err);
                 else resolve(rows.map(row => new Product(row.sellingPrice, row.model, row.category, row.arrivalDate, row.details, row.quantity)));
             });
@@ -120,6 +132,17 @@ class ProductDAO {
             });
         });
     }
+
+    async getProductByModel(model: string): Promise<Product> {
+        let query = "SELECT * FROM products where model = ?";
+        return new Promise<Product>((resolve, reject) => {
+            db.get(query, (err, row: any) => {
+                if (err) reject(err);
+                resolve(new Product(row.sellingPrice, row.model, row.category, row.arrivalDate, row.details, row.quantity));
+            });
+        });
+    }
+
 }
 
 export default ProductDAO;
