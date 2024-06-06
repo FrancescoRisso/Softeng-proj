@@ -69,20 +69,19 @@ describe("getCartProducts", () => {
 })
 
 describe("createEmptyCart", () => {
-    // todo fix CartNotFoundError mock
     test("success", async () => {
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
             return {} as Database
         })
-        jest.spyOn(CartDAO.prototype, "getUserCartId").mockRejectedValueOnce(new CartNotFoundError())
+        jest.spyOn(CartDAO.prototype, "getUserCartId").mockRejectedValueOnce(CartNotFoundError)
 
         const cartDAO = new CartDAO()
         const result = await cartDAO.createEmptyCart(username)
 
         expect(result).toBe(true)
-        expect(cartDAO.getUserCartId).toHaveBeenCalledTimes(1)
-        expect(cartDAO.getUserCartId).toHaveBeenCalledWith(username)
+        expect(CartDAO.prototype.getUserCartId).toHaveBeenCalledTimes(1)
+        expect(CartDAO.prototype.getUserCartId).toHaveBeenCalledWith(username)
     })
 })
 
