@@ -4,6 +4,7 @@ import {
 	Middleware_validateRequest_mockGenerator,
 	ProdContr_changeProductQuantity_MockGenerator,
 	ProdContr_deleteAllProducts_MockGenerator,
+	ProdContr_deleteProduct_MockGenerator,
 	ProdContr_getAvailableProducts_MockGenerator,
 	ProdContr_getProducts_MockGenerator,
 	ProdContr_registerProducts_MockGenerator,
@@ -456,6 +457,86 @@ describe("productRoutes", () => {
 				.getMock();
 
 			const res = request(app).delete(`${baseURL}/products`);
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(422);
+			expect((await res).body).toBeDefined();
+
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(1);
+			expect(controllerMock).toBeCalledTimes(0);
+		});
+	});
+
+	describe("DELETE /", () => {
+		test("Ok", async () => {
+			const controllerMock = new ProdContr_deleteProduct_MockGenerator().mockAll(true, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).delete(`${baseURL}/products/model1`);
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(200);
+			expect((await res).body).toBeDefined();
+
+			expect(controllerMock).toBeCalledTimes(1);
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(1);
+		});
+
+		test("Not logged", async () => {
+			const controllerMock = new ProdContr_deleteProduct_MockGenerator().mockAll(true, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("err").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).delete(`${baseURL}/products/model1`);
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(401);
+			expect((await res).body).toBeDefined();
+
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(0);
+			expect(paramMock).toBeCalledTimes(0);
+			expect(controllerMock).toBeCalledTimes(0);
+		});
+
+		test("Wrong user type", async () => {
+			const controllerMock = new ProdContr_deleteProduct_MockGenerator().mockAll(true, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("err")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).delete(`${baseURL}/products/model1`);
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(401);
+			expect((await res).body).toBeDefined();
+
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(0);
+			expect(controllerMock).toBeCalledTimes(0);
+		});
+
+		test("Wrong params", async () => {
+			const controllerMock = new ProdContr_deleteProduct_MockGenerator().mockAll(true, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator()
+				.mockAll(Error("Parameters error"))
+				.getMock();
+
+			const res = request(app).delete(`${baseURL}/products/model1`);
 			await expect(res).resolves.toBeDefined();
 			expect((await res).status).toBe(422);
 			expect((await res).body).toBeDefined();
