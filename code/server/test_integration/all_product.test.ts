@@ -620,6 +620,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual({ quantity: 15 });
 
 				const dbres = query_db("SELECT model, quantity FROM products ORDER BY model");
 				await expect(dbres).resolves.toEqual([{ model: "prod", quantity: 15 }]);
@@ -633,9 +634,10 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual({ quantity: 15 });
 
 				const dbres = query_db("SELECT model, quantity FROM products ORDER BY model");
-				await expect(dbres).resolves.toEqual([{ model: "prod", quantity: 15}]);
+				await expect(dbres).resolves.toEqual([{ model: "prod", quantity: 15 }]);
 			});
 
 			test("Wrong user type", async () => {
