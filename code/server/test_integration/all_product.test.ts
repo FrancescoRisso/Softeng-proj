@@ -142,5 +142,57 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(422);
 			});
 		});
+
+		describe("Errors in body.category", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: "",
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: 1,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
 	});
 });
