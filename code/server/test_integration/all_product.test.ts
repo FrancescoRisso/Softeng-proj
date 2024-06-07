@@ -479,6 +479,9 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				const dbres = query_db("SELECT model FROM products ORDER BY model");
 				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+
+				const dbres2 = query_db("SELECT arrivalDate FROM products ORDER BY arrivalDate");
+				await expect(dbres2).resolves.toEqual([{ model: today() }, { model: today() }]);
 			});
 
 			test("Empty field", async () => {
