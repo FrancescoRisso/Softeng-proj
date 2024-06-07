@@ -11,7 +11,7 @@ beforeEach(() => {
 
 afterEach(async () => await emptyDB());
 
-const baseURL = "/ezelectronics/products/";
+const baseURL = "/ezelectronics/products";
 
 describe("productRoutes + productController + productDAO + db", () => {
 	xdescribe('"POST /"', () => {
@@ -606,6 +606,54 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				const dbres = query_db("SELECT model FROM products ORDER BY model");
 				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+			});
+		});
+	});
+
+	describe('"PATCH /:model', () => {
+		describe("Authentication", () => {
+			test("Successful (as admin)", async () => {
+				const cookie = await loginAs("Admin");
+				const body = { quantity: 5, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model, quantity FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod", quantity: 15 }]);
+			});
+
+			test("Successful (as manager)", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model, quantity FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod", quantity: 15}]);
+			});
+
+			test("Wrong user type", async () => {
+				const cookie = await loginAs("Customer");
+				const body = { quantity: 5, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+
+			test("Unauthenticated", async () => {
+				const body = { quantity: 5, changeDate: today() };
+				const res = request(app).patch(`${baseURL}/prod`).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
 			});
 		});
 	});
