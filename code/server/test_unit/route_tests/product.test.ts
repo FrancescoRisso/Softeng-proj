@@ -158,9 +158,7 @@ describe("productRoutes", () => {
 			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
 				.mockAll("ok")
 				.getMock();
-			const paramMock = new Middleware_validateRequest_mockGenerator()
-				.mockAll(Error("Parameters error"))
-				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(Error("Parameters error")).getMock();
 
 			const res = request(app).patch(`${baseURL}/products/model`).send({});
 			await expect(res).resolves.toBeDefined();
