@@ -34,7 +34,7 @@ export const emptyDB = (): Promise<void> => {
 	});
 };
 
-export const getDefaultProduct = () => new Product(1, "prod", Category.LAPTOP, null, null, 10);
+export const getDefaultProduct = () => new Product(1, "prod", Category.LAPTOP, yesterday(), null, 10);
 
 export const insertDefaultProduct = async () => {
 	await db.run(
