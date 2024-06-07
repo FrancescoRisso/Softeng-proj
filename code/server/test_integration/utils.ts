@@ -78,3 +78,7 @@ export const loginAs = async (type: "Admin" | "Manager" | "Customer"): Promise<s
 			});
 	});
 };
+
+export const today = () => new Date().toISOString().split("T")[0];
+
+export const tomorrow = () => new Date(Date.now() + 60 * 60 * 24 * 1000).toISOString().split("T")[0];
