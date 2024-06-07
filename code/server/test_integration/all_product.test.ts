@@ -670,5 +670,67 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(404);
 			});
 		});
+
+		describe("Errors in body.quantity", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: "", changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type (string)", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: "test", changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type (float)", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 1.5, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Quantity = 0", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 0, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Negative quantity", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: -1, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
 	});
 });
