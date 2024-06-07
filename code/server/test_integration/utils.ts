@@ -1,5 +1,8 @@
+import { app } from "..";
 import { Product, Category } from "../src/components/product";
 import db from "../src/db/db";
+import crypto from "crypto";
+import request from "supertest";
 
 export const query_db = (query: string): Promise<any[]> => {
 	return new Promise<any[]>((resolve, reject) => {
@@ -40,4 +43,38 @@ export const insertDefaultProduct = async () => {
 		VALUES
 		(1, "prod", "Laptop", null, null, 10)`
 	);
+};
+
+export const insertDefaultUsers = async () => {
+	["Admin", "Manager", "Customer"].forEach(async (type) => {
+		const salt = crypto.randomBytes(16);
+		const hashedPassword = crypto.scryptSync(type, salt, 16);
+
+		await db.run(
+			`INSERT INTO users
+			(username, name, surname, role, password, salt, address, birthdate)
+			VALUES
+			(?, ?, ?, ?, ?, ?, NULL, NULL)`,
+			[type, type, type, type, hashedPassword, salt]
+		);
+	});
+};
+
+export const loginAs = async (type: "Admin" | "Manager" | "Customer"): Promise<string> => {
+	return new Promise<string>((resolve, reject) => {
+		request(app)
+			.post(`/ezelectronics/sessions`)
+			.send({
+				username: type,
+				name: type,
+				surname: type,
+				password: type,
+				role: type
+			})
+			.expect(200)
+			.end((err, res) => {
+				if (err) reject(err);
+				else resolve(res.header["set-cookie"][0]);
+			});
+	});
 };
