@@ -194,5 +194,108 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(422);
 			});
 		});
+
+		describe("Errors in body.quantity", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: "",
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type (float)", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10.1,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type (string)", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: "test",
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Quantity = 0", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 0,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Negative quantity", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: -1,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
 	});
 });
