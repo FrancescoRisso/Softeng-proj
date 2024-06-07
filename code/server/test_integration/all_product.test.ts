@@ -834,7 +834,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	xdescribe('"PATCH /:model/sell"', () => {
+	describe('"PATCH /:model/sell"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
