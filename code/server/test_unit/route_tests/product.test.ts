@@ -1,0 +1,84 @@
+import { describe, test, afterEach, jest, expect } from "@jest/globals";
+import {
+	Middleware_authentication_mockGenerator,
+	Middleware_validateRequest_mockGenerator,
+	ProdContr_registerProducts_MockGenerator
+} from "../test_unit_utils/mock_classes";
+import request from "supertest";
+import { app } from "../../index";
+
+const baseURL = "/ezelectronics";
+
+jest.mock("../../src/controllers/ProductController");
+jest.mock("../../src/routers/auth");
+jest.mock("../../src/helper");
+
+afterEach(async () => jest.clearAllMocks());
+
+describe("productRoutes", () => {
+	describe("POST /product", () => {
+		test("Success", async () => {
+			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("ok").getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).post(`${baseURL}/products`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(200);
+
+			expect(registerMock).toBeCalledTimes(1);
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(isManagerMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(1);
+		});
+
+		test("Not logged", async () => {
+			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("err").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("ok").getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).post(`${baseURL}/products`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(401);
+
+			expect(registerMock).toBeCalledTimes(0);
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(isManagerMock).toBeCalledTimes(0);
+			expect(paramMock).toBeCalledTimes(0);
+		});
+
+		test("Not manager", async () => {
+			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("err").getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).post(`${baseURL}/products`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(401);
+
+			expect(registerMock).toBeCalledTimes(0);
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(isManagerMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(0);
+		});
+
+		test("Invalid param", async () => {
+			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("ok").getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(Error("Invalid param")).getMock();
+
+			const res = request(app).post(`${baseURL}/products`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(422);
+
+			expect(registerMock).toBeCalledTimes(0);
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(isManagerMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(1);
+		});
+	});
+});
