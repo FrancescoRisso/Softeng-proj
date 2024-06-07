@@ -1,0 +1,146 @@
+import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import { emptyDB, getDefaultProduct, insertDefaultProduct, insertDefaultUsers, loginAs, query_db } from "./utils";
+import request from "supertest";
+import { app } from "..";
+import { productObjToClass } from "../test_unit/test_unit_utils/product_utils";
+import { Category } from "../src/components/product";
+
+beforeEach(() => {
+	insertDefaultProduct();
+	insertDefaultUsers();
+});
+
+afterEach(async () => await emptyDB());
+
+const baseURL = "/ezelectronics/products/";
+
+describe("productRoutes + productController + productDAO + db", () => {
+	describe("POST /", () => {
+		describe("Authentication", () => {
+			test("Successful (as admin)", async () => {
+				const cookie = await loginAs("Admin");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+			});
+
+			test("Successful (as manager)", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+			});
+
+			test("Wrong user type", async () => {
+				const cookie = await loginAs("Customer");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+
+			test("Unauthenticated", async () => {
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+		});
+
+		describe("Errors in body.model", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: 1,
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
+	});
+});
