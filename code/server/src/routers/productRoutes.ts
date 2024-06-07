@@ -66,7 +66,7 @@ class ProductRoutes {
         this.router.post(
             "/",
             this.authenticator.isLoggedIn,
-            this.authenticator.isManager,
+            this.authenticator.isAdminOrManager,
             body('model')
                 .exists()
                 .notEmpty()
@@ -126,7 +126,7 @@ class ProductRoutes {
         this.router.patch(
             "/:model",
             this.authenticator.isLoggedIn,
-            this.authenticator.isManager,
+            this.authenticator.isAdminOrManager,
             param('model')
                 .exists()
                 .notEmpty()
@@ -193,7 +193,7 @@ class ProductRoutes {
         this.router.patch(
             "/:model/sell",
             this.authenticator.isLoggedIn,
-            this.authenticator.isManager,
+            this.authenticator.isAdminOrManager,
             param('model')
                 .exists()
                 .notEmpty()
@@ -331,7 +331,6 @@ class ProductRoutes {
         this.router.get(
             "/available",
             this.authenticator.isLoggedIn,
-            this.authenticator.isCustomer,
             query('grouping')
                 .optional()
                 .isString()
