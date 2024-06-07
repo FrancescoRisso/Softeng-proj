@@ -1,5 +1,14 @@
 import { describe, xdescribe, test, expect, afterEach, beforeEach } from "@jest/globals";
-import { emptyDB, insertDefaultProduct, insertDefaultUsers, loginAs, query_db, today, tomorrow } from "./utils";
+import {
+	emptyDB,
+	insertDefaultProduct,
+	insertDefaultUsers,
+	loginAs,
+	NdaysAgo,
+	query_db,
+	today,
+	tomorrow
+} from "./utils";
 import request from "supertest";
 import { app } from "..";
 import { Category } from "../src/components/product";
@@ -788,6 +797,38 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(422);
+			});
+		});
+
+		describe("Additional constraints", () => {
+			test("Model does not exist", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 1, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/prod_invalid`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(404);
+			});
+
+			test("Date is in the future", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5, changeDate: tomorrow() };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(400);
+			});
+
+			test("Date is before arrivalDate", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5, changeDate: NdaysAgo(10) };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(400);
 			});
 		});
 	});
