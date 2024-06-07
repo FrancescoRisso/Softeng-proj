@@ -8,7 +8,7 @@ import { emptyDB, getDefaultProduct, insertDefaultProduct, query_db } from "./ut
 beforeEach(insertDefaultProduct);
 afterEach(async () => await emptyDB());
 
-describe("ProductDAO", () => {
+describe("ProductDAO + db", () => {
 	describe("registerProduct", () => {
 		test("Successfully register new product", async () => {
 			const prod = new Product(1, "product", Category.APPLIANCE, null, null, 1);
