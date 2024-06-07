@@ -3,6 +3,8 @@ import { Database } from "sqlite3";
 import ProductDAO from "../../src/dao/productDAO";
 import { Product } from "../../src/components/product";
 import ProductController from "../../src/controllers/productController";
+import Authenticator from "../../src/routers/auth";
+import ErrorHandler from "../../src/helper";
 
 // #region general mock
 
@@ -177,7 +179,7 @@ export class ProdContr_registerProducts_MockGenerator extends mockGenerator<
 	constructor() {
 		super(
 			ProductController.prototype,
-			"registerProduct",
+			"registerProducts",
 			(rej: Error | null) =>
 				(
 					model: string,
@@ -302,5 +304,27 @@ export class ProdContr_deleteProduct_MockGenerator extends mockGenerator<
 					else reject(rej);
 				})
 		);
+	}
+}
+
+// #region Middleware mocks
+
+type authFuncts = "isAdmin" | "isAdminOrManager" | "isCustomer" | "isLoggedIn" | "isManager";
+
+export class Middleware_authentication_mockGenerator extends mockGenerator<(mockErr: "ok" | "err") => Function> {
+	constructor(funcName: authFuncts) {
+		super(Authenticator.prototype, funcName, (mockErr) => (req: any, res: any, next: () => void) => {
+			if (mockErr === "err") res.status(401).json({ error: "Unauthenticated user", status: 401 });
+			else return next();
+		});
+	}
+}
+
+export class Middleware_validateRequest_mockGenerator extends mockGenerator<(mockErr: Error | null) => Function> {
+	constructor() {
+		super(ErrorHandler.prototype, "validateRequest", (mockErr) => (req: any, res: any, next: () => void) => {
+			if (mockErr) res.status(422).json({ error: mockErr.message, status: 422 });
+			else return next();
+		});
 	}
 }
