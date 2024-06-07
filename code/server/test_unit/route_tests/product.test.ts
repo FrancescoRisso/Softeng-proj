@@ -468,7 +468,7 @@ describe("productRoutes", () => {
 		});
 	});
 
-	describe("DELETE /", () => {
+	describe("DELETE /:model", () => {
 		test("Ok", async () => {
 			const controllerMock = new ProdContr_deleteProduct_MockGenerator().mockAll(true, null).getMock();
 			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
