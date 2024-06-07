@@ -42,7 +42,7 @@ export const insertDefaultProduct = async () => {
 		(sellingPrice, model, category, arrivalDate, details, quantity)
 		VALUES
 		(1, "prod", "Laptop", ?, null, 10)`,
-		[today()]
+		[yesterday()]
 	);
 };
 
