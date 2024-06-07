@@ -732,5 +732,63 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(422);
 			});
 		});
+
+		describe("Errors in body.changeDate", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5 };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual({ quantity: 15 });
+
+				const dbres = query_db("SELECT model, quantity FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod", quantity: 15 }]);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5, changeDate: "" };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5, changeDate: 123 };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Not a date", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5, changeDate: "test" };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong date format", async () => {
+				const cookie = await loginAs("Manager");
+				const tod = today();
+				const today_wrong = tod[8] + tod[9] + "-" + tod[5] + tod[6] + "-" + tod[0] + tod[1] + tod[2] + tod[3];
+				const body = { quantity: 5, changeDate: today_wrong };
+
+				const res = request(app).patch(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
 	});
 });
