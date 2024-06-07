@@ -2,6 +2,7 @@ import { describe, test, afterEach, jest, expect } from "@jest/globals";
 import {
 	Middleware_authentication_mockGenerator,
 	Middleware_validateRequest_mockGenerator,
+	ProdContr_changeProductQuantity_MockGenerator,
 	ProdContr_registerProducts_MockGenerator
 } from "../test_unit_utils/mock_classes";
 import request from "supertest";
@@ -87,6 +88,84 @@ describe("productRoutes", () => {
 			expect(isLoggedInMock).toBeCalledTimes(1);
 			expect(isManagerMock).toBeCalledTimes(1);
 			expect(paramMock).toBeCalledTimes(1);
+		});
+	});
+
+	describe("PATCH /:model", () => {
+		test("Ok", async () => {
+			const controllerMock = new ProdContr_changeProductQuantity_MockGenerator().mockAll(5, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).patch(`${baseURL}/products/model`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(200);
+			expect((await res).body).toEqual({ quantity: 5 });
+
+			expect(controllerMock).toBeCalledTimes(1);
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(1);
+		});
+
+		test("Not logged", async () => {
+			const controllerMock = new ProdContr_changeProductQuantity_MockGenerator().mockAll(5, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("err").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).patch(`${baseURL}/products/model`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(401);
+			expect((await res).body).toBeDefined();
+
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(0);
+			expect(paramMock).toBeCalledTimes(0);
+			expect(controllerMock).toBeCalledTimes(0);
+		});
+
+		test("Wrong user type", async () => {
+			const controllerMock = new ProdContr_changeProductQuantity_MockGenerator().mockAll(5, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("err")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
+
+			const res = request(app).patch(`${baseURL}/products/model`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(401);
+			expect((await res).body).toBeDefined();
+
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(0);
+			expect(controllerMock).toBeCalledTimes(0);
+		});
+
+		test("Wrong params", async () => {
+			const controllerMock = new ProdContr_changeProductQuantity_MockGenerator().mockAll(5, null).getMock();
+			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
+			const authLevelMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
+			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(Error("Parameters error")).getMock();
+
+			const res = request(app).patch(`${baseURL}/products/model`).send({});
+			await expect(res).resolves.toBeDefined();
+			expect((await res).status).toBe(422);
+			expect((await res).body).toBeDefined();
+
+			expect(isLoggedInMock).toBeCalledTimes(1);
+			expect(authLevelMock).toBeCalledTimes(1);
+			expect(paramMock).toBeCalledTimes(1);
+			expect(controllerMock).toBeCalledTimes(0);
 		});
 	});
 });
