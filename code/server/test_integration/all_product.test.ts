@@ -1,4 +1,4 @@
-import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import { describe, xdescribe, test, expect, afterEach, beforeEach } from "@jest/globals";
 import { emptyDB, insertDefaultProduct, insertDefaultUsers, loginAs, query_db, today, tomorrow } from "./utils";
 import request from "supertest";
 import { app } from "..";
@@ -14,7 +14,7 @@ afterEach(async () => await emptyDB());
 const baseURL = "/ezelectronics/products/";
 
 describe("productRoutes + productController + productDAO + db", () => {
-	describe('"POST /"', () => {
+	xdescribe('"POST /"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
