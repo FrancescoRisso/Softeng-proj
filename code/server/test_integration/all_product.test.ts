@@ -15,7 +15,7 @@ afterEach(async () => await emptyDB());
 const baseURL = "/ezelectronics/products/";
 
 describe("productRoutes + productController + productDAO + db", () => {
-	describe("POST /", () => {
+	describe('"POST /"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
