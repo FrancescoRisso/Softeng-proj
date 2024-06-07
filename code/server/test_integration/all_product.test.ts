@@ -1,5 +1,5 @@
 import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
-import { emptyDB, insertDefaultProduct, insertDefaultUsers, loginAs, query_db } from "./utils";
+import { emptyDB, insertDefaultProduct, insertDefaultUsers, loginAs, query_db, today, tomorrow } from "./utils";
 import request from "supertest";
 import { app } from "..";
 import { Category } from "../src/components/product";
@@ -469,7 +469,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 					category: Category.SMARTPHONE,
 					quantity: 10,
 					details: "details",
-					sellingPrice: 100,
+					sellingPrice: 100
 				};
 
 				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
@@ -547,6 +547,62 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(422);
+			});
+		});
+
+		describe("Additional constraints", () => {
+			test("Model is already present", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(409);
+			});
+
+			test("Date is in the future", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: tomorrow()
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(400);
+			});
+
+			test("Date is today", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: today()
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
 			});
 		});
 	});
