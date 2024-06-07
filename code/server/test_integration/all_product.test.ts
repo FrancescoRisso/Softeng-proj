@@ -1065,7 +1065,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(200);
 				expect((await res).body).toEqual([getDefaultProduct()]);
 			});
-			
+
 			test("Successful (as manager)", async () => {
 				const cookie = await loginAs("Manager");
 				const res = request(app).get(`${baseURL}`).set("Cookie", cookie);
@@ -1074,7 +1074,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(200);
 				expect((await res).body).toEqual([getDefaultProduct()]);
 			});
-			
+
 			test("Wrong user type", async () => {
 				const cookie = await loginAs("Customer");
 				const res = request(app).get(`${baseURL}`).set("Cookie", cookie);
@@ -1082,12 +1082,224 @@ describe("productRoutes + productController + productDAO + db", () => {
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(401);
 			});
-			
+
 			test("Unauthenticated", async () => {
 				const res = request(app).get(`${baseURL}`);
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(401);
+			});
+		});
+
+		describe("Grouping by category", () => {
+			test("Correct category (some results)", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "category", category: "Laptop" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([getDefaultProduct()]);
+			});
+
+			test("Correct category (no results)", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "category", category: "Smartphone" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([]);
+			});
+
+			test("Invalid category", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "category", category: "test" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("No category", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "category" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Category and model", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "category", category: "Laptop", model: "test" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Missing category, model present", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "category", model: "test" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong category data type", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "category", category: 1 };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
+
+		describe("Grouping by model", () => {
+			test("Valid model", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "model", model: "prod" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([getDefaultProduct()]);
+			});
+
+			test("Missing model", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "model" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Empty model", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "model", model: "" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Model and category", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "model", model: "prod", category: "Laptop" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("No model, and category", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "model", category: "Laptop" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong model data type", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "model", model: 123 };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
+
+		describe("No specific grouping", () => {
+			test("No grouping parameter", async () => {
+				const cookie = await loginAs("Manager");
+				const params = {};
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([getDefaultProduct()]);
+			});
+
+			test("Empty grouping parameter", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("No grouping, but with model", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { model: "prod" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("No grouping, but with category", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { category: "prod" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("No grouping, but with category and model", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { model: "prod", category: "Laptop" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Invalid grouping", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { grouping: "test" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
+
+		describe("Additional constraints", () => {
+			test("Model is not in the db", async () => {
+				const cookie = await loginAs("Manager");
+				const params = { category: "model", model: "prod" };
+
+				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(404);
 			});
 		});
 	});
