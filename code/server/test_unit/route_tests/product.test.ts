@@ -20,7 +20,9 @@ describe("productRoutes", () => {
 		test("Success", async () => {
 			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
 			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
-			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("ok").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
 			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
 
 			const res = request(app).post(`${baseURL}/products`).send({});
@@ -36,7 +38,9 @@ describe("productRoutes", () => {
 		test("Not logged", async () => {
 			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
 			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("err").getMock();
-			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("ok").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
 			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
 
 			const res = request(app).post(`${baseURL}/products`).send({});
@@ -52,7 +56,9 @@ describe("productRoutes", () => {
 		test("Not manager", async () => {
 			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
 			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
-			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("err").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("err")
+				.getMock();
 			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(null).getMock();
 
 			const res = request(app).post(`${baseURL}/products`).send({});
@@ -68,7 +74,9 @@ describe("productRoutes", () => {
 		test("Invalid param", async () => {
 			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
 			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
-			const isManagerMock = new Middleware_authentication_mockGenerator("isManager").mockAll("ok").getMock();
+			const isManagerMock = new Middleware_authentication_mockGenerator("isAdminOrManager")
+				.mockAll("ok")
+				.getMock();
 			const paramMock = new Middleware_validateRequest_mockGenerator().mockAll(Error("Invalid param")).getMock();
 
 			const res = request(app).post(`${baseURL}/products`).send({});
