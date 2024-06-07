@@ -297,5 +297,63 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(422);
 			});
 		});
+
+		describe("Errors in body.details", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "",
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+			});
+
+			test("Wrong type", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: 1,
+					sellingPrice: 100,
+					arrivalDate: "2024-01-01"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
 	});
 });
