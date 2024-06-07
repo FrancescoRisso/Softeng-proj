@@ -658,5 +658,17 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(401);
 			});
 		});
+
+		describe("Errors in model parameter", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { quantity: 5, changeDate: today() };
+
+				const res = request(app).patch(`${baseURL}/`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(404);
+			});
+		});
 	});
 });
