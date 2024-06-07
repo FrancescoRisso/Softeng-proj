@@ -460,5 +460,94 @@ describe("productRoutes + productController + productDAO + db", () => {
 				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
 			});
 		});
+
+		describe("Errors in body.arrivalDate", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: ""
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong type", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: 100
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Wrong date format", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "01-01-2024"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+
+			test("Not a date", async () => {
+				const cookie = await loginAs("Manager");
+				const body = {
+					model: "prod1",
+					category: Category.SMARTPHONE,
+					quantity: 10,
+					details: "details",
+					sellingPrice: 100,
+					arrivalDate: "test"
+				};
+
+				const res = request(app).post(`${baseURL}`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+			});
+		});
 	});
 });
