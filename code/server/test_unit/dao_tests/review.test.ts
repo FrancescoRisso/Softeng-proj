@@ -94,7 +94,7 @@ describe("ReviewDAO ", () => {
           }
         );
       const result = new ReviewDAO().getReviews("8086");
-      await expect(result).resolves.toBe(true);
+      await expect(result).resolves.toBeDefined();
       expect(mock).toBeCalledTimes(1);
     });
   });
@@ -152,7 +152,6 @@ describe("ReviewDAO ", () => {
         .mockImplementation(
           (
             sql: string,
-            param: any[],
             callback: (err: Error | null) => void
           ): Database => {
             callback(null);

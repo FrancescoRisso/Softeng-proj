@@ -47,43 +47,22 @@ describe("ReviewController ", () => {
     });
   });
 
-
-
-
-
-
-
-
-
-
   describe("getProductReviews", () => {
     test(" returns all reviews for a product ", async () => {
       const mock = jest
         .spyOn(ReviewDAO.prototype, "getReviews")
-        .mockImplementation(
-          (model: string): Promise<boolean> => {
-            return Promise.resolve(true);
-          }
-        );
+        .mockImplementation((model: string): Promise<boolean> => {
+          return Promise.resolve(true);
+        });
 
-     
-        
-
-      const result = new ReviewController().getProductReviews(
-        "8086");
+      const result = new ReviewController().getProductReviews("8086");
 
       await expect(result).resolves.toBe(true);
       expect(mock).toBeCalledTimes(1);
-      
+    });
   });
-  });
 
-
-
-
-
-
-//
+  //
 
   describe(" deleteReview ", () => {
     test("deletes the review ", async () => {
@@ -96,13 +75,15 @@ describe("ReviewController ", () => {
         );
       const mock2 = jest
         .spyOn(ReviewDAO.prototype, "deleteUserReview")
-        .mockImplementation(( model:string , username: string) : Promise<unknown>  => {
-          return Promise.resolve();
-        });
+        .mockImplementation(
+          (model: string, username: string): Promise<unknown> => {
+            return Promise.resolve();
+          }
+        );
 
       const result = new ReviewController().deleteReview(
         "8086",
-        new User("shz", "shamim ", "zare", Role.ADMIN, "dfghj", "8may"),
+        new User("shz", "shamim ", "zare", Role.ADMIN, "dfghj", "8may")
       );
       await expect(result).resolves.toBe(true);
       expect(mock).toBeCalledTimes(1);
@@ -110,7 +91,31 @@ describe("ReviewController ", () => {
     });
   });
 
+  describe("  deleteReviewsOfProduct ", () => {
+    test("deletes the review of product  ", async () => {
+      const mock = jest
+        .spyOn(ReviewDAO.prototype, "deleteModelReviews")
+        .mockImplementation((model: string): Promise<boolean> => {
+          return Promise.resolve(false);
+        });
+
+      const result = new ReviewController().deleteReviewsOfProduct("8086");
+      await expect(result).resolves.toBe(true);
+      expect(mock).toBeCalledTimes(1);
+    });
+  });
+
+  describe(" deleteAllReviews ", () => {
+    test("deletes the review of  all products ", async () => {
+      const mock = jest
+        .spyOn(ReviewDAO.prototype, "deleteAllReviews")
+        .mockImplementation((): Promise<unknown> => {
+          return Promise.resolve(false);
+        });
+
+      const result = new ReviewController().deleteAllReviews();
+      await expect(result).resolves.toBe(true);
+      expect(mock).toBeCalledTimes(1);
+    });
+  });
 });
-
-
-
