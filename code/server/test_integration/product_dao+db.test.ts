@@ -190,4 +190,20 @@ describe("ProductDAO + db", () => {
 			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
 		});
 	});
+
+	describe("getProductByModel", () => {
+		test("Product exists", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.getProductByModel("prod");
+			await expect(res).resolves.toEqual(getDefaultProduct());
+		});
+
+		test("Product does not exist", async () => {
+			const dao = new ProductDAO();
+
+			const res = dao.getProductByModel("prod1");
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+		});
+	});
 });
