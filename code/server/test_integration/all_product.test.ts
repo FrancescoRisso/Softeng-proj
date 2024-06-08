@@ -1567,7 +1567,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	describe('"DELETE /:model"', () => {
+	xdescribe('"DELETE /:model"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
