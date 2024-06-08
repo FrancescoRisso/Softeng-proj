@@ -28,14 +28,14 @@ class ReviewDAO {
     userHasReview(model: string, username: string) {
         return new Promise((resolve, reject)=>{
             try {
-                const stmt = db.prepare("SELECT COUNT(*) AS cnt FROM productreview WHERE model=? AND user=?").bind(model, username);
-                stmt.get((err: Error | null, res: any) => {
+                //const stmt = db.prepare().bind(model, username);
+                db.get("SELECT COUNT(*) AS cnt FROM productreview WHERE model=? AND user=?", [model, username], (err: Error | null, res: any) => {
                     if (err) {
                         reject(err);
                     }
                     resolve(res['cnt'] === 1);
                 });
-                stmt.finalize();
+                //stmt.finalize();
             } catch (error) {
                 reject(error)
             }
@@ -45,14 +45,16 @@ class ReviewDAO {
     getReviews(model: string) {
         return new Promise((resolve, reject)=>{
             try {
-                const stmt = db.prepare("SELECT * FROM productreview WHERE model=?").bind(model);
-                stmt.all((err: Error | null, res: any) => {
+
+             //   const stmt = db.prepare("SELECT * FROM productreview WHERE model=?").bind(model);
+             db.get("SELECT * FROM productreview WHERE model=?", [model], (err: Error | null, res: any) => { 
+            // stmt.all((err: Error | null, res: any) => {
                     if (err) {
                         reject(err);
                     }
                     resolve(res);
                 });
-                stmt.finalize();
+                //stmt.finalize();
             } catch (error) {
                 reject(error)
             }
@@ -62,14 +64,15 @@ class ReviewDAO {
     deleteUserReview(model: string, username: string) {
         return new Promise((resolve, reject)=>{
             try {
-                const stmt = db.prepare("DELETE FROM productreview WHERE model=? AND user=?").bind(model, username);
-                stmt.run((err) => {
+               // const stmt = db.prepare("DELETE FROM productreview WHERE model=? AND user=?").bind(model, username);
+               db.get("DELETE FROM productreview WHERE model=? AND user=?",[model, username],(err :Error )=>{
+              // stmt.run((err) => {
                     if (err) {
                         reject(err);
                     }
                     resolve(true);
                 });
-                stmt.finalize();
+               // stmt.finalize();
             } catch (error) {
                 reject(error)
             }
@@ -79,14 +82,16 @@ class ReviewDAO {
     deleteModelReviews(model: string) {
         return new Promise((resolve, reject)=>{
             try {
-                const stmt = db.prepare("DELETE FROM productreview WHERE model=?").bind(model);
-                stmt.run((err) => {
+                
+                //const stmt = db.prepare("DELETE FROM productreview WHERE model=?").bind(model);
+                db.get("DELETE FROM productreview WHERE model=?",[model],(err :Error )=>{
+                //stmt.run((err) => {
                     if (err) {
                         reject(err);
                     }
                     resolve(true);
                 });
-                stmt.finalize();
+               // stmt.finalize();
             } catch (error) {
                 reject(error)
             }
@@ -96,14 +101,15 @@ class ReviewDAO {
     deleteAllReviews() {
         return new Promise((resolve, reject)=>{
             try {
-                const stmt = db.prepare("DELETE FROM productreview");
-                stmt.run((err) => {
+               // const stmt = db.prepare("DELETE FROM productreview");
+                db.get("DELETE FROM productreview" ,(err:Error)=>{
+              //  stmt.run((err) => {
                     if (err) {
                         reject(err);
                     }
                     resolve(true);
                 });
-                stmt.finalize();
+              //  stmt.finalize();
             } catch (error) {
                 reject(error)
             }
