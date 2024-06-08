@@ -4,7 +4,7 @@ import { Product, Category } from "../../src/components/product";
 import db from "../../src/db/db";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
 import { DBmockGenerator } from "../test_unit_utils/mock_classes";
-import { getRandomProductObj, productObjToClass } from "../test_unit_utils/product_utils";
+import { getRandomProduct, getRandomProductObj, productObjToClass } from "../test_unit_utils/product_utils";
 
 test("", () => {
 	expect(1).toEqual(1);
@@ -222,6 +222,38 @@ describe("ProductDAO", () => {
 			expect(dbAllMock).toHaveBeenCalledTimes(1);
 		});
 
+		test("Successfully filter by category", async () => {
+			const dao = new ProductDAO();
+
+			const products_asObj = new Array(15)
+				.fill(0)
+				.map(getRandomProductObj)
+				.filter((prod) => prod.category === Category.LAPTOP);
+
+			const products_asProd = products_asObj.map(productObjToClass);
+
+			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
+
+			const res = dao.getProducts("category", "Laptop");
+			await expect(res).resolves.toEqual(products_asProd);
+
+			expect(dbAllMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Successfully filter by model", async () => {
+			const dao = new ProductDAO();
+
+			const prod_asObj = getRandomProductObj();
+			const prod_asProd = productObjToClass(prod_asObj);
+
+			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, [prod_asObj]).getMock();
+
+			const res = dao.getProducts("model", undefined, prod_asObj.model);
+			await expect(res).resolves.toEqual([prod_asProd]);
+
+			expect(dbAllMock).toHaveBeenCalledTimes(1);
+		});
+
 		test("Error in the db during db.all", async () => {
 			const dao = new ProductDAO();
 			const dbAllMock = new DBmockGenerator(db, "all").mockAll(Error(), null).getMock();
@@ -237,13 +269,50 @@ describe("ProductDAO", () => {
 		test("Successfully get all available products", async () => {
 			const dao = new ProductDAO();
 
-			const products_asObj = new Array(5).fill(0).map(getRandomProductObj);
+			const products_asObj = new Array(5)
+				.fill(0)
+				.map(getRandomProductObj)
+				.filter((prod) => prod.quantity > 0);
+
 			const products_asProd = products_asObj.map(productObjToClass);
 
 			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
 
 			const res = dao.getAvailableProducts();
 			await expect(res).resolves.toEqual(products_asProd);
+
+			expect(dbAllMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Successfully filter by category", async () => {
+			const dao = new ProductDAO();
+
+			const products_asObj = new Array(15)
+				.fill(0)
+				.map(getRandomProductObj)
+				.filter((prod) => prod.category === Category.LAPTOP && prod.quantity > 0);
+
+			const products_asProd = products_asObj.map(productObjToClass);
+
+			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, products_asObj).getMock();
+
+			const res = dao.getAvailableProducts("category", "Laptop");
+			await expect(res).resolves.toEqual(products_asProd);
+
+			expect(dbAllMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Successfully filter by model", async () => {
+			const dao = new ProductDAO();
+
+			const prod_asObj = getRandomProductObj();
+			prod_asObj.quantity = 100;
+			const prod_asProd = productObjToClass(prod_asObj);
+
+			const dbAllMock = new DBmockGenerator(db, "all").mockAll(null, [prod_asObj]).getMock();
+
+			const res = dao.getAvailableProducts("model", undefined, prod_asObj.model);
+			await expect(res).resolves.toEqual([prod_asProd]);
 
 			expect(dbAllMock).toHaveBeenCalledTimes(1);
 		});
@@ -310,6 +379,39 @@ describe("ProductDAO", () => {
 			await expect(res).rejects.toBeDefined();
 
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("getProductByModel", () => {
+		test("Product exists", async () => {
+			const dao = new ProductDAO();
+			const prod = getRandomProduct();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, prod).getMock();
+
+			const res = dao.getProductByModel("prod");
+			await expect(res).resolves.toEqual(prod);
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Product does not exist", async () => {
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(null, null).getMock();
+
+			const res = dao.getProductByModel("prod");
+			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
+		});
+
+		test("Error in db.get", async () => {
+			const dao = new ProductDAO();
+			const dbGetMock = new DBmockGenerator(db, "get").mockAll(Error(), null).getMock();
+
+			const res = dao.getProductByModel("prod");
+			await expect(res).rejects.toBeInstanceOf(Error);
+
+			expect(dbGetMock).toHaveBeenCalledTimes(1);
 		});
 	});
 });
