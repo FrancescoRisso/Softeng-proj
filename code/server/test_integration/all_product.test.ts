@@ -1,4 +1,4 @@
-import { describe, xdescribe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import { describe,  test, expect, afterEach, beforeEach } from "@jest/globals";
 import {
 	emptyDB,
 	getDefaultProduct,
@@ -24,7 +24,7 @@ afterEach(async () => await emptyDB());
 const baseURL = "/ezelectronics/products";
 
 describe("productRoutes + productController + productDAO + db", () => {
-	xdescribe('"POST /"', () => {
+	describe('"POST /"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
@@ -620,7 +620,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	xdescribe('"PATCH /:model"', () => {
+	describe('"PATCH /:model"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
@@ -834,7 +834,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	xdescribe('"PATCH /:model/sell"', () => {
+	describe('"PATCH /:model/sell"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
@@ -1055,7 +1055,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	xdescribe('"GET /"', () => {
+	describe('"GET /"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
@@ -1304,7 +1304,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	xdescribe('"GET /available"', () => {
+	describe('"GET /available"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
@@ -1567,7 +1567,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	xdescribe('"DELETE /:model"', () => {
+	describe('"DELETE /:model"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
