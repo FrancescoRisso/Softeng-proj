@@ -1294,7 +1294,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		describe("Additional constraints", () => {
 			test("Model is not in the db", async () => {
 				const cookie = await loginAs("Manager");
-				const params = { category: "model", model: "prod" };
+				const params = { category: "model", model: "prod_invalid" };
 
 				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
 
