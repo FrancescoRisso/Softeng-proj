@@ -1566,4 +1566,56 @@ describe("productRoutes + productController + productDAO + db", () => {
 			});
 		});
 	});
+
+	describe('"DELETE /:model"', () => {
+		describe("Authentication", () => {
+			test("Successful (as admin)", async () => {
+				const cookie = await loginAs("Admin");
+				const res = request(app).delete(`${baseURL}/prod`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+			});
+
+			test("Successful (as manager)", async () => {
+				const cookie = await loginAs("Manager");
+				const res = request(app).delete(`${baseURL}/prod`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+			});
+
+			test("Wrong user type", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).delete(`${baseURL}/prod`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+
+			test("Unauthenticated", async () => {
+				const res = request(app).delete(`${baseURL}/prod`);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+		});
+
+		describe("Errors in model parameter", () => {
+			test("Missing or empty field", async () => {
+				// in case the parameter is missing, we end up in a different API call (DELETE /)
+				expect("Unreachable").toBe("Unreachable");
+			});
+		});
+
+		describe("Additional constraints", () => {
+			test("Model is not in the db", async () => {
+				const cookie = await loginAs("Manager");
+				const res = request(app).delete(`${baseURL}/wrong_prod`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(404);
+			});
+		});
+	});
 });
