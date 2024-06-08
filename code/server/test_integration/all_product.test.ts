@@ -1575,6 +1575,9 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT * FROM products");
+				await expect(dbres).resolves.toEqual([])
 			});
 
 			test("Successful (as manager)", async () => {
@@ -1583,6 +1586,9 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT * FROM products");
+				await expect(dbres).resolves.toEqual([])
 			});
 
 			test("Wrong user type", async () => {
