@@ -1577,7 +1577,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(200);
 
 				const dbres = query_db("SELECT * FROM products");
-				await expect(dbres).resolves.toEqual([])
+				await expect(dbres).resolves.toEqual([]);
 			});
 
 			test("Successful (as manager)", async () => {
@@ -1588,7 +1588,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(200);
 
 				const dbres = query_db("SELECT * FROM products");
-				await expect(dbres).resolves.toEqual([])
+				await expect(dbres).resolves.toEqual([]);
 			});
 
 			test("Wrong user type", async () => {
@@ -1621,6 +1621,47 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(404);
+			});
+		});
+	});
+
+	describe('"DELETE /"', () => {
+		describe("Authentication", () => {
+			test("Successful (as admin)", async () => {
+				const cookie = await loginAs("Admin");
+				const res = request(app).delete(`${baseURL}/`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT * FROM products");
+				await expect(dbres).resolves.toEqual([]);
+			});
+
+			test("Successful (as manager)", async () => {
+				const cookie = await loginAs("Manager");
+				const res = request(app).delete(`${baseURL}/`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT * FROM products");
+				await expect(dbres).resolves.toEqual([]);
+			});
+
+			test("Wrong user type", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).delete(`${baseURL}/`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+
+			test("Unauthenticated", async () => {
+				const res = request(app).delete(`${baseURL}/`);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
 			});
 		});
 	});
