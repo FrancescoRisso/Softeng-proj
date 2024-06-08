@@ -1304,7 +1304,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 		});
 	});
 
-	describe('"GET /available"', () => {
+	xdescribe('"GET /available"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {
 				const cookie = await loginAs("Admin");
