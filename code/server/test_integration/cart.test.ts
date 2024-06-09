@@ -2,7 +2,6 @@ import {describe, test, expect, beforeAll, afterAll} from "@jest/globals"
 import request from 'supertest'
 import {app} from "../index"
 import db from "../src/db/db";
-import {Status} from "jest-stare/lib/render/charts/Status";
 
 const routePath = "/ezelectronics"
 
@@ -80,8 +79,8 @@ const deleteFromCart = async (customerCookie: string, model: string) => {
         .set("Cookie", customerCookie)
 }
 
-beforeEach(() => {
-    return new Promise<void>((resolve, reject) => {
+beforeEach(async () => {
+    return await new Promise<void>((resolve, reject) => {
         db.run('DELETE FROM productincart', (err) => {
             if (err) {
                 reject(err)
@@ -98,6 +97,7 @@ beforeEach(() => {
                         if (err) {
                             reject(err)
                         }
+                        // console.log("called")
                         resolve()
                     });
                 })
