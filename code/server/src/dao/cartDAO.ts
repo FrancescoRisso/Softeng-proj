@@ -86,7 +86,6 @@ class CartDAO {
 				.then(() => reject(CartAlreadyExistsError))
 				.catch((getUserCartError) => {
 					if (getUserCartError != CartNotFoundError) reject(getUserCartError);
-
 					const query = 'INSERT INTO cart(customer, paid, paymentDate, total) VALUES (?, 0, "", 0)';
 					db.run(query, [username], (err: Error | null, res: any) => {
 						if (err) return reject(err);
@@ -197,7 +196,6 @@ class CartDAO {
 					try {
 						returnVal.push(await this.getCart(cart.id));
 					} catch (e) {
-						console.log(e);
 						return reject(e);
 					}
 
@@ -255,7 +253,6 @@ class CartDAO {
 					try {
 						returnVal.push(await this.getCart(cart.id));
 					} catch (e) {
-						console.log(e);
 						return reject(e);
 					}
 
@@ -273,7 +270,6 @@ class CartDAO {
 			const query = "DELETE FROM cart;";
 
 			db.run(query, [], async (err: Error | null, res: any) => {
-				console.log(err, res);
 				if (err) return reject(err);
 				resolve(true);
 			});
@@ -289,7 +285,6 @@ class CartDAO {
 			const query = "DELETE FROM productincart";
 
 			db.run(query, [], async (err: Error | null, res: any) => {
-				console.log(err, res);
 				if (err) return reject(err);
 				resolve(true);
 			});
