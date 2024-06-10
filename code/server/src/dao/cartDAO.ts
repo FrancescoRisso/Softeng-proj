@@ -28,7 +28,7 @@ class CartDAO {
 			const query = "SELECT * FROM cart WHERE id = ?";
 			db.get(query, [id], (err: Error | null, res: any) => {
 				if (err) return reject(err);
-				if (!res) return reject(CartNotFoundError);
+				if (!res) return reject(new CartNotFoundError());
 
 				this.getCartProducts(id)
 					.then((vec) => resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec)))
@@ -47,7 +47,7 @@ class CartDAO {
 			const query = "SELECT id FROM cart WHERE customer = ? AND paid = 0";
 			db.get(query, [username], (err: Error | null, res: any) => {
 				if (err) return reject(err);
-				if (!res) return reject(CartNotFoundError);
+				if (!res) return reject(new CartNotFoundError());
 				resolve(res.id);
 			});
 		});
@@ -85,7 +85,7 @@ class CartDAO {
 			this.getUserCartId(username)
 				.then(() => reject(CartAlreadyExistsError))
 				.catch((getUserCartError) => {
-					if (getUserCartError != CartNotFoundError) reject(getUserCartError);
+					if (!(getUserCartError instanceof CartNotFoundError)) reject(getUserCartError);
 					const query = 'INSERT INTO cart(customer, paid, paymentDate, total) VALUES (?, 0, "", 0)';
 					db.run(query, [username], (err: Error | null, res: any) => {
 						if (err) return reject(err);
@@ -106,7 +106,7 @@ class CartDAO {
 			const query = "SELECT * FROM productincart WHERE cartId = ? AND model = ?";
 			db.get(query, [cartID, product.model], (err: Error | null, res: any) => {
 				if (err) return reject(err);
-				if (!res) return reject(ProductNotInCartError);
+				if (!res) return reject(new ProductNotInCartError());
 				resolve(new ProductInCart(res.model, res.quantity, res.category, res.price));
 			});
 		});
@@ -163,7 +163,7 @@ class CartDAO {
 
 				for (const order of products) {
 					const product = await new ProductDAO().getProductByModel(order.model);
-					if (product.quantity < order.quantity) return reject(NegativeQuantityError);
+					if (product.quantity < order.quantity) return reject(new NegativeQuantityError());
 				}
 
 				for (const order of products) await prodContr.sellProduct(order.model, order.quantity, today);
