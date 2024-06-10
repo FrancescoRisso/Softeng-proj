@@ -74,6 +74,8 @@ describe("createEmptyCart", () => {
             callback(null, {})
             return {} as Database
         })
+
+        // TEST UPDATES: the errors should be instanciated, not returned as a class. This was corrected in the code. Therefore, please change "CartNotFoundError" to "new CartNotFoundError()"
         jest.spyOn(CartDAO.prototype, "getUserCartId").mockRejectedValueOnce(CartNotFoundError)
 
         const cartDAO = new CartDAO()

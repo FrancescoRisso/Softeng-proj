@@ -263,6 +263,8 @@ describe("DELETE /carts/current", () => {
 
         const response = await deleteAllFromCart(customerCookie)
         expect(response.status).toBe(200)
+
+		// TEST UPDATES: according to API.md, this following request should create an empty cart and return 200, as it does
         const userCart = await getCart(customerCookie)
         expect(userCart.status).toBe(404)
     })

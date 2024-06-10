@@ -71,6 +71,7 @@ describe('getCartId', () => {
         const model = "test"
         const cartId = 1
 
+		// TEST UPDATES: the errors should be instanciated, not returned as a class. This was corrected in the code. Therefore, please change "CartNotFoundError" to "new CartNotFoundError()"
         jest.spyOn(CartDAO.prototype, "getUserCartId").mockRejectedValue(CartNotFoundError);
         jest.spyOn(CartDAO.prototype, "createEmptyCart");
 
@@ -97,6 +98,8 @@ describe('checkoutCart', () => {
 
         expect(CartDAO.prototype.checkoutCart).toHaveBeenCalledTimes(1)
         expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
+
+		// TEST UPDATES: when doing the checkout, a new cart should not be created, therefore I added a boolean (true) parameter to handle that. Please add a "true" extra parameter to this function call
         expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user)
     });
     test("fail", async () => {
@@ -109,6 +112,8 @@ describe('checkoutCart', () => {
             fail()
         } catch (err) {
             expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
+			
+		// TEST UPDATES: when doing the checkout, a new cart should not be created, therefore I added a boolean (true) parameter to handle that. Please add a "true" extra parameter to this function call
             expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user)
             expect(CartDAO.prototype.checkoutCart).toHaveBeenCalledTimes(0)
         }
@@ -158,6 +163,8 @@ describe('clearCart', () => {
         await cartController.clearCart(user)
 
         expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
+
+		// TEST UPDATES: when doing the checkout, a new cart should not be created, therefore I added a boolean (true) parameter to handle that. Please add a "true" extra parameter to this function call
         expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user)
 
         expect(CartController.prototype.getCart).toHaveBeenCalledTimes(1)
@@ -177,6 +184,8 @@ describe('clearCart', () => {
             fail()
         } catch (err) {
             expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
+			
+		// TEST UPDATES: when doing the checkout, a new cart should not be created, therefore I added a boolean (true) parameter to handle that. Please add a "true" extra parameter to this function call
             expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user)
 
             expect(CartController.prototype.getCart).toHaveBeenCalledTimes(0)
