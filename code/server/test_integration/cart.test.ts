@@ -140,9 +140,6 @@ describe("POST /carts", () => {
         expect(responseProduct).toBeDefined()
         expect(responseProduct.quantity).toBe(1)
     })
-    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
-
-    })
 })
 
 describe("PATCH /carts", () => {
@@ -196,8 +193,6 @@ describe("PATCH /carts", () => {
         const checkoutResponse = await checkoutCart(customerCookie)
         expect(checkoutResponse.status).toBe(404)
     })
-    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
-    })
 })
 
 describe("DELETE /carts/products/:model", () => {
@@ -241,8 +236,6 @@ describe("DELETE /carts/products/:model", () => {
         const response = await deleteFromCart(customerCookie, 'random')
         expect(response.status).toBe(404)
     })
-    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
-    })
 })
 
 describe("DELETE /carts/current", () => {
@@ -258,8 +251,6 @@ describe("DELETE /carts/current", () => {
         const response = await deleteAllFromCart(customerCookie)
         expect(response.status).toBe(200)
 
-    })
-    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
     })
 })
 
@@ -292,7 +283,5 @@ describe("GET /carts/all", () => {
         expect(customer2Cart.total).toBe(product.sellingPrice)
         expect(customer2Cart.products).toHaveLength(1)
 
-    })
-    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
     })
 })
