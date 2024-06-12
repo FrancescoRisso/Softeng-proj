@@ -8,6 +8,8 @@ import { promiseHooks } from "v8";
 import { promises } from "dns";
 import { User } from "../../src/components/user";
 import { Role } from "../../src/components/user";
+import ProductDAO from "../../src/dao/productDAO";
+import { Category, Product } from "../../src/components/product";
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -34,13 +36,56 @@ describe("ReviewController ", () => {
           return Promise.resolve();
         });
 
+        const mock4 = jest
+        .spyOn(ProductDAO.prototype, "getProductByModel")
+        .mockImplementation((model: string): Promise<Product> => {
+          return Promise.resolve(new Product(9, "8086", Category.SMARTPHONE, "", "", 9));
+        });
+
       const result = new ReviewController().addReview(
         "8086",
         new User("shz", "shamim ", "zare", Role.ADMIN, "dfghj", "8may"),
         3,
         "its really good buy it plz "
       );
-      await expect(result).resolves.toBe(true);
+      await expect(result).resolves.toBeUndefined();
+      expect(mock).toBeCalledTimes(1);
+      expect(mock2).toBeCalledTimes(1);
+      expect(mock3).toBeCalledTimes(1);
+    });
+
+    test("Invalid review score", async () => {
+      const mock = jest
+        .spyOn(ReviewDAO.prototype, "userHasReview")
+        .mockImplementation(
+          (model: string, username: string): Promise<boolean> => {
+            return Promise.resolve(false);
+          }
+        );
+
+      const mock2 = jest
+        .spyOn(ProductReview.prototype, "setReviewDate")
+        .mockImplementation(() => {});
+
+      const mock3 = jest
+        .spyOn(ReviewDAO.prototype, "addReview")
+        .mockImplementation((review: ProductReview): Promise<unknown> => {
+          return Promise.resolve();
+        });
+
+        const mock4 = jest
+        .spyOn(ProductDAO.prototype, "getProductByModel")
+        .mockImplementation((model: string): Promise<Product> => {
+          return Promise.resolve(new Product(9, "8086", Category.SMARTPHONE, "", "", 9));
+        });
+
+      const result = new ReviewController().addReview(
+        "8086",
+        new User("shz", "shamim ", "zare", Role.ADMIN, "dfghj", "8may"),
+        6,
+        "its really good buy it plz "
+      );
+      await expect(result).rejects.toBeDefined();
       expect(mock).toBeCalledTimes(1);
       expect(mock2).toBeCalledTimes(1);
       expect(mock3).toBeCalledTimes(1);
@@ -51,13 +96,13 @@ describe("ReviewController ", () => {
     test(" returns all reviews for a product ", async () => {
       const mock = jest
         .spyOn(ReviewDAO.prototype, "getReviews")
-        .mockImplementation((model: string): Promise<boolean> => {
-          return Promise.resolve(true);
+        .mockImplementation((model: string): Promise<ProductReview[]> => {
+          return Promise.resolve([]);
         });
 
       const result = new ReviewController().getProductReviews("8086");
 
-      await expect(result).resolves.toBe(true);
+      await expect(result).resolves.toEqual([]);
       expect(mock).toBeCalledTimes(1);
     });
   });
@@ -70,7 +115,7 @@ describe("ReviewController ", () => {
         .spyOn(ReviewDAO.prototype, "userHasReview")
         .mockImplementation(
           (model: string, username: string): Promise<boolean> => {
-            return Promise.resolve(false);
+            return Promise.resolve(true);
           }
         );
       const mock2 = jest
@@ -81,11 +126,17 @@ describe("ReviewController ", () => {
           }
         );
 
+        const mock4 = jest
+        .spyOn(ProductDAO.prototype, "getProductByModel")
+        .mockImplementation((model: string): Promise<Product> => {
+          return Promise.resolve(new Product(9, "8086", Category.SMARTPHONE, "", "", 9));
+        });
+
       const result = new ReviewController().deleteReview(
         "8086",
         new User("shz", "shamim ", "zare", Role.ADMIN, "dfghj", "8may")
       );
-      await expect(result).resolves.toBe(true);
+      await expect(result).resolves.toBeUndefined();
       expect(mock).toBeCalledTimes(1);
       expect(mock2).toBeCalledTimes(1);
     });
@@ -99,8 +150,14 @@ describe("ReviewController ", () => {
           return Promise.resolve(false);
         });
 
+        const mock4 = jest
+        .spyOn(ProductDAO.prototype, "getProductByModel")
+        .mockImplementation((model: string): Promise<Product> => {
+          return Promise.resolve(new Product(9, "8086", Category.SMARTPHONE, "", "", 9));
+        });
+
       const result = new ReviewController().deleteReviewsOfProduct("8086");
-      await expect(result).resolves.toBe(true);
+      await expect(result).resolves.toBeUndefined();
       expect(mock).toBeCalledTimes(1);
     });
   });
@@ -114,7 +171,7 @@ describe("ReviewController ", () => {
         });
 
       const result = new ReviewController().deleteAllReviews();
-      await expect(result).resolves.toBe(true);
+      await expect(result).resolves.toBeUndefined();
       expect(mock).toBeCalledTimes(1);
     });
   });
