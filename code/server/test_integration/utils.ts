@@ -3,7 +3,6 @@ import { Product, Category } from "../src/components/product";
 import db from "../src/db/db";
 import crypto from "crypto";
 import request from "supertest";
-import { ProductReview } from "../src/components/review";
 
 export const query_db = (query: string): Promise<any[]> => {
 	return new Promise<any[]>((resolve, reject) => {
@@ -35,35 +34,39 @@ export const emptyDB = (): Promise<void> => {
 	});
 };
 
+export const getDefaultProduct = () => new Product(1, "prod", Category.LAPTOP, yesterday(), null, 10);
+
+export const insertDefaultProduct = async () => {
+	return new Promise<void>((resolve, reject) => {
+		db.run(
+			`INSERT INTO products
+			(sellingPrice, model, category, arrivalDate, details, quantity)
+			VALUES
+			(1, "prod", "Laptop", ?, null, 10)`,
+			[yesterday()],
+			(err) => (err ? reject(err) : resolve())
+		);
+	});
+};
+
 export const getDefaultProducts = () => [
 	new Product(1, "prod", Category.LAPTOP, yesterday(), null, 10),
 	new Product(1, "prod_review", Category.LAPTOP, yesterday(), null, 10)
 ];
 
 export const insertDefaultProducts = async () => {
-	await db.run(
-		`INSERT INTO products
-		(sellingPrice, model, category, arrivalDate, details, quantity)
-		VALUES
-		(1, "prod", "Laptop", ?, null, 10),
-		(1, "prod_review", "Laptop", ?, null, 10)`,
-		[yesterday(), yesterday()]
-	);
+	return new Promise<void>((resolve, reject) => {
+		db.run(
+			`INSERT INTO products
+			(sellingPrice, model, category, arrivalDate, details, quantity)
+			VALUES
+			(1, "prod", "Laptop", ?, null, 10),
+			(1, "prod_review", "Laptop", ?, null, 10)`,
+			[yesterday()],
+			(err) => (err ? reject(err) : resolve())
+		);
+	});
 };
-
-export const getDefaultProduct = () => new Product(1, "prod", Category.LAPTOP, yesterday(), null, 10);
-
-export const insertDefaultProduct = async () => {
-	await db.run(
-		`INSERT INTO products
-		(sellingPrice, model, category, arrivalDate, details, quantity)
-		VALUES
-		(1, "prod", "Laptop", ?, null, 10)`,
-		[yesterday()]
-	);
-};
-
-export const getDefaultReview = () => new ProductReview("prod", "Admin", 3, yesterday(), "Ok");
 
 export const insertDefaultReview = async () => {
 	await db.run(
@@ -76,17 +79,20 @@ export const insertDefaultReview = async () => {
 };
 
 export const insertDefaultUsers = async () => {
-	["Admin", "Manager", "Customer"].forEach(async (type) => {
-		const salt = crypto.randomBytes(16);
-		const hashedPassword = crypto.scryptSync(type, salt, 16);
+	return new Promise<void>((resolve, reject) => {
+		["Admin", "Manager", "Customer"].forEach(async (type) => {
+			const salt = crypto.randomBytes(16);
+			const hashedPassword = crypto.scryptSync(type, salt, 16);
 
-		await db.run(
-			`INSERT INTO users
-			(username, name, surname, role, password, salt, address, birthdate)
-			VALUES
-			(?, ?, ?, ?, ?, ?, NULL, NULL)`,
-			[type, type, type, type, hashedPassword, salt]
-		);
+			await db.run(
+				`INSERT INTO users
+				(username, name, surname, role, password, salt, address, birthdate)
+				VALUES
+				(?, ?, ?, ?, ?, ?, NULL, NULL)`,
+				[type, type, type, type, hashedPassword, salt],
+				(err) => (err ? reject(err) : resolve())
+			);
+		});
 	});
 };
 

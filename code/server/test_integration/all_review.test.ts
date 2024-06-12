@@ -1,0 +1,96 @@
+import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import {
+	emptyDB,
+	getDefaultProduct,
+	insertDefaultProduct,
+	insertDefaultProducts,
+	insertDefaultReview,
+	insertDefaultUsers,
+	loginAs,
+	NdaysAgo,
+	query_db,
+	today,
+	tomorrow,
+	yesterday
+} from "./utils";
+import request from "supertest";
+import { app } from "..";
+import { Category } from "../src/components/product";
+
+beforeEach(async () => {
+	return new Promise<void>((resolve, reject) => {
+		insertDefaultProducts()
+			.then(() => {
+				insertDefaultUsers()
+					.then(() => {
+						insertDefaultReview().then(resolve).catch(reject);
+					})
+					.catch(reject);
+			})
+			.catch(reject);
+	});
+});
+
+afterEach(async () => await emptyDB());
+
+const baseURL = "/ezelectronics/reviews";
+
+describe("productRoutes + productController + productDAO + db", () => {
+	describe('"POST /"', () => {
+		describe("Authentication", () => {
+			test("As admin", async () => {
+				const cookie = await loginAs("Admin");
+				const body = { score: 3, comment: "Ok" };
+
+				const res = request(app).post(`${baseURL}/prod_review`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+
+			test("As manager", async () => {
+				const cookie = await loginAs("Manager");
+				const body = { score: 3, comment: "Ok" };
+
+				const res = request(app).post(`${baseURL}/prod_review`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+
+			test("As customer", async () => {
+				const cookie = await loginAs("Customer");
+				const body = { score: 3, comment: "Ok" };
+
+				const res = request(app).post(`${baseURL}/prod_review`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT * FROM productreview ORDER BY date");
+				await expect(dbres).resolves.toEqual([
+					{ model: "prod", user: "Customer", score: 3, date: yesterday(), comment: "Ok" },
+					{ model: "prod_review", user: "Customer", score: 3, date: today(), comment: "Ok" }
+				]);
+			});
+
+			test("Unauthenticated", async () => {
+				const body = { score: 3, comment: "Ok" };
+
+				const res = request(app).post(`${baseURL}/prod_review`).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+		});
+	});
+});
