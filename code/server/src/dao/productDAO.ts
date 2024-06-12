@@ -120,6 +120,17 @@ class ProductDAO {
             });
         });
     }
+
+    async getProductByModel(model: string): Promise<Product> {
+        let query = "SELECT * FROM products where model = ?";
+        return new Promise<Product>((resolve, reject) => {
+            db.get(query, (err, row: any) => {
+                if (err) reject(err);
+                resolve(new Product(row.sellingPrice, row.model, row.category, row.arrivalDate, row.details, row.quantity));
+            });
+        });
+    }
+
 }
 
 export default ProductDAO;
