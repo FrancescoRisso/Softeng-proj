@@ -11,7 +11,7 @@ const admin = {username: "admin", name: "admin", surname: "admin", password: "ad
 const product = {
     model: 'mac m2',
     category: "Laptop",
-    quantity: 10,
+    quantity: 2,
     details: 'details',
     sellingPrice: 10,
     arrivalDate: "2024-01-01"
@@ -192,6 +192,19 @@ describe("PATCH /carts", () => {
 
         const checkoutResponse = await checkoutCart(customerCookie)
         expect(checkoutResponse.status).toBe(404)
+    })
+    test("409 - one product in the cart whose quantity is higher than the available quantity", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+        await addToCart(customerCookie, product.model)
+        await addToCart(customerCookie, product.model)
+        await addToCart(customerCookie, product.model)
+
+        const checkoutResponse = await checkoutCart(customerCookie)
+        expect(checkoutResponse.status).toBe(409)
     })
 })
 
