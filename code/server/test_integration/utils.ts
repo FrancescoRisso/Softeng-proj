@@ -37,27 +37,33 @@ export const emptyDB = (): Promise<void> => {
 export const getDefaultProduct = () => new Product(1, "prod", Category.LAPTOP, yesterday(), null, 10);
 
 export const insertDefaultProduct = async () => {
-	await db.run(
-		`INSERT INTO products
-		(sellingPrice, model, category, arrivalDate, details, quantity)
-		VALUES
-		(1, "prod", "Laptop", ?, null, 10)`,
-		[yesterday()]
-	);
+	return new Promise<void>((resolve, reject) => {
+		db.run(
+			`INSERT INTO products
+			(sellingPrice, model, category, arrivalDate, details, quantity)
+			VALUES
+			(1, "prod", "Laptop", ?, null, 10)`,
+			[yesterday()],
+			(err)=> err ? reject(err) : resolve()
+		);
+	});
 };
 
 export const insertDefaultUsers = async () => {
-	["Admin", "Manager", "Customer"].forEach(async (type) => {
-		const salt = crypto.randomBytes(16);
-		const hashedPassword = crypto.scryptSync(type, salt, 16);
+	return new Promise<void>((resolve, reject) => {
+		["Admin", "Manager", "Customer"].forEach(async (type) => {
+			const salt = crypto.randomBytes(16);
+			const hashedPassword = crypto.scryptSync(type, salt, 16);
 
-		await db.run(
-			`INSERT INTO users
-			(username, name, surname, role, password, salt, address, birthdate)
-			VALUES
-			(?, ?, ?, ?, ?, ?, NULL, NULL)`,
-			[type, type, type, type, hashedPassword, salt]
-		);
+			await db.run(
+				`INSERT INTO users
+				(username, name, surname, role, password, salt, address, birthdate)
+				VALUES
+				(?, ?, ?, ?, ?, ?, NULL, NULL)`,
+				[type, type, type, type, hashedPassword, salt],
+				(err) => (err ? reject(err) : resolve())
+			);
+		});
 	});
 };
 

@@ -1,4 +1,4 @@
-import { describe,  test, expect, afterEach, beforeEach } from "@jest/globals";
+import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
 import {
 	emptyDB,
 	getDefaultProduct,
@@ -15,8 +15,13 @@ import { app } from "..";
 import { Category } from "../src/components/product";
 
 beforeEach(() => {
-	insertDefaultProduct();
-	insertDefaultUsers();
+	return new Promise<void>((resolve, reject) => {
+		insertDefaultProduct()
+			.then(() => {
+				insertDefaultUsers().then(resolve).catch(reject);
+			})
+			.catch(reject);
+	});
 });
 
 afterEach(async () => await emptyDB());
