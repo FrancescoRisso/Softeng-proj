@@ -22,7 +22,7 @@ class ReviewController {
      * @param comment The comment made by the user
      * @returns A Promise that resolves to nothing
      */
-    async addReview(model: string, user: User, score: number, comment: string) /**:Promise<void> */ {
+    async addReview(model: string, user: User, score: number, comment: string) :Promise<void>  {
         try {
             await this.productDAO.getProductByModel(model)
             if (await this.dao.userHasReview(model, user.username)){
@@ -31,7 +31,7 @@ class ReviewController {
             const productReview = new ProductReview(model, user.username, score, '', comment)
             productReview.setReviewDate();
             await this.dao.addReview(productReview);
-            return Promise.resolve(true);
+            return Promise.resolve();
         } catch (error) {
             return Promise.reject(error);
         }

@@ -1,0 +1,59 @@
+import { describe, test, jest, expect, afterEach } from "@jest/globals";
+import db from "../../src/db/db";
+import { Database } from "sqlite3";
+import ReviewDAO from "../../src/dao/reviewDAO";
+import { ProductReview } from "../../src/components/review";
+import ReviewController from "../../src/controllers/reviewController";
+import { promiseHooks } from "v8";
+import { promises } from "dns";
+import { User } from "../../src/components/user";
+import { Role } from "../../src/components/user";
+import ProductDAO from "../../src/dao/productDAO";
+import { Category, Product } from "../../src/components/product";
+import ErrorHandler from "../../src/helper";
+import Authenticator  from "../../src/routers/auth";
+import request from "supertest";
+import {app } from "../../index";
+jest.mock("../../src/controllers/ReviewController");
+jest.mock("../../src/routers/auth");
+jest.mock("../../src/helper");
+
+
+afterEach(() => {
+  jest.clearAllMocks();
+});
+
+describe(" ReviewRoutes", () => {
+  describe(" POST/:model  ", () => {
+    test("add a new review ", async () => {
+      const mock = jest
+        .spyOn(ErrorHandler.prototype, "validateRequest")
+        .mockImplementation(
+           (req: any, res: any, next: ()=>void ) :void => {
+            next();
+          }
+        );
+
+        const mock2 = jest
+        .spyOn(Authenticator.prototype, "isCustomer")
+        .mockImplementation(
+           (req: any, res: any, next: ()=>void ) :void => {
+            next();
+          }
+        );
+
+        const mock3 = jest
+        .spyOn(ReviewController.prototype, "addReview")
+        .mockImplementation(
+           (model: string, user: User, score: number, comment: string)  : Promise<void> => {
+            return Promise.resolve()
+          }
+        );
+const resault =
+       await  request(app).post("/ezelectronics/reviews/8086" ).send({score: 4 , comment :"goooood "} )
+        expect(resault.status).toBe(200);
+    });
+  });
+});
+
+
