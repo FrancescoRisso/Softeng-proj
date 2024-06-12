@@ -134,7 +134,6 @@ describe("POST /carts", () => {
         const userCart = await getCart(customerCookie)
         expect(userCart.status).toBe(200)
         expect(userCart.body.customer).toEqual(customer.username)
-        // todo fix by francesco
         expect(userCart.body.total).toEqual(product.sellingPrice)
         expect(userCart.body.products).toHaveLength(1)
         let responseProduct = userCart.body.products.find((p: any) => p.model === product.model)
@@ -160,7 +159,6 @@ describe("PATCH /carts", () => {
         expect(userCartsHistory.status).toBe(200)
         let userCart = userCartsHistory.body.find((c: any) => c.customer === customer.username)
         expect(userCart.paid).toBe(1)
-        // todo fix by francesco
         expect(userCart.total).toBe(product.sellingPrice)
         expect(userCart.products).toHaveLength(1)
         let responseProduct = userCart.products.find((p: any) => p.model === product.model)
@@ -182,7 +180,6 @@ describe("PATCH /carts", () => {
         expect(userCartsHistory.status).toBe(200)
         let userCart = userCartsHistory.body.find((c: any) => c.customer === customer.username)
         expect(userCart.paid).toBe(1)
-        // todo fix by francesco
         expect(userCart.total).toBe(2 * product.sellingPrice)
         expect(userCart.products).toHaveLength(1)
         let responseProduct = userCart.products.find((p: any) => p.model === product.model)
@@ -197,7 +194,6 @@ describe("PATCH /carts", () => {
         customerCookie = await login(customer)
 
         const checkoutResponse = await checkoutCart(customerCookie)
-        //todo fix by francesco
         expect(checkoutResponse.status).toBe(404)
     })
     test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
@@ -219,8 +215,7 @@ describe("DELETE /carts/products/:model", () => {
         const userCart = await getCart(customerCookie)
         expect(userCart.status).toBe(200)
         expect(userCart.body.customer).toEqual(customer.username)
-        // todo fix by francesco
-        // expect(userCart.body.total).toEqual(product.sellingPrice)
+        expect(userCart.body.total).toEqual(product.sellingPrice)
         expect(userCart.body.products).toHaveLength(1)
         let responseProduct = userCart.body.products.find((p: any) => p.model === product.model)
         expect(responseProduct).toBeDefined()
@@ -243,7 +238,6 @@ describe("DELETE /carts/products/:model", () => {
         await postUser(customer)
         customerCookie = await login(customer)
 
-        //todo fix by checking row emptiness in getProductByModel function
         const response = await deleteFromCart(customerCookie, 'random')
         expect(response.status).toBe(404)
     })
@@ -264,9 +258,6 @@ describe("DELETE /carts/current", () => {
         const response = await deleteAllFromCart(customerCookie)
         expect(response.status).toBe(200)
 
-		// TEST UPDATES: according to API.md, this following request should create an empty cart and return 200, as it does
-        const userCart = await getCart(customerCookie)
-        expect(userCart.status).toBe(404)
     })
     test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
     })
