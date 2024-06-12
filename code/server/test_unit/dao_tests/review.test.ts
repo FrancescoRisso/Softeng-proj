@@ -82,14 +82,14 @@ describe("ReviewDAO ", () => {
   describe("getReviews ", () => {
     test("get allreviews ", async () => {
       const mock = jest
-        .spyOn(db, "get")
+        .spyOn(db, "all")
         .mockImplementation(
           (
             sql: string,
             param: any[],
-            callback: (err: Error | null) => void
+            callback: (err: Error | null , res:any[]) => void
           ): Database => {
-            callback(null);
+            callback(null, []);
             return {} as Database;
           }
         );
@@ -102,7 +102,7 @@ describe("ReviewDAO ", () => {
   describe("deleteUserReview  ", () => {
     test("Correctly deleteUser Review", async () => {
       const mock = jest
-        .spyOn(db, "get")
+        .spyOn(db, "run")
         .mockImplementation(
           (
             sql: string,
@@ -126,7 +126,7 @@ describe("ReviewDAO ", () => {
   describe(" deleteModelReviews ", () => {
     test("Correctly  deleteModelReviews", async () => {
       const mock = jest
-        .spyOn(db, "get")
+        .spyOn(db, "run")
         .mockImplementation(
           (
             sql: string,
@@ -148,7 +148,7 @@ describe("ReviewDAO ", () => {
   describe("deleteAllReviews ", () => {
     test("Correctly deleteAllReviews", async () => {
       const mock = jest
-        .spyOn(db, "get")
+        .spyOn(db, "run")
         .mockImplementation(
           (
             sql: string,

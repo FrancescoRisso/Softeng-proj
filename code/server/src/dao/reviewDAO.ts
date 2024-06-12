@@ -47,7 +47,7 @@ class ReviewDAO {
             try {
 
              //   const stmt = db.prepare("SELECT * FROM productreview WHERE model=?").bind(model);
-             db.get("SELECT * FROM productreview WHERE model=?", [model], (err: Error | null, res: any) => { 
+             db.all("SELECT * FROM productreview WHERE model=?", [model], (err: Error | null, res: any) => { 
             // stmt.all((err: Error | null, res: any) => {
                     if (err) {
                         reject(err);
@@ -65,7 +65,7 @@ class ReviewDAO {
         return new Promise((resolve, reject)=>{
             try {
                // const stmt = db.prepare("DELETE FROM productreview WHERE model=? AND user=?").bind(model, username);
-               db.get("DELETE FROM productreview WHERE model=? AND user=?",[model, username],(err :Error )=>{
+               db.run("DELETE FROM productreview WHERE model=? AND user=?",[model, username],(err :Error )=>{
               // stmt.run((err) => {
                     if (err) {
                         reject(err);
@@ -84,7 +84,7 @@ class ReviewDAO {
             try {
                 
                 //const stmt = db.prepare("DELETE FROM productreview WHERE model=?").bind(model);
-                db.get("DELETE FROM productreview WHERE model=?",[model],(err :Error )=>{
+                db.run("DELETE FROM productreview WHERE model=?",[model],(err :Error )=>{
                 //stmt.run((err) => {
                     if (err) {
                         reject(err);
@@ -102,7 +102,7 @@ class ReviewDAO {
         return new Promise((resolve, reject)=>{
             try {
                // const stmt = db.prepare("DELETE FROM productreview");
-                db.get("DELETE FROM productreview" ,(err:Error)=>{
+                db.run("DELETE FROM productreview" ,(err:Error)=>{
               //  stmt.run((err) => {
                     if (err) {
                         reject(err);
