@@ -3,12 +3,15 @@ import ReviewDAO from "../dao/reviewDAO";
 import {ProductReview} from "../components/review"
 import {NoReviewProductError, ExistingReviewError} from "../errors/reviewError";
 import {Role} from "../components/user";
+import ProductDAO from "../dao/productDAO";
 
 class ReviewController {
     private dao: ReviewDAO
+    private productDAO: ProductDAO
 
     constructor() {
         this.dao = new ReviewDAO
+        this.productDAO = new ProductDAO()
     }
 
     /**
@@ -21,6 +24,7 @@ class ReviewController {
      */
     async addReview(model: string, user: User, score: number, comment: string) /**:Promise<void> */ {
         try {
+            await this.productDAO.getProductByModel(model)
             if (await this.dao.userHasReview(model, user.username)){
                 return Promise.reject(new ExistingReviewError());
             }
@@ -55,7 +59,7 @@ class ReviewController {
      */
     async deleteReview(model: string, user: User) /**:Promise<void> */ {
         try {
-            // todo check if product exist and return error if not
+            await this.productDAO.getProductByModel(model)
             if (!await this.dao.userHasReview(model, user.username)){
                 return Promise.reject(new NoReviewProductError())
             }
@@ -75,7 +79,7 @@ class ReviewController {
      */
     async deleteReviewsOfProduct(model: string) /**:Promise<void> */ {
         try {
-            //todo check if product exist and return error if not
+            await this.productDAO.getProductByModel(model)
             await this.dao.deleteModelReviews(model);
             return Promise.resolve();
         }  catch (error) {
