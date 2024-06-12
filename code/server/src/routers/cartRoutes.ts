@@ -4,7 +4,7 @@ import { body, param } from "express-validator";
 import CartController from "../controllers/cartController";
 import Authenticator from "./auth";
 import { Cart } from "../components/cart";
-import { User } from "../components/user";
+import handleError from "../errors/genericErrorHandler";
 
 /**
  * Represents a class that defines the routes for handling carts.
@@ -78,17 +78,15 @@ class CartRoutes {
 			"/",
 			this.authenticator.isLoggedIn,
 			this.authenticator.isCustomer,
-			this.errorHandler.validateRequest,
 			body("model").exists(),
 			body("model").notEmpty(),
 			body("model").isString(),
+			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.addToCart(req.user, req.body.model)
 					.then(() => res.status(200).end())
-					.catch((err) => {
-						next(err);
-					})
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -106,9 +104,7 @@ class CartRoutes {
 				this.controller
 					.checkoutCart(req.user)
 					.then(() => res.status(200).end())
-					.catch((err) => {
-						next(err);
-					})
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -138,17 +134,15 @@ class CartRoutes {
 			"/products/:model",
 			this.authenticator.isLoggedIn,
 			this.authenticator.isCustomer,
-			this.errorHandler.validateRequest,
 			param("model").exists(),
 			param("model").notEmpty(),
 			param("model").isString(),
+			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.removeProductFromCart(req.user, req.params.model)
 					.then(() => res.status(200).end())
-					.catch((err) => {
-						next(err);
-					})
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -166,7 +160,7 @@ class CartRoutes {
 				this.controller
 					.clearCart(req.user)
 					.then(() => res.status(200).end())
-					.catch((err) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**

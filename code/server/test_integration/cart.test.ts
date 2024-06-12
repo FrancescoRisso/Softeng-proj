@@ -1,0 +1,307 @@
+import {describe, test, expect, beforeAll, afterAll} from "@jest/globals"
+import request from 'supertest'
+import {app} from "../index"
+import db from "../src/db/db";
+
+const routePath = "/ezelectronics"
+
+const customer = {username: "customer", name: "customer", surname: "customer", password: "customer", role: "Customer"}
+const customer2 = {username: "customer2", name: "customer2", surname: "customer2", password: "customer2", role: "Customer"}
+const admin = {username: "admin", name: "admin", surname: "admin", password: "admin", role: "Admin"}
+const product = {
+    model: 'mac m2',
+    category: "Laptop",
+    quantity: 10,
+    details: 'details',
+    sellingPrice: 10,
+    arrivalDate: "2024-01-01"
+}
+
+let customerCookie: string
+let customerCookie2: string
+let adminCookie: string
+
+const postUser = async (userInfo: any) => {
+    await request(app)
+        .post(`${routePath}/users`)
+        .send(userInfo)
+        .expect(200)
+}
+
+const postProduct = async (product: any) => {
+    await request(app)
+        .post(`${routePath}/products`)
+        .send(product)
+        .expect(200)
+}
+
+const login = async (userInfo: any) => {
+    return new Promise<string>((resolve, reject) => {
+        request(app)
+            .post(`${routePath}/sessions`)
+            .send(userInfo)
+            .expect(200)
+            .end((err, res) => {
+                if (err) {
+                    reject(err)
+                }
+                resolve(res.header["set-cookie"][0])
+            })
+    })
+}
+
+const addToCart = async (customerCookie: string, model: string) => {
+    return request(app)
+        .post(`${routePath}/carts/`)
+        .set("Cookie", customerCookie)
+        .send({'model': model})
+}
+
+const getCart = async (customerCookie: string) => {
+    return request(app)
+        .get(`${routePath}/carts/`)
+        .set("Cookie", customerCookie)
+}
+
+const getCartsHistory = async (customerCookie: string) => {
+    return request(app)
+        .get(`${routePath}/carts/history`)
+        .set("Cookie", customerCookie)
+}
+
+const getAllCarts = async (adminCookie: string) => {
+    return request(app)
+        .get(`${routePath}/carts/all`)
+        .set("Cookie", adminCookie)
+}
+
+const checkoutCart = async (customerCookie: string) => {
+    return request(app)
+        .patch(`${routePath}/carts/`)
+        .set("Cookie", customerCookie)
+}
+
+const deleteFromCart = async (customerCookie: string, model: string) => {
+    return request(app)
+        .delete(`${routePath}/carts/products/` + model)
+        .set("Cookie", customerCookie)
+}
+
+const deleteAllFromCart = async (customerCookie: string) => {
+    return request(app)
+        .delete(`${routePath}/carts/current/`)
+        .set("Cookie", customerCookie)
+}
+
+beforeEach(async () => {
+    return await new Promise<void>((resolve, reject) => {
+        db.run('DELETE FROM productincart', (err) => {
+            if (err) {
+                reject(err)
+            }
+            db.run('DELETE FROM cart', (err) => {
+                if (err) {
+                    reject(err)
+                }
+                db.run('DELETE FROM products', (err) => {
+                    if (err) {
+                        reject(err)
+                    }
+                    db.run('DELETE FROM users', (err) => {
+                        if (err) {
+                            reject(err)
+                        }
+                        // console.log("called")
+                        resolve()
+                    });
+                })
+            })
+        })
+    })
+})
+
+describe("POST /carts", () => {
+    test("200", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+
+        const response = await addToCart(customerCookie, product.model)
+        expect(response.status).toBe(200)
+
+        const userCart = await getCart(customerCookie)
+        expect(userCart.status).toBe(200)
+        expect(userCart.body.customer).toEqual(customer.username)
+        // todo fix by francesco
+        expect(userCart.body.total).toEqual(product.sellingPrice)
+        expect(userCart.body.products).toHaveLength(1)
+        let responseProduct = userCart.body.products.find((p: any) => p.model === product.model)
+        expect(responseProduct).toBeDefined()
+        expect(responseProduct.quantity).toBe(1)
+    })
+    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
+
+    })
+})
+
+describe("PATCH /carts", () => {
+    test("200 - add one item", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+        await addToCart(customerCookie, product.model)
+
+        await checkoutCart(customerCookie)
+        const userCartsHistory = await getCartsHistory(customerCookie)
+        expect(userCartsHistory.status).toBe(200)
+        let userCart = userCartsHistory.body.find((c: any) => c.customer === customer.username)
+        expect(userCart.paid).toBe(1)
+        // todo fix by francesco
+        expect(userCart.total).toBe(product.sellingPrice)
+        expect(userCart.products).toHaveLength(1)
+        let responseProduct = userCart.products.find((p: any) => p.model === product.model)
+        expect(responseProduct).toBeDefined()
+        expect(responseProduct.quantity).toBe(1)
+    })
+    test("200 - add two item", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+        await addToCart(customerCookie, product.model)
+        await addToCart(customerCookie, product.model)
+
+        const checkoutResponse = await checkoutCart(customerCookie)
+        expect(checkoutResponse.status).toBe(200)
+        const userCartsHistory = await getCartsHistory(customerCookie)
+        expect(userCartsHistory.status).toBe(200)
+        let userCart = userCartsHistory.body.find((c: any) => c.customer === customer.username)
+        expect(userCart.paid).toBe(1)
+        // todo fix by francesco
+        expect(userCart.total).toBe(2 * product.sellingPrice)
+        expect(userCart.products).toHaveLength(1)
+        let responseProduct = userCart.products.find((p: any) => p.model === product.model)
+        expect(responseProduct).toBeDefined()
+        expect(responseProduct.quantity).toBe(2)
+    })
+    test("404 - no cart to be paid", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+
+        const checkoutResponse = await checkoutCart(customerCookie)
+        //todo fix by francesco
+        expect(checkoutResponse.status).toBe(404)
+    })
+    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
+    })
+})
+
+describe("DELETE /carts/products/:model", () => {
+    test("200", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+        await addToCart(customerCookie, product.model)
+        await addToCart(customerCookie, product.model)
+
+        const response = await deleteFromCart(customerCookie, product.model)
+        expect(response.status).toBe(200)
+        const userCart = await getCart(customerCookie)
+        expect(userCart.status).toBe(200)
+        expect(userCart.body.customer).toEqual(customer.username)
+        // todo fix by francesco
+        // expect(userCart.body.total).toEqual(product.sellingPrice)
+        expect(userCart.body.products).toHaveLength(1)
+        let responseProduct = userCart.body.products.find((p: any) => p.model === product.model)
+        expect(responseProduct).toBeDefined()
+        expect(responseProduct.quantity).toBe(1)
+    })
+    test("404 - no product in cart", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+
+        const response = await deleteFromCart(customerCookie, product.model)
+        expect(response.status).toBe(404)
+    })
+    test("404 - product model not found", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+
+        //todo fix by checking row emptiness in getProductByModel function
+        const response = await deleteFromCart(customerCookie, 'random')
+        expect(response.status).toBe(404)
+    })
+    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
+    })
+})
+
+describe("DELETE /carts/current", () => {
+    test("200", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+        await addToCart(customerCookie, product.model)
+        await addToCart(customerCookie, product.model)
+
+        const response = await deleteAllFromCart(customerCookie)
+        expect(response.status).toBe(200)
+
+		// TEST UPDATES: according to API.md, this following request should create an empty cart and return 200, as it does
+        const userCart = await getCart(customerCookie)
+        expect(userCart.status).toBe(404)
+    })
+    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
+    })
+})
+
+describe("GET /carts/all", () => {
+    test("200", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(product)
+        await postUser(customer)
+        customerCookie = await login(customer)
+        await addToCart(customerCookie, product.model)
+        await postUser(customer2)
+        customerCookie2 = await login(customer2)
+        await addToCart(customerCookie2, product.model)
+
+        const response = await getAllCarts(adminCookie)
+        expect(response.status).toBe(200)
+        expect(response.body).toHaveLength(2)
+
+        let customerCart = response.body.find((c: any) => c.customer === customer.username)
+        expect(customerCart.paid).toBe(0)
+        expect(customerCart.total).toBe(product.sellingPrice)
+        expect(customerCart.products).toHaveLength(1)
+        let responseProduct = customerCart.products.find((p: any) => p.model === product.model)
+        expect(responseProduct).toBeDefined()
+        expect(responseProduct.quantity).toBe(1)
+
+        let customer2Cart = response.body.find((c: any) => c.customer === customer2.username)
+        expect(customer2Cart.paid).toBe(0)
+        expect(customer2Cart.total).toBe(product.sellingPrice)
+        expect(customer2Cart.products).toHaveLength(1)
+
+    })
+    test("It should return a 422 error code if at least one request body parameter is empty/missing", async () => {
+    })
+})
