@@ -16,10 +16,10 @@ const product = {
     sellingPrice: 10,
     arrivalDate: "2024-01-01"
 }
-const productWithZeroQuantity = {
+const productWithOneQuantity = {
     model: 'mac m2',
     category: "Laptop",
-    quantity: 0,
+    quantity: 1,
     details: 'details',
     sellingPrice: 10,
     arrivalDate: "2024-01-01"
@@ -39,6 +39,7 @@ const postUser = async (userInfo: any) => {
 const postProduct = async (product: any) => {
     await request(app)
         .post(`${routePath}/products`)
+        .set("Cookie", adminCookie)
         .send(product)
         .expect(200)
 }
@@ -151,9 +152,12 @@ describe("POST /carts", () => {
     test("409", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
-        await postProduct(productWithZeroQuantity)
+        await postProduct(productWithOneQuantity)
         await postUser(customer)
         customerCookie = await login(customer)
+
+        await addToCart(customerCookie, product.model)
+        await checkoutCart(customerCookie)
 
         const response = await addToCart(customerCookie, product.model)
         expect(response.status).toBe(409)
