@@ -150,9 +150,22 @@ describe("productRoutes + productController + productDAO + db", () => {
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
 
-			test("Wrong type", async () => {
+			test("Wrong type (string)", async () => {
 				const cookie = await loginAs("Customer");
 				const body = { score: "test", comment: "Ok" };
+
+				const res = request(app).post(`${baseURL}/prod_review`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+
+			test("Wrong type (float)", async () => {
+				const cookie = await loginAs("Customer");
+				const body = { score: 1.5, comment: "Ok" };
 
 				const res = request(app).post(`${baseURL}/prod_review`).set("Cookie", cookie).send(body);
 
