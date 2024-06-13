@@ -417,74 +417,121 @@ describe("productRoutes + productController + productDAO + db", () => {
 			test("As admin", async () => {
 				const cookie = await loginAs("Admin");
 				const res = request(app).delete(`${baseURL}/prod/all`).set("Cookie", cookie);
-	
+
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
-	
+
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
 			});
-	
+
 			test("As manager", async () => {
 				const cookie = await loginAs("Manager");
 				const res = request(app).delete(`${baseURL}/prod/all`).set("Cookie", cookie);
-	
+
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
-	
+
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
 			});
-	
+
 			test("As customer", async () => {
 				const cookie = await loginAs("Customer");
 				const res = request(app).delete(`${baseURL}/prod/all`).set("Cookie", cookie);
-	
+
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(401);
-	
+
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
-	
+
 			test("Unauthenticated", async () => {
 				const res = request(app).delete(`${baseURL}/prod/all`);
-	
+
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(401);
-	
+
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
 		});
-	
+
 		describe("Errors in the model parameter", () => {
 			test("Missing field", async () => {
 				// It becomes a different, existing route
 				expect("Untestable").toBe("Untestable");
 			});
-	
+
 			test("Empty field", async () => {
 				const cookie = await loginAs("Customer");
 				const res = request(app).delete(`${baseURL}//all`).set("Cookie", cookie);
-	
+
 				await expect(res).resolves.toBeDefined();
 				// It becomes a different, non existing route
 				expect((await res).status).toBe(404);
-	
+
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
 		});
-	
+
 		describe("Additional constraints", () => {
 			test("Non existing product", async () => {
 				const cookie = await loginAs("Customer");
 				const res = request(app).delete(`${baseURL}/prod_invalid/all`).set("Cookie", cookie);
-	
+
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(404);
-	
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+		});
+	});
+
+	describe('"DELETE /"', () => {
+		describe("Authentication", () => {
+			test("As admin", async () => {
+				const cookie = await loginAs("Admin");
+				const res = request(app).delete(`${baseURL}`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
+			});
+
+			test("As manager", async () => {
+				const cookie = await loginAs("Manager");
+				const res = request(app).delete(`${baseURL}`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
+			});
+
+			test("As customer", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).delete(`${baseURL}`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+
+			test("Unauthenticated", async () => {
+				const res = request(app).delete(`${baseURL}`);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
