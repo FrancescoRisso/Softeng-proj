@@ -264,10 +264,10 @@ describe('deleteAll', () => {
 
 describe('updateUserInfo', () => {
     // Helper function to insert a user into the mock database
-    const insertUser = (user) => {
+    const insertUser = (user: User) => {
         jest.spyOn(UserDAO.prototype, "createUser").mockResolvedValue(true);
         const dao = new UserDAO();
-        return dao.createUser(user.username, user.name, user.surname, user.password, user.role);
+        return dao.createUser(user.username, user.name, user.surname, "password", user.role);
     };
 
     // Test successful update of user information

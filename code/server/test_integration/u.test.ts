@@ -197,7 +197,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("Empty array of users", async () => {
                 const cookie = await loginAs("Admin");
-                const body = [];
+                const body: any[] = [];
 
                 const res = request(app).post(baseURL).set("Cookie", cookie).send(body);
                 await expect(res).resolves.toBeDefined();

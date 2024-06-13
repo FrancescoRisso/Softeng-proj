@@ -72,7 +72,7 @@ describe('createUser', () => {
         const userDAO = new UserDAO();
         const mockDBRun = jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
             // Check if all necessary parameters are provided and properly formatted
-            const hasAllParams = params.every(param => param !== null && param !== undefined);
+            const hasAllParams = params.every((param: any) => param !== null && param !== undefined);
             const correctSQL = sql.includes("INSERT INTO users");
             if (hasAllParams && correctSQL) {
                 callback(null);
@@ -117,7 +117,7 @@ describe('getUsers', () => {
 
     // Test for incorrect data format from the database
     test("UserDAO.getUsers should handle incorrect data formats", async () => {
-        const incorrectData = [{ username: "user1", name: null, surname: "Last" }];
+        const incorrectData: {username: string, name: string|null, surname: string}[] = [{ username: "user1", name: null, surname: "Last" }];
         jest.spyOn(db, "all").mockImplementation((sql, callback) => {
             callback(null, incorrectData);
             return {} as Database;
@@ -297,7 +297,7 @@ describe('deleteUser', () => {
 
 describe('deleteNonAdmin', () => {
     // Helper function to insert users into the mock database
-    const insertUsers = (users) => {
+    const insertUsers = (users: any) => {
         jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
             callback(null);
             return {} as Database;
@@ -352,7 +352,7 @@ describe('deleteNonAdmin', () => {
 
 describe('updateInfo', () => {
     // Helper function to insert a user into the mock database
-    const insertUser = (user) => {
+    const insertUser = (user: any) => {
         jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
             callback(null);
             return {} as Database;
