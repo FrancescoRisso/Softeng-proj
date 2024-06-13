@@ -297,5 +297,25 @@ describe("productRoutes + productController + productDAO + db", () => {
 				expect((await res).status).toBe(401);
 			});
 		});
+
+		describe("Errors in the model parameter", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).get(`${baseURL}`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				// It becomes a different, non existing route
+				expect((await res).status).toBe(404);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).get(`${baseURL}/`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				// It becomes a different, non existing route
+				expect((await res).status).toBe(404);
+			});
+		});
 	});
 });
