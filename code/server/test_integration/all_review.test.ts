@@ -31,7 +31,7 @@ afterEach(async () => await emptyDB());
 
 const baseURL = "/ezelectronics/reviews";
 
-describe("productRoutes + productController + productDAO + db", () => {
+describe("ReviewRoutes + ReviewController + ReviewDAO + db", () => {
 	describe('"POST /:model"', () => {
 		describe("Authentication", () => {
 			test("As admin", async () => {
