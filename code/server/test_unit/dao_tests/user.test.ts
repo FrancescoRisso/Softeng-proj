@@ -161,7 +161,7 @@ describe("getUsers", () => {
 			address: `Address${i}`,
 			birthdate: `1990-01-01`
 		}));
-		jest.spyOn(db, "all").mockImplementation((sql, callback) => {
+		jest.spyOn(db, "all").mockImplementation((sql, [], callback) => {
 			callback(null, largeUsersList);
 			return {} as Database;
 		});
@@ -183,7 +183,7 @@ describe("getUsers", () => {
 			},
 			{ username: "user2", name: "", surname: "", role: Role.CUSTOMER, address: "", birthdate: "" } // Incomplete user
 		];
-		jest.spyOn(db, "all").mockImplementation((sql, callback) => {
+		jest.spyOn(db, "all").mockImplementation((sql, [], callback) => {
 			callback(null, userRows);
 			return {} as Database;
 		});
