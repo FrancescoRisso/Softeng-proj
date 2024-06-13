@@ -95,6 +95,31 @@ class UnauthorizedUserError extends Error {
 	}
 }
 
+type UserError =
+	| UserNotFoundError
+	| UserNotManagerError
+	| UserNotCustomerError
+	| UserAlreadyExistsError
+	| UserNotAdminError
+	| UserIsAdminError
+	| UnauthorizedUserError;
+
+export const isUserError = (err: Error): err is UserError => {
+	return (
+		err instanceof UserNotFoundError ||
+		err instanceof UserNotManagerError ||
+		err instanceof UserNotCustomerError ||
+		err instanceof UserAlreadyExistsError ||
+		err instanceof UserNotAdminError ||
+		err instanceof UserIsAdminError ||
+		err instanceof UnauthorizedUserError
+	);
+};
+
+export const handleUserError = (res: any, err: Error | null, next: (_: any) => any) => {
+	if (isUserError(err)) res.status(err.customCode).json(err.customMessage);
+};
+
 export {
 	UserNotFoundError,
 	UserNotManagerError,
