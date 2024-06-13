@@ -16,6 +16,14 @@ const product = {
     sellingPrice: 10,
     arrivalDate: "2024-01-01"
 }
+const productWithZeroQuantity = {
+    model: 'mac m2',
+    category: "Laptop",
+    quantity: 0,
+    details: 'details',
+    sellingPrice: 10,
+    arrivalDate: "2024-01-01"
+}
 
 let customerCookie: string
 let customerCookie2: string
@@ -139,6 +147,16 @@ describe("POST /carts", () => {
         let responseProduct = userCart.body.products.find((p: any) => p.model === product.model)
         expect(responseProduct).toBeDefined()
         expect(responseProduct.quantity).toBe(1)
+    })
+    test("409", async () => {
+        await postUser(admin)
+        adminCookie = await login(admin)
+        await postProduct(productWithZeroQuantity)
+        await postUser(customer)
+        customerCookie = await login(customer)
+
+        const response = await addToCart(customerCookie, product.model)
+        expect(response.status).toBe(409)
     })
 })
 
