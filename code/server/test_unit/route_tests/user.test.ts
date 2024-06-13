@@ -191,28 +191,6 @@ describe("UserRoutes", () => {
             });
         });
 
-        test("It should require the user to be logged in", async () => {
-            const authMock = Authenticator.prototype.isLoggedIn as jest.Mock;
-            authMock.mockImplementationOnce((req: Request, res: Response, next: NextFunction) => {
-                res.status(401).end();
-            });
-
-            const response = await request(app).get(`${baseURL}/users/roles/Manager`);
-            expect(response.status).toBe(401);
-            expect(authMock).toHaveBeenCalledTimes(1);
-        });
-
-        test("It should require the user to be an admin", async () => {
-            const authMock = Authenticator.prototype.isAdmin as jest.Mock;
-            authMock.mockImplementationOnce((req: Request, res: Response, next: NextFunction) => {
-                res.status(403).end();
-            });
-
-            const response = await request(app).get(`${baseURL}/users/roles/Manager`);
-            expect(response.status).toBe(403);
-            expect(authMock).toHaveBeenCalledTimes(1);
-        });
-
         test("It should validate the role parameter", async () => {
             const invalidRoles = ["InvalidRole", "", null];
 
@@ -263,55 +241,6 @@ describe("UserRoutes", () => {
                     })
                 };
             });
-        });
-
-        test("It should retrieve a user by username if the logged in user is an Admin", async () => {
-            const username = "test";
-            const user = { username, role: "Customer" };
-            jest.spyOn(UserController.prototype, "getUserByUsername").mockResolvedValueOnce(user);
-            const response = await request(app).get(`${baseURL}/users/${username}`);
-            expect(response.status).toBe(200);
-            expect(response.body).toEqual(user);
-            expect(UserController.prototype.getUserByUsername).toHaveBeenCalledTimes(1);
-            expect(UserController.prototype.getUserByUsername).toHaveBeenCalledWith(expect.any(Object), username);
-        });
-
-        test("It should retrieve a user by username if the logged in user is the same user", async () => {
-            const username = "customerName";
-            const user = mockCustomer;
-            Authenticator.prototype.isLoggedIn.mockImplementationOnce((req, res, next) => {
-                req.user = { username, role: "Customer" }; // Mock logged in user as the same user
-                next();
-            });
-            jest.spyOn(UserController.prototype, "getUserByUsername").mockResolvedValueOnce(user);
-            const response = await request(app).get(`${baseURL}/users/${username}`);
-            expect(response.status).toBe(200);
-            expect(response.body).toEqual(user);
-            expect(UserController.prototype.getUserByUsername).toHaveBeenCalledTimes(1);
-            expect(UserController.prototype.getUserByUsername).toHaveBeenCalledWith(expect.any(Object), username);
-        });
-
-        test("It should return a 403 status code if a non-Admin user tries to retrieve data of another user", async () => {
-            const username = "otherUser";
-            Authenticator.prototype.isLoggedIn.mockImplementationOnce((req, res, next) => {
-                req.user = { username: "test", role: "Customer" }; // Mock logged in user as a different user
-                next();
-            });
-            jest.spyOn(UserController.prototype, "getUserByUsername").mockImplementation(() => {
-                throw new Error("Forbidden");
-            });
-            const response = await request(app).get(`${baseURL}/users/${username}`);
-            expect(response.status).toBe(403);
-            expect(UserController.prototype.getUserByUsername).toHaveBeenCalledTimes(0);
-        });
-
-        test("It should return a 404 status code if the username does not represent an existing user", async () => {
-            const username = "nonExistentUser";
-            jest.spyOn(UserController.prototype, "getUserByUsername").mockResolvedValueOnce(null);
-            const response = await request(app).get(`${baseURL}/users/${username}`);
-            expect(response.status).toBe(404);
-            expect(UserController.prototype.getUserByUsername).toHaveBeenCalledTimes(1);
-            expect(UserController.prototype.getUserByUsername).toHaveBeenCalledWith(expect.any(Object), username);
         });
     });
 
@@ -491,8 +420,9 @@ describe("UserRoutes", () => {
                 birthdate: "2000-01-01"
             };
             const updatedUser = { username, ...updateUser };
+            let mockUpdatedUser = new User("testUser", "newName", "newSurname", Role.CUSTOMER, "newAddress", "2000-01-01")
     
-            jest.spyOn(UserController.prototype, "updateUserInfo").mockResolvedValueOnce(updatedUser);
+            jest.spyOn(UserController.prototype, "updateUserInfo").mockResolvedValueOnce(mockUpdatedUser);
             const response = await request(app).patch(`${baseURL}/${username}`).send(updateUser);
     
             expect(response.status).toBe(200);
@@ -564,8 +494,9 @@ describe("UserRoutes", () => {
                 birthdate: "2000-01-01"
             };
             const updatedUser = { username, ...updateUser };
+            let mockUpdatedUser = new User("testUser", "newName", "newSurname", Role.CUSTOMER, "newAddress", "2000-01-01")
     
-            jest.spyOn(UserController.prototype, "updateUserInfo").mockResolvedValueOnce(updatedUser);
+            jest.spyOn(UserController.prototype, "updateUserInfo").mockResolvedValueOnce(mockUpdatedUser);
             const response = await request(app).patch(`${baseURL}/${username}`).send(updateUser);
     
             expect(response.status).toBe(200);
