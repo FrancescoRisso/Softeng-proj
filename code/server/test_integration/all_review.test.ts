@@ -2,6 +2,7 @@ import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
 import {
 	emptyDB,
 	getDefaultProduct,
+	getDefaultReview,
 	insertDefaultProduct,
 	insertDefaultProducts,
 	insertDefaultReview,
@@ -36,7 +37,7 @@ afterEach(async () => await emptyDB());
 const baseURL = "/ezelectronics/reviews";
 
 describe("productRoutes + productController + productDAO + db", () => {
-	describe('"POST /"', () => {
+	describe('"POST /:model"', () => {
 		describe("Authentication", () => {
 			test("As admin", async () => {
 				const cookie = await loginAs("Admin");
@@ -244,7 +245,7 @@ describe("productRoutes + productController + productDAO + db", () => {
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
-			
+
 			test("Review already exists", async () => {
 				const cookie = await loginAs("Customer");
 				const body = { score: 3, comment: "Ok" };
@@ -256,6 +257,44 @@ describe("productRoutes + productController + productDAO + db", () => {
 
 				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+		});
+	});
+
+	describe('"GET /:model"', () => {
+		describe("Authentication", () => {
+			test("As admin", async () => {
+				const cookie = await loginAs("Admin");
+				const res = request(app).get(`${baseURL}/prod`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([getDefaultReview()]);
+			});
+
+			test("As manager", async () => {
+				const cookie = await loginAs("Manager");
+				const res = request(app).get(`${baseURL}/prod`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([getDefaultReview()]);
+			});
+
+			test("As customer", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).get(`${baseURL}/prod`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([getDefaultReview()]);
+			});
+
+			test("Unauthenticated", async () => {
+				const res = request(app).get(`${baseURL}/prod`);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
 			});
 		});
 	});
