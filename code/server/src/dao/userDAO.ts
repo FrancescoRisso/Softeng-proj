@@ -157,15 +157,19 @@ class UserDAO {
 
 	deleteUser(username: string): Promise<boolean> {
 		return new Promise<boolean>((resolve, reject) => {
-			try {
-				const sql = "DELETE FROM users WHERE username = ?";
-				db.run(sql, [username], (err: Error | null, rows: any) => {
-					if (err) return reject(err);
-					return resolve(true);
-				});
-			} catch (error) {
-				reject(error);
-			}
+			this.getUserByUsername(username)
+				.then(() => {
+					try {
+						const sql = "DELETE FROM users WHERE username = ?";
+						db.run(sql, [username], (err: Error | null, rows: any) => {
+							if (err) return reject(err);
+							return resolve(true);
+						});
+					} catch (error) {
+						reject(error);
+					}
+				})
+				.catch((err) => (err instanceof UserNotFoundError ? resolve(false) : reject(err)));
 		});
 	}
 

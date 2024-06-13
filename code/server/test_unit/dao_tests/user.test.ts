@@ -258,11 +258,17 @@ describe('deleteUser', () => {
     // Test for successful deletion of a user from the database
     test("UserDAO.deleteUser should return true when the user is successfully deleted", async () => {
         const mockUser = new User("user1", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
+
+		jest.spyOn(UserDAO.prototype, "getUserByUsername").mockImplementation((username): Promise<User> => {
+            return Promise.resolve(new User("user", "user", "user", Role.ADMIN, "user", ""));
+        });
+
         jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
             expect(params[0]).toBe(mockUser.username); // Ensure correct username is passed
             callback(null, { changes: 1 }); // Simulate one row changed
             return {} as Database;
         });
+
         const dao = new UserDAO();
         const result = await dao.deleteUser(mockUser.username);
         expect(result).toBe(true);
@@ -271,11 +277,17 @@ describe('deleteUser', () => {
     // Test for unsuccessful deletion when the user does not exist
     test("UserDAO.deleteUser should return false when no user is deleted", async () => {
         const mockUser = new User("nonexistentUser", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
+
+		jest.spyOn(UserDAO.prototype, "getUserByUsername").mockImplementation((username): Promise<User> => {
+            return Promise.reject(new UserNotFoundError());
+        });
+
         jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
             expect(params[0]).toBe(mockUser.username); // Ensure correct username is passed
             callback(null, { changes: 0 }); // Simulate no rows changed
             return {} as Database;
         });
+
         const dao = new UserDAO();
         const result = await dao.deleteUser(mockUser.username);
         expect(result).toBe(false);
@@ -284,11 +296,17 @@ describe('deleteUser', () => {
     // Test for handling database errors during deletion
     test("UserDAO.deleteUser should handle database errors", async () => {
         const mockUser = new User("user1", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
+
+		jest.spyOn(UserDAO.prototype, "getUserByUsername").mockImplementation((username): Promise<User> => {
+            return Promise.resolve(new User("user", "user", "user", Role.ADMIN, "user", ""));
+        });
+		
         jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
             expect(params[0]).toBe(mockUser.username); // Ensure correct username is passed
             callback(new Error("Failed to delete user"), null);
             return {} as Database;
         });
+
         const dao = new UserDAO();
         await expect(dao.deleteUser(mockUser.username)).rejects.toThrow("Failed to delete user");
     });
