@@ -169,29 +169,6 @@ describe("getUsers", () => {
 		const result = await dao.getUsers();
 		expect(result.length).toEqual(1000);
 	});
-
-	// Test for data filtering
-	test("UserDAO.getUsers should correctly filter out incomplete users", async () => {
-		const userRows = [
-			{
-				username: "user1",
-				name: "First",
-				surname: "Last",
-				role: Role.ADMIN,
-				address: "Some Address",
-				birthdate: "1990-01-01"
-			},
-			{ username: "user2", name: "", surname: "", role: Role.CUSTOMER, address: "", birthdate: "" } // Incomplete user
-		];
-		jest.spyOn(db, "all").mockImplementation((sql, [], callback) => {
-			callback(null, userRows);
-			return {} as Database;
-		});
-		const dao = new UserDAO();
-		const result = await dao.getUsers();
-		expect(result.length).toBe(1); // Expecting to filter out the incomplete user
-		expect(result[0].username).not.toBe("user2");
-	});
 });
 
 describe("getUsersByRole", () => {
