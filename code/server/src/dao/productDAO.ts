@@ -8,7 +8,8 @@ import {
     ProductAlreadyExistsError,
     ProductSoldError,
     EmptyProductStockError,
-    LowProductStockError
+    LowProductStockError,
+	ProductNotFoundError
 } from "../errors/productError";
 import { Product, Category } from "../components/product";
 
@@ -231,12 +232,8 @@ class ProductDAO {
         let query = "SELECT * FROM products WHERE model = ?";
         return new Promise<Product>((resolve, reject) => {
             db.get(query, [model], (err, row: any) => {
-                if (err) {
-                    return reject(err);
-                }
-                if (!row) {
-                    return reject(new Error(`Product with model ${model} not found`));
-                }
+                if (err) return reject(err);
+				if (!row ) return reject(new ProductNotFoundError());
                 resolve(new Product(row.sellingPrice, row.model, row.category, row.arrivalDate, row.details, row.quantity));
             });
         });
