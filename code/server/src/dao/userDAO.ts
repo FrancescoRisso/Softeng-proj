@@ -185,19 +185,23 @@ class UserDAO {
 
 	updateInfo(user: User): Promise<boolean> {
 		return new Promise<boolean>((resolve, reject) => {
-			try {
-				const sql = "UPDATE users SET name=?, surname=?, address=?, birthdate=? WHERE username=?";
-				db.run(
-					sql,
-					[user.name, user.surname, user.address, user.birthdate, user.username],
-					(err: Error | null, rows: any) => {
-						if (err) return reject(err);
-						return resolve(true);
+			this.getUserByUsername(user.name)
+				.then(() => {
+					try {
+						const sql = "UPDATE users SET name=?, surname=?, address=?, birthdate=? WHERE username=?";
+						db.run(
+							sql,
+							[user.name, user.surname, user.address, user.birthdate, user.username],
+							(err: Error | null, rows: any) => {
+								if (err) return reject(err);
+								return resolve(true);
+							}
+						);
+					} catch (error) {
+						reject(error);
 					}
-				);
-			} catch (error) {
-				reject(error);
-			}
+				})
+				.catch((err) => (err instanceof UserNotFoundError ? resolve(false) : reject(err)));
 		});
 	}
 }

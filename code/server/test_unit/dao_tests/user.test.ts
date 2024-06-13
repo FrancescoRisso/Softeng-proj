@@ -6,6 +6,7 @@ import UserDAO from "../../src/dao/userDAO"
 import crypto from "crypto"
 import db from "../../src/db/db"
 import { Database } from "sqlite3"
+import { UserNotFoundError } from "../../src/errors/userError";
 
 jest.mock("crypto")
 jest.mock("../../src/db/db.ts")
@@ -368,7 +369,11 @@ describe('updateInfo', () => {
 
         const updatedUser = new User("user1", "UpdatedFirst", "UpdatedLast", Role.CUSTOMER, "UpdatedAddress", "1990-01-01");
 
-        jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
+        jest.spyOn(UserDAO.prototype, "getUserByUsername").mockImplementation((username): Promise<User> => {
+            return Promise.resolve(new User("user", "user", "user", Role.ADMIN, "user", ""));
+        });
+		
+		jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
             expect(params).toEqual([updatedUser.name, updatedUser.surname, updatedUser.address, updatedUser.birthdate, updatedUser.username]);
             callback(null);
             return {} as Database;
@@ -382,10 +387,15 @@ describe('updateInfo', () => {
     test("UserDAO.updateInfo should return false when the user does not exist", async () => {
         const nonExistentUser = new User("nonexistentUser", "First", "Last", Role.CUSTOMER, "Address1", "1990-01-01");
 
+		jest.spyOn(UserDAO.prototype, "getUserByUsername").mockImplementation((username): Promise<User> => {
+            return Promise.reject(new UserNotFoundError());
+        });
+
         jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
-            callback(null, { changes: 0 }); // Simulate no rows changed
+            callback(null, null); // Simulate no rows changed
             return {} as Database;
         });
+
         const dao = new UserDAO();
         const result = await dao.updateInfo(nonExistentUser);
         expect(result).toBe(false);
@@ -419,6 +429,7 @@ describe('getIsUserAuthenticated', () => {
     // Test for failed authentication when the password is incorrect
     test("UserDAO.getIsUserAuthenticated should return false for invalid credentials", async () => {
         jest.spyOn(db, "get").mockImplementation((sql, params, callback) => {
+
             callback(null, { password: "hashedPassword" }); // Mocking the hashed password
             return {} as Database;
         });
