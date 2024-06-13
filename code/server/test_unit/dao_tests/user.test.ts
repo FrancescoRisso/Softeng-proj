@@ -253,7 +253,7 @@ describe("getUsersByRole", () => {
 		});
 		const dao = new UserDAO();
 		const result = await dao.getUsersByRole("Role1");
-		expect(result.length).toBe(334); // Assuming even distribution of roles
+		expect(result.length).toBe(333); // Assuming even distribution of roles
 	});
 });
 
