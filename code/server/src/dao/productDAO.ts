@@ -118,7 +118,6 @@ class ProductDAO {
      * @returns A Promise that resolves to an array of Products or rejects with an error
      */
     async getProducts(grouping?: string, category?: string, model?: string): Promise<Product[]> {
-        console.log(`getProducts with grouping: ${grouping}, category: ${category}, model: ${model}`)
         let query = "SELECT * FROM products";
         let params: any[] = [];
 
