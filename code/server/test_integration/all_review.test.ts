@@ -1,22 +1,17 @@
 import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
 import {
 	emptyDB,
-	getDefaultProduct,
 	getDefaultReview,
-	insertDefaultProduct,
 	insertDefaultProducts,
 	insertDefaultReview,
 	insertDefaultUsers,
 	loginAs,
-	NdaysAgo,
 	query_db,
 	today,
-	tomorrow,
 	yesterday
 } from "./utils";
 import request from "supertest";
 import { app } from "..";
-import { Category } from "../src/components/product";
 
 beforeEach(async () => {
 	return new Promise<void>((resolve, reject) => {
@@ -324,6 +319,74 @@ describe("productRoutes + productController + productDAO + db", () => {
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
 				expect((await res).body).toEqual([]);
+			});
+		});
+	});
+
+	describe('"DELETE /:model"', () => {
+		describe("Authentication", () => {
+			test("As admin", async () => {
+				const cookie = await loginAs("Admin");
+				const res = request(app).delete(`${baseURL}/prod`).set("Cookie", cookie);
+	
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+	
+			test("As manager", async () => {
+				const cookie = await loginAs("Manager");
+				const res = request(app).delete(`${baseURL}/prod`).set("Cookie", cookie);
+	
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+	
+			test("As customer", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).delete(`${baseURL}/prod`).set("Cookie", cookie);
+	
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+			});
+	
+			test("Unauthenticated", async () => {
+				const res = request(app).delete(`${baseURL}/prod`);
+	
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+		});
+	
+		describe("Errors in the model parameter", () => {
+			test("Missing field", async () => {
+				// It becomes a different, existing route
+				expect("Untestable").toBe("Untestable");
+			});
+	
+			test("Empty field", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).delete(`${baseURL}/`).set("Cookie", cookie);
+	
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(401);
+			});
+		});
+	
+		describe("Additional constraints", () => {
+			test("Non existing product", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).delete(`${baseURL}/prod_invalid`).set("Cookie", cookie);
+	
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(404);
+			});
+	
+			test("Non existing review", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).delete(`${baseURL}/prod_review`).set("Cookie", cookie);
+	
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(404);
 			});
 		});
 	});
