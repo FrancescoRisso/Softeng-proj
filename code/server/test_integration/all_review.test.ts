@@ -202,5 +202,33 @@ describe("productRoutes + productController + productDAO + db", () => {
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
 		});
+
+		describe("Errors in body.comment", () => {
+			test("Missing field", async () => {
+				const cookie = await loginAs("Customer");
+				const body = { score: 3 };
+
+				const res = request(app).post(`${baseURL}/prod_review`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+
+			test("Empty field", async () => {
+				const cookie = await loginAs("Customer");
+				const body = { score: 3, comment: "" };
+
+				const res = request(app).post(`${baseURL}/prod_review`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(422);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+		});
 	});
 });
