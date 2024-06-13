@@ -66,7 +66,7 @@ class ProductRoutes {
         this.router.post(
             "/",
             this.authenticator.isLoggedIn,
-            this.authenticator.isManager,
+            this.authenticator.isAdminOrManager,
             body('model')
                 .exists()
                 .notEmpty()
@@ -106,6 +106,7 @@ class ProductRoutes {
                 .optional()
                 .isISO8601()
                 .custom(value => new Date(value) <= new Date()),
+			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller
                     .registerProducts(req.body.model, req.body.category, req.body.quantity, req.body.details, req.body.sellingPrice, req.body.arrivalDate)
@@ -125,7 +126,7 @@ class ProductRoutes {
         this.router.patch(
             "/:model",
             this.authenticator.isLoggedIn,
-            this.authenticator.isManager,
+            this.authenticator.isAdminOrManager,
             param('model')
                 .exists()
                 .notEmpty()
@@ -172,6 +173,7 @@ class ProductRoutes {
                         });
                     });
                 }),
+			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller
                     .changeProductQuantity(req.params.model, req.body.quantity, req.body.changeDate)
@@ -191,7 +193,7 @@ class ProductRoutes {
         this.router.patch(
             "/:model/sell",
             this.authenticator.isLoggedIn,
-            this.authenticator.isManager,
+            this.authenticator.isAdminOrManager,
             param('model')
                 .exists()
                 .notEmpty()
@@ -256,6 +258,7 @@ class ProductRoutes {
                         });
                     });
                 }),
+			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller
                     .sellProduct(req.params.model, req.body.quantity, req.body.sellingDate)
@@ -305,7 +308,8 @@ class ProductRoutes {
                         });
                     });
                 }),
-            (req: any, res: any, next: any) =>
+			this.errorHandler.validateRequest,
+            (req: any, res: any, next: any) => 
                 this.controller
                     .getProducts(req.query.grouping, req.query.category, req.query.model)
                     .then((products: any /*Product[]*/) => res.status(200).json(products))
@@ -327,7 +331,6 @@ class ProductRoutes {
         this.router.get(
             "/available",
             this.authenticator.isLoggedIn,
-            this.authenticator.isCustomer,
             query('grouping')
                 .optional()
                 .isString()
@@ -354,6 +357,7 @@ class ProductRoutes {
                         });
                     });
                 }),
+			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) =>
                 this.controller
                     .getAvailableProducts(req.query.grouping, req.query.category, req.query.model)
@@ -370,6 +374,7 @@ class ProductRoutes {
             "/",
             this.authenticator.isLoggedIn,
             this.authenticator.isAdminOrManager,
+			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) =>
                 this.controller
                     .deleteAllProducts()
@@ -404,6 +409,7 @@ class ProductRoutes {
                         });
                     });
                 }),
+			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) =>
                 this.controller
                     .deleteProduct(req.params.model)
