@@ -291,14 +291,14 @@ describe("getUserByUsername", () => {
 	});
 
 	// Test for null result when user does not exist
-	test("UserDAO.getUserByUsername should return null when the user does not exist", async () => {
+	test("UserDAO.getUserByUsername should reject with UserNotFoundError when the user does not exist", async () => {
 		jest.spyOn(db, "get").mockImplementation((sql, params, callback) => {
 			callback(null, null);
 			return {} as Database;
 		});
 		const dao = new UserDAO();
-		const result = await dao.getUserByUsername("nonexistent");
-		expect(result).toBeNull();
+		const result = dao.getUserByUsername("nonexistent");
+		await expect(result).rejects.toBeInstanceOf(UserNotFoundError);
 	});
 });
 
