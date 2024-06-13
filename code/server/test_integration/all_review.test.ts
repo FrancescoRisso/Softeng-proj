@@ -316,6 +316,15 @@ describe("productRoutes + productController + productDAO + db", () => {
 				// It becomes a different, non existing route
 				expect((await res).status).toBe(404);
 			});
+
+			test("Non existing product", async () => {
+				const cookie = await loginAs("Customer");
+				const res = request(app).get(`${baseURL}/prod_invalid`).set("Cookie", cookie);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(200);
+				expect((await res).body).toEqual([]);
+			});
 		});
 	});
 });
