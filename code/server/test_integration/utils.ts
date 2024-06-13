@@ -1,5 +1,6 @@
 import { app } from "..";
 import { Product, Category } from "../src/components/product";
+import { ProductReview } from "../src/components/review";
 import db from "../src/db/db";
 import crypto from "crypto";
 import request from "supertest";
@@ -67,6 +68,8 @@ export const insertDefaultProducts = async () => {
 		);
 	});
 };
+
+export const getDefaultReview = () => new ProductReview("prod", "Customer", 3, yesterday(), "Ok");
 
 export const insertDefaultReview = async () => {
 	await db.run(
