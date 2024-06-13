@@ -34,12 +34,12 @@ class CartController {
 				id = await this.getCartId(user);
 				product = await new ProductDAO().getProductByModel(model);
 
-				if (product.quantity <= 0) return reject(NegativeQuantityError);
+				if (product.quantity <= 0) return reject(new NegativeQuantityError());
 
 				await this.dao.getProductInCart(product, id);
 				this.dao.increaseProductQuantityInCart(product, id);
 			} catch (e) {
-				if (e === ProductNotInCartError)
+				if (e instanceof ProductNotInCartError)
 					try {
 						this.dao.insertProductInCart(product, id);
 					} catch (err) {
@@ -70,13 +70,14 @@ class CartController {
 	 * @param user - The user for whom to retrieve the cart.
 	 * @returns A Promise that resolves to the user's cart (creates an empty one if there is none)
 	 */
-	async getCartId(user: User): Promise<number> {
+	async getCartId(user: User, avoidCreatingNew?: boolean): Promise<number> {
 		return new Promise<number>(async (resolve, reject) => {
 			this.dao
 				.getUserCartId(user.username)
 				.then(resolve)
 				.catch((getUserCartError) => {
-					if (getUserCartError !== CartNotFoundError) return reject(getUserCartError);
+					if (avoidCreatingNew || !(getUserCartError instanceof CartNotFoundError))
+						return reject(getUserCartError);
 					this.dao
 						.createEmptyCart(user.username)
 						.then(() => {
@@ -94,9 +95,8 @@ class CartController {
 	 */
 	async checkoutCart(user: User): Promise<Boolean> {
 		return new Promise<boolean>(async (resolve, reject) => {
-			this.dao
-				.checkoutCart(await this.getCartId(user))
-				.then(resolve)
+			this.getCartId(user, true)
+				.then((cart) => this.dao.checkoutCart(cart).then(resolve).catch(reject))
 				.catch(reject);
 		});
 	}
@@ -147,7 +147,7 @@ class CartController {
 	async clearCart(user: User): Promise<Boolean> {
 		return new Promise<boolean>(async (resolve, reject) => {
 			try {
-				const id = await this.getCartId(user);
+				const id = await this.getCartId(user, true);
 				const products = (await this.getCart(user)).products;
 
 				for (const prod of products) this.dao.removeProductFromCart(prod.model, id);

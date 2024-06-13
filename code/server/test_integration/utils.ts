@@ -45,7 +45,7 @@ export const insertDefaultProduct = async () => {
 			VALUES
 			(1, "prod", "Laptop", ?, null, 10)`,
 			[yesterday()],
-			(err) => (err ? reject(err) : resolve())
+			(err)=> err ? reject(err) : resolve()
 		);
 	});
 };

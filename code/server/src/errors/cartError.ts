@@ -95,6 +95,31 @@ class NegativeQuantityError extends Error {
 	}
 }
 
+type CartError =
+	| CartNotFoundError
+	| ProductInCartError
+	| ProductNotInCartError
+	| WrongUserCartError
+	| EmptyCartError
+	| CartAlreadyExistsError
+	| NegativeQuantityError;
+
+export const isCartError = (err: Error): err is CartError => {
+	return (
+		err instanceof CartNotFoundError ||
+		err instanceof ProductInCartError ||
+		err instanceof ProductNotInCartError ||
+		err instanceof WrongUserCartError ||
+		err instanceof EmptyCartError ||
+		err instanceof CartAlreadyExistsError ||
+		err instanceof NegativeQuantityError
+	);
+};
+
+export const handleCartError = (res: any, err: Error | null, next: (_: any) => any) => {
+	if (isCartError(err)) res.status(err.customCode).json(err.customMessage);
+};
+
 export {
 	CartNotFoundError,
 	ProductInCartError,
