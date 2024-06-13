@@ -1,7 +1,3 @@
-"* Test level can be API, integration or unit",,,
-"** Technique used can be BB/equal partitioning, BB/boundary, WB/statement coverage, ...",,,
-,,,
-Test case name,Object(s) tested,Test level*,Technique used**
 ReviewRoutes > add a new review,POST ezelectronics/reviews/:model,Unit,WB
 ReviewRoutes > retrieving all reviews of a product,POST ezelectronics/reviews/:model,Unit,WB
 ProductDAO > registerProduct > *,ProductDAO.registerProduct,Unit,"BB/equal partitioning, WB/statement coverage"
