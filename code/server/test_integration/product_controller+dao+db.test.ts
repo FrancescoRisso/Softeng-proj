@@ -209,104 +209,110 @@ describe("productController + productDAO + db", () => {
 	});
 
 	describe("getProducts", () => {
-		test("Get all products (with all null parameters)", async () => {
-			const controller = new ProductController();
+		describe("No filtering", () => {
+			test("Get all products (with all null parameters)", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getProducts(null, null, null);
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
+				const res = controller.getProducts(null, null, null);
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
 
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
+
+			test("Get all products (with non-null category)", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getProducts(null, "test", null);
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
+
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
+
+			test("Get all products (with non-null model)", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getProducts(null, null, "test");
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
+
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
 		});
 
-		test("Get all products (with non-null category)", async () => {
-			const controller = new ProductController();
+		describe("Filter by category", () => {
+			test("Filter (with results) by category", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getProducts(null, "test", null);
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
+				const res = controller.getProducts("category", "Laptop", null);
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
 
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
+
+			test("Filter (without results) by category", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getProducts("category", "Smartphone", null);
+				await expect(res).resolves.toEqual([]);
+
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
+
+			test("Filter by category (with non-null model)", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getProducts("category", "Laptop", "model");
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
+
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
+
+			test("Filter by invalid category", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getProducts("category", "test", null);
+				await expect(res).rejects.toBeDefined();
+
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
 		});
 
-		test("Get all products (with non-null model)", async () => {
-			const controller = new ProductController();
+		describe("Filter by model", () => {
+			test("Filter (with results) by model", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getProducts(null, null, "test");
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
+				const res = controller.getProducts("model", null, "prod");
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
 
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
-		});
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
 
-		test("Filter (with results) by category", async () => {
-			const controller = new ProductController();
+			test("Filter (without results) by model", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getProducts("category", "Laptop", null);
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
+				const res = controller.getProducts("model", null, "model");
+				await expect(res).resolves.toEqual([]);
 
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
-		});
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
 
-		test("Filter (without results) by category", async () => {
-			const controller = new ProductController();
+			test("Filter by model (with non-null category)", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getProducts("category", "Smartphone", null);
-			await expect(res).resolves.toEqual([]);
+				const res = controller.getProducts("model", "category", "prod");
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
 
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
-		});
-
-		test("Filter by category (with non-null model)", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getProducts("category", "Laptop", "model");
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
-
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
-		});
-
-		test("Filter by invalid category", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getProducts("category", "test", null);
-			await expect(res).rejects.toBeDefined();
-
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
-		});
-
-		test("Filter (with results) by model", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getProducts("model", null, "prod");
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
-
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
-		});
-
-		test("Filter (without results) by model", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getProducts("model", null, "model");
-			await expect(res).resolves.toEqual([]);
-
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
-		});
-
-		test("Filter by model (with non-null category)", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getProducts("model", "category", "prod");
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
-
-			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+				const dbRes = query_db("SELECT model FROM products ORDER BY model");
+				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
+			});
 		});
 
 		test("Invalid grouping setting", async () => {
@@ -334,71 +340,77 @@ describe("productController + productDAO + db", () => {
 			);
 		});
 
-		test("Get all available products (with all null parameters)", async () => {
-			const controller = new ProductController();
+		describe("No filtering", () => {
+			test("Get all available products (with all null parameters)", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getAvailableProducts(null, null, null);
-			await expect(res).resolves.toEqual(availableProducts.filter((prod) => prod.quantity > 0));
+				const res = controller.getAvailableProducts(null, null, null);
+				await expect(res).resolves.toEqual(availableProducts.filter((prod) => prod.quantity > 0));
+			});
+
+			test("Get all available products (with non-null category)", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getAvailableProducts(null, "test", null);
+				await expect(res).resolves.toEqual(availableProducts.filter((prod) => prod.quantity > 0));
+			});
+
+			test("Get all available products (with non-null model)", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getAvailableProducts(null, null, "test");
+				await expect(res).resolves.toEqual(availableProducts.filter((prod) => prod.quantity > 0));
+			});
 		});
 
-		test("Get all available products (with non-null category)", async () => {
-			const controller = new ProductController();
+		describe("Filter by category", () => {
+			test("Filter by category", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getAvailableProducts(null, "test", null);
-			await expect(res).resolves.toEqual(availableProducts.filter((prod) => prod.quantity > 0));
+				const res = controller.getAvailableProducts("category", "Laptop", null);
+				await expect(res).resolves.toEqual(
+					availableProducts.filter((prod) => prod.quantity > 0 && prod.category == Category.LAPTOP)
+				);
+			});
+
+			test("Filter by category (with non-null model)", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getAvailableProducts("category", "Laptop", "model");
+				await expect(res).resolves.toEqual(
+					availableProducts.filter((prod) => prod.quantity > 0 && prod.category === Category.LAPTOP)
+				);
+			});
+
+			test("Filter by invalid category", async () => {
+				const controller = new ProductController();
+
+				const res = controller.getAvailableProducts("category", "test", null);
+				await expect(res).rejects.toBeDefined();
+			});
 		});
 
-		test("Get all available products (with non-null model)", async () => {
-			const controller = new ProductController();
+		describe("Filter by model", () => {
+			test("Filter (with results) by model", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getAvailableProducts(null, null, "test");
-			await expect(res).resolves.toEqual(availableProducts.filter((prod) => prod.quantity > 0));
-		});
+				const res = controller.getAvailableProducts("model", null, "prod");
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
+			});
 
-		test("Filter by category", async () => {
-			const controller = new ProductController();
+			test("Filter (without results) by model", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getAvailableProducts("category", "Laptop", null);
-			await expect(res).resolves.toEqual(
-				availableProducts.filter((prod) => prod.quantity > 0 && prod.category == Category.LAPTOP)
-			);
-		});
+				const res = controller.getAvailableProducts("model", null, "model");
+				await expect(res).resolves.toEqual([]);
+			});
 
-		test("Filter by category (with non-null model)", async () => {
-			const controller = new ProductController();
+			test("Filter by model (with non-null category)", async () => {
+				const controller = new ProductController();
 
-			const res = controller.getAvailableProducts("category", "Laptop", "model");
-			await expect(res).resolves.toEqual(
-				availableProducts.filter((prod) => prod.quantity > 0 && prod.category === Category.LAPTOP)
-			);
-		});
-
-		test("Filter by invalid category", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getAvailableProducts("category", "test", null);
-			await expect(res).rejects.toBeDefined();
-		});
-
-		test("Filter (with results) by model", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getAvailableProducts("model", null, "prod");
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
-		});
-
-		test("Filter (without results) by model", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getAvailableProducts("model", null, "model");
-			await expect(res).resolves.toEqual([]);
-		});
-
-		test("Filter by model (with non-null category)", async () => {
-			const controller = new ProductController();
-
-			const res = controller.getAvailableProducts("model", "category", "prod");
-			await expect(res).resolves.toEqual([getDefaultProduct()]);
+				const res = controller.getAvailableProducts("model", "category", "prod");
+				await expect(res).resolves.toEqual([getDefaultProduct()]);
+			});
 		});
 
 		test("Invalid grouping setting", async () => {
@@ -434,12 +446,12 @@ describe("productController + productDAO + db", () => {
 
 		test("Delete a non-existing product", async () => {
 			const controller = new ProductController();
-			
+
 			const res = controller.deleteProduct("test");
 			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 
 			const dbRes = query_db("SELECT model FROM products ORDER BY model");
-			await expect(dbRes).resolves.toEqual([{model: "prod"}]);
+			await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
 		});
 	});
 });
