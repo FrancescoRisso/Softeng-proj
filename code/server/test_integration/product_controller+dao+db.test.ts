@@ -17,7 +17,7 @@ const availableProducts = [
 	new Product(1, "prod5", Category.APPLIANCE, null, null, 0)
 ];
 
-describe("productController + productDAO + db", () => {
+describe("ProductController + ProductDAO + db", () => {
 	describe("registerProducts", () => {
 		test("Correctly register new product", async () => {
 			const controller = new ProductController();

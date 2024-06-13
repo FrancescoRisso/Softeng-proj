@@ -22,7 +22,7 @@ jest.mock("../../src/helper");
 
 afterEach(async () => jest.clearAllMocks());
 
-describe("productRoutes", () => {
+describe("ProductRoutes", () => {
 	describe("POST /", () => {
 		test("Success", async () => {
 			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();

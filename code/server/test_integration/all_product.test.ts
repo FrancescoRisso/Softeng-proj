@@ -28,7 +28,7 @@ afterEach(async () => await emptyDB());
 
 const baseURL = "/ezelectronics/products";
 
-describe("productRoutes + productController + productDAO + db", () => {
+describe("ProductRoutes + ProductController + ProductDAO + db", () => {
 	describe('"POST /"', () => {
 		describe("Authentication", () => {
 			test("Successful (as admin)", async () => {

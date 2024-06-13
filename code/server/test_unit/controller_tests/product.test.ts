@@ -25,7 +25,7 @@ afterEach(() => {
 	jest.clearAllMocks();
 });
 
-describe("productController", () => {
+describe("ProductController", () => {
 	describe("registerProducts", () => {
 		test("Correctly register new product", async () => {
 			const controller = new ProductController();
