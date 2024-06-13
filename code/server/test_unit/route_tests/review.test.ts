@@ -67,10 +67,12 @@ describe(" ReviewRoutes", () => {
       const mock2 = jest
         .spyOn(ReviewController.prototype, "getProductReviews")
         .mockImplementation((model: string): Promise<unknown> => {
-          return Promise.resolve();
+          return Promise.resolve([new ProductReview("8086" , "shz" ,4 ,"23-6-2024" , "hbd" )]);
         });
       const resault = await request(app).get("/ezelectronics/reviews/8086");
+
       expect(resault.status).toBe(200);
+      expect(resault.body).toEqual([new ProductReview("8086" , "shz" ,4 ,"23-6-2024" , "hbd" )]);
     });
   });
 

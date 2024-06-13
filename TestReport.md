@@ -31,9 +31,15 @@
 
 <in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
+|                   Test case name                   | Object(s) tested | Test level | Technique used |
+| :------------------------------------------------: | :--------------: | :--------: | :------------: |
+|          ReviewRoutes > add a new review           |   POST/:model    |    unit    |       WB       |
+| ReviewRoutes > retrieving all reviews of a product |   POST/:model    |    unit    |       WB       |
+|          ReviewRoutes > add a new review           |   POST/:model    |    unit    |       WB       |
+|          ReviewRoutes > add a new review           |   POST/:model    |    unit    |       WB       |
+|          ReviewRoutes > add a new review           |   POST/:model    |    unit    |       WB       |
+|          ReviewRoutes > add a new review           |   POST/:model    |    unit    |       WB       |
+|          ReviewRoutes > add a new review           |   POST/:model    |    unit    |       WB       |
 
 # Coverage
 
