@@ -230,5 +230,33 @@ describe("productRoutes + productController + productDAO + db", () => {
 				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
 			});
 		});
+
+		describe("Additional constraints", () => {
+			test("Model does not exist", async () => {
+				const cookie = await loginAs("Customer");
+				const body = { score: 3, comment: "Ok" };
+
+				const res = request(app).post(`${baseURL}/prod_invalid`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(404);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+			
+			test("Review already exists", async () => {
+				const cookie = await loginAs("Customer");
+				const body = { score: 3, comment: "Ok" };
+
+				const res = request(app).post(`${baseURL}/prod`).set("Cookie", cookie).send(body);
+
+				await expect(res).resolves.toBeDefined();
+				expect((await res).status).toBe(409);
+
+				const dbres = query_db("SELECT COUNT(*) AS cnt FROM productreview");
+				await expect(dbres).resolves.toEqual([{ cnt: 1 }]);
+			});
+		});
 	});
 });
