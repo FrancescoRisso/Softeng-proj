@@ -1,5 +1,6 @@
 import { app } from "..";
 import { Product, Category } from "../src/components/product";
+import { ProductReview } from "../src/components/review";
 import db from "../src/db/db";
 import crypto from "crypto";
 import request from "supertest";
@@ -47,6 +48,37 @@ export const insertDefaultProduct = async () => {
 			(err)=> err ? reject(err) : resolve()
 		);
 	});
+};
+
+export const getDefaultProducts = () => [
+	new Product(1, "prod", Category.LAPTOP, yesterday(), null, 10),
+	new Product(1, "prod_review", Category.LAPTOP, yesterday(), null, 10)
+];
+
+export const insertDefaultProducts = async () => {
+	return new Promise<void>((resolve, reject) => {
+		db.run(
+			`INSERT INTO products
+			(sellingPrice, model, category, arrivalDate, details, quantity)
+			VALUES
+			(1, "prod", "Laptop", ?, null, 10),
+			(1, "prod_review", "Laptop", ?, null, 10)`,
+			[yesterday()],
+			(err) => (err ? reject(err) : resolve())
+		);
+	});
+};
+
+export const getDefaultReview = () => new ProductReview("prod", "Customer", 3, yesterday(), "Ok");
+
+export const insertDefaultReview = async () => {
+	await db.run(
+		`INSERT INTO productreview
+		(model, user, score, date, comment)
+		VALUES
+		("prod", "Customer", 3, ?, "Ok")`,
+		[yesterday()]
+	);
 };
 
 export const insertDefaultUsers = async () => {
