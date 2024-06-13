@@ -23,7 +23,7 @@ jest.mock("../../src/helper");
 afterEach(async () => jest.clearAllMocks());
 
 describe("productRoutes", () => {
-	describe("POST /product", () => {
+	describe("POST /", () => {
 		test("Success", async () => {
 			const registerMock = new ProdContr_registerProducts_MockGenerator().mockAll(null).getMock();
 			const isLoggedInMock = new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok").getMock();
