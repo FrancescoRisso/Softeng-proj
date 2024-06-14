@@ -264,7 +264,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).get(`${baseURL}/roles/Customer`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(403);
+                expect((await res).status).toBe(401);
             });
 
             test("As customer", async () => {
@@ -272,7 +272,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).get(`${baseURL}/roles/Customer`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(403);
+                expect((await res).status).toBe(401);
             });
 
             test("Not authenticated", async () => {
