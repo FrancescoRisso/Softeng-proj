@@ -165,7 +165,6 @@ describe("UserRoutes", () => {
 		});
 
 		test("It should retrieve all users and return a 200 status code if the user is an admin", async () => {
-			jest.clearAllMocks();
 			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
 
