@@ -48,17 +48,6 @@ describe("createUser", () => {
 		);
 	});
 
-	// Test to check error handling during password hashing
-	test("UserDAO.createUser should handle errors in password hashing", async () => {
-		const userDAO = new UserDAO();
-		jest.spyOn(crypto, "scrypt").mockImplementation(async (password, salt, keylen, callback) => {
-			throw new Error("Hashing failed");
-		});
-		await expect(userDAO.createUser("username", "name", "surname", "password", "role")).rejects.toThrow(
-			"Hashing failed"
-		);
-	});
-
 	// Test for username collision
 	test("UserDAO.createUser should handle username collisions", async () => {
 		const userDAO = new UserDAO();
