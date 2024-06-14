@@ -609,7 +609,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .set("Cookie", cookie)
                     .send(body);
 
-                expect(res.status).toBe(400);
+                expect(res.status).toBe(422);
             });
 
             test("Empty name", async () => {
@@ -621,7 +621,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .set("Cookie", cookie)
                     .send(body);
 
-                expect(res.status).toBe(400);
+                expect(res.status).toBe(422);
             });
 
             test("Missing address", async () => {
@@ -633,7 +633,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .set("Cookie", cookie)
                     .send(body);
 
-                expect(res.status).toBe(400);
+                expect(res.status).toBe(422);
             });
 
             test("Empty address", async () => {
@@ -645,7 +645,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .set("Cookie", cookie)
                     .send(body);
 
-                expect(res.status).toBe(400);
+                expect(res.status).toBe(422);
             });
 
             test("Missing birthdate", async () => {
@@ -657,7 +657,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .set("Cookie", cookie)
                     .send(body);
 
-                expect(res.status).toBe(400);
+                expect(res.status).toBe(422);
             });
 
             test("Empty birthdate", async () => {
@@ -669,7 +669,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .set("Cookie", cookie)
                     .send(body);
 
-                expect(res.status).toBe(400);
+                expect(res.status).toBe(422);
             });
 
             test("Invalid birthdate format", async () => {
@@ -681,7 +681,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .set("Cookie", cookie)
                     .send(body);
 
-                expect(res.status).toBe(400);
+                expect(res.status).toBe(422);
             });
 
             test("Birthdate is in the future", async () => {
