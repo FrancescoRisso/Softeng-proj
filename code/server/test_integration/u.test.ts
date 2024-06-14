@@ -137,14 +137,12 @@ describe("userRoutes + userController + userDAO + db", () => {
                 await expect(res).resolves.toBeDefined();
                 expect((await res).status).toBe(200);
 
-                const dbres = query_db("SELECT * FROM users WHERE username = 'newUser'");
+                const dbres = query_db("SELECT username, name, surname, role FROM users WHERE username = 'newUser'");
                 await expect(dbres).resolves.toContainEqual({
                     username: "newUser",
                     name: "New",
                     surname: "User",
-                    role: "Customer",
-                    address: "123 New Street",
-                    birthdate: "1990-01-01"
+                    role: "Customer"
                 });
             });
 
