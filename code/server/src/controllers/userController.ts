@@ -117,13 +117,17 @@ class UserController {
 		username: string
 	): Promise<User> {
 		return new Promise<User>((resolve, reject) => {
-			const newUser = new User(username, name, surname, user.role, address, birthdate);
-			if (user.username === username || user.role === "Admin")
-				this.dao
-					.updateInfo(newUser)
-					.then((res) => (res ? resolve(newUser) : reject(new UserNotFoundError())))
-					.catch(reject);
-			else return reject(new UserNotAdminError());
+			this.getUserByUsername(user, username)
+				.then((oldUser) => {
+					const newUser = new User(username, name, surname, oldUser.role, address, birthdate);
+					if (oldUser.username !== user.username && oldUser.role === Role.ADMIN)
+						return reject(new CannotDeleteOtherAdminError());
+					this.dao
+						.updateInfo(newUser)
+						.then(() => resolve(newUser))
+						.catch(reject);
+				})
+				.catch(reject);
 		});
 	}
 }

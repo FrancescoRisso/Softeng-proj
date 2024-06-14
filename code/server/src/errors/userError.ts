@@ -106,6 +106,17 @@ class CannotDeleteOtherAdminError extends Error {
 	}
 }
 
+class CannotEditOtherAdminError extends Error {
+	customMessage: String;
+	customCode: Number;
+
+	constructor() {
+		super();
+		this.customMessage = "An admin cannot edit another admin";
+		this.customCode = 401;
+	}
+}
+
 type UserError =
 	| UserNotFoundError
 	| UserNotManagerError
@@ -114,7 +125,8 @@ type UserError =
 	| UserNotAdminError
 	| UserIsAdminError
 	| UnauthorizedUserError
-	| CannotDeleteOtherAdminError;
+	| CannotDeleteOtherAdminError
+	| CannotEditOtherAdminError;
 
 export const isUserError = (err: Error): err is UserError => {
 	return (
@@ -125,7 +137,8 @@ export const isUserError = (err: Error): err is UserError => {
 		err instanceof UserNotAdminError ||
 		err instanceof UserIsAdminError ||
 		err instanceof UnauthorizedUserError ||
-		err instanceof CannotDeleteOtherAdminError
+		err instanceof CannotDeleteOtherAdminError ||
+		err instanceof CannotEditOtherAdminError
 	);
 };
 
@@ -141,5 +154,6 @@ export {
 	UserNotAdminError,
 	UserIsAdminError,
 	UnauthorizedUserError,
-	CannotDeleteOtherAdminError
+	CannotDeleteOtherAdminError,
+	CannotEditOtherAdminError
 };
