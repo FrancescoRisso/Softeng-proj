@@ -272,14 +272,15 @@ describe('updateUserInfo', () => {
     };
 
     // Test successful update of user information
-    test("UserController.updateUserInfo should return true when the user information is successfully updated", async () => {
+    test("UserController.updateUserInfo should return the updated user when the user information is successfully updated", async () => {
         const user = new User("user1", "First", "Last", Role.CUSTOMER, "Address1", "1990-01-01");
+		const updated = new User("user1", "UpdatedFirst", "UpdatedLast", Role.CUSTOMER, "UpdatedAddress", "1990-01-01")
         await insertUser(user);
 
         jest.spyOn(UserDAO.prototype, "updateInfo").mockResolvedValue(true);
         const controller = new UserController();
         const result = await controller.updateUserInfo(user, "UpdatedFirst", "UpdatedLast", "UpdatedAddress", "1990-01-01", "user1");
-        expect(result).toBe(true);
+        expect(result).toEqual(updated);
     });
 
     // Test failed update when user does not exist
