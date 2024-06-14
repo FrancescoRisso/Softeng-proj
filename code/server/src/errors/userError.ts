@@ -95,6 +95,17 @@ class UnauthorizedUserError extends Error {
 	}
 }
 
+class CannotDeleteOtherAdminError extends Error {
+	customMessage: String;
+	customCode: Number;
+
+	constructor() {
+		super();
+		this.customMessage = "An admin cannot delete another admin";
+		this.customCode = 401;
+	}
+}
+
 type UserError =
 	| UserNotFoundError
 	| UserNotManagerError
@@ -102,7 +113,8 @@ type UserError =
 	| UserAlreadyExistsError
 	| UserNotAdminError
 	| UserIsAdminError
-	| UnauthorizedUserError;
+	| UnauthorizedUserError
+	| CannotDeleteOtherAdminError;
 
 export const isUserError = (err: Error): err is UserError => {
 	return (
@@ -112,7 +124,8 @@ export const isUserError = (err: Error): err is UserError => {
 		err instanceof UserAlreadyExistsError ||
 		err instanceof UserNotAdminError ||
 		err instanceof UserIsAdminError ||
-		err instanceof UnauthorizedUserError
+		err instanceof UnauthorizedUserError ||
+		err instanceof CannotDeleteOtherAdminError
 	);
 };
 
@@ -127,5 +140,6 @@ export {
 	UserAlreadyExistsError,
 	UserNotAdminError,
 	UserIsAdminError,
-	UnauthorizedUserError
+	UnauthorizedUserError,
+	CannotDeleteOtherAdminError
 };

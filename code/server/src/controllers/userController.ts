@@ -1,5 +1,5 @@
-import { UserNotAdminError, UserNotFoundError } from "../errors/userError";
-import { User } from "../components/user";
+import { CannotDeleteOtherAdminError, UserNotAdminError, UserNotFoundError } from "../errors/userError";
+import { Role, User } from "../components/user";
 import UserDAO from "../dao/userDAO";
 
 /**
@@ -77,8 +77,16 @@ class UserController {
 	 */
 	async deleteUser(user: User, username: string): Promise<Boolean> {
 		return new Promise<boolean>((resolve, reject) => {
-			if (user.role === "Admin" || user.username === username) return resolve(this.dao.deleteUser(username));
-			else return reject(new UserNotAdminError());
+			if (user.role !== Role.ADMIN && user.username !== username) return reject(new UserNotAdminError());
+
+			this.dao
+				.getUserByUsername(username)
+				.then((userToDelete) => {
+					if (userToDelete.role === Role.ADMIN && user.username !== userToDelete.username)
+						return reject(new CannotDeleteOtherAdminError());
+					return resolve(this.dao.deleteUser(username));
+				})
+				.catch((err) => (err instanceof UserNotFoundError ? resolve(false) : reject(err)));
 		});
 	}
 

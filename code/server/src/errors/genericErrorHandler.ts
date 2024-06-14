@@ -8,7 +8,7 @@ const handleError = (res: any, err: Error | null, next: (_: any) => any) => {
 	else if (isUserError(err)) handleUserError(res, err, next);
 	else if (isReviewError(err)) handleReviewError(res, err, next);
 	else if (isProductError(err)) handleProductError(res, err, next);
-	else next(err);
+	else res.status(500).json(err.message);
 };
 
 export default handleError;

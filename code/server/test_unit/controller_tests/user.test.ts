@@ -211,6 +211,7 @@ describe('deleteUser', () => {
     test("UserController.deleteUser should return true when the user is successfully deleted", async () => {
         const mockUser = new User("user1", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
         jest.spyOn(UserDAO.prototype, "deleteUser").mockResolvedValue(true);
+        jest.spyOn(UserDAO.prototype, "getUserByUsername").mockResolvedValue(mockUser);
         const controller = new UserController();
         const result = await controller.deleteUser(mockUser, mockUser.username);
         expect(result).toBe(true);
@@ -220,6 +221,7 @@ describe('deleteUser', () => {
     test("UserController.deleteUser should return false when the user does not exist", async () => {
         const mockUser = new User("nonexistentUser", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
         jest.spyOn(UserDAO.prototype, "deleteUser").mockResolvedValue(false);
+        jest.spyOn(UserDAO.prototype, "getUserByUsername").mockRejectedValue(new UserNotFoundError());
         const controller = new UserController();
         const result = await controller.deleteUser(mockUser, mockUser.username);
         expect(result).toBe(false);
@@ -229,6 +231,7 @@ describe('deleteUser', () => {
     test("UserController.deleteUser should handle errors from DAO", async () => {
         const mockUser = new User("user1", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
         jest.spyOn(UserDAO.prototype, "deleteUser").mockRejectedValue(new Error("Database error"));
+        jest.spyOn(UserDAO.prototype, "getUserByUsername").mockResolvedValue(mockUser);
         const controller = new UserController();
         await expect(controller.deleteUser(mockUser, mockUser.username)).rejects.toThrow("Database error");
     });
