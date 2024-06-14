@@ -1,4 +1,9 @@
-import { CannotDeleteOtherAdminError, UserNotAdminError, UserNotFoundError } from "../errors/userError";
+import {
+	CannotDeleteOtherAdminError,
+	FutureBirthdateError,
+	UserNotAdminError,
+	UserNotFoundError
+} from "../errors/userError";
 import { Role, User } from "../components/user";
 import UserDAO from "../dao/userDAO";
 
@@ -117,6 +122,8 @@ class UserController {
 		username: string
 	): Promise<User> {
 		return new Promise<User>((resolve, reject) => {
+			if (Date.parse(birthdate) > Date.now()) return reject(new FutureBirthdateError());
+
 			this.getUserByUsername(user, username)
 				.then((oldUser) => {
 					const newUser = new User(username, name, surname, oldUser.role, address, birthdate);

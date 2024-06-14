@@ -117,6 +117,17 @@ class CannotEditOtherAdminError extends Error {
 	}
 }
 
+class FutureBirthdateError extends Error {
+	customMessage: String;
+	customCode: Number;
+
+	constructor() {
+		super();
+		this.customMessage = "Birthdate is in the future";
+		this.customCode = 400;
+	}
+}
+
 type UserError =
 	| UserNotFoundError
 	| UserNotManagerError
@@ -126,7 +137,8 @@ type UserError =
 	| UserIsAdminError
 	| UnauthorizedUserError
 	| CannotDeleteOtherAdminError
-	| CannotEditOtherAdminError;
+	| CannotEditOtherAdminError
+	| FutureBirthdateError;
 
 export const isUserError = (err: Error): err is UserError => {
 	return (
@@ -138,7 +150,8 @@ export const isUserError = (err: Error): err is UserError => {
 		err instanceof UserIsAdminError ||
 		err instanceof UnauthorizedUserError ||
 		err instanceof CannotDeleteOtherAdminError ||
-		err instanceof CannotEditOtherAdminError
+		err instanceof CannotEditOtherAdminError ||
+		err instanceof FutureBirthdateError
 	);
 };
 
@@ -155,5 +168,6 @@ export {
 	UserIsAdminError,
 	UnauthorizedUserError,
 	CannotDeleteOtherAdminError,
-	CannotEditOtherAdminError
+	CannotEditOtherAdminError,
+	FutureBirthdateError
 };
