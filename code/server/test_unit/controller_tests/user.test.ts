@@ -2,6 +2,7 @@ import { describe, test, expect, jest } from "@jest/globals"
 import { User, Role } from "../../src/components/user";
 import UserController from "../../src/controllers/userController"
 import UserDAO from "../../src/dao/userDAO"
+import { UserNotFoundError } from "../../src/errors/userError";
 
 jest.mock("../../src/dao/userDAO")
 
@@ -210,6 +211,7 @@ describe('deleteUser', () => {
     test("UserController.deleteUser should return true when the user is successfully deleted", async () => {
         const mockUser = new User("user1", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
         jest.spyOn(UserDAO.prototype, "deleteUser").mockResolvedValue(true);
+        jest.spyOn(UserDAO.prototype, "getUserByUsername").mockResolvedValue(mockUser);
         const controller = new UserController();
         const result = await controller.deleteUser(mockUser, mockUser.username);
         expect(result).toBe(true);
@@ -219,6 +221,7 @@ describe('deleteUser', () => {
     test("UserController.deleteUser should return false when the user does not exist", async () => {
         const mockUser = new User("nonexistentUser", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
         jest.spyOn(UserDAO.prototype, "deleteUser").mockResolvedValue(false);
+        jest.spyOn(UserDAO.prototype, "getUserByUsername").mockRejectedValue(new UserNotFoundError());
         const controller = new UserController();
         const result = await controller.deleteUser(mockUser, mockUser.username);
         expect(result).toBe(false);
@@ -228,6 +231,7 @@ describe('deleteUser', () => {
     test("UserController.deleteUser should handle errors from DAO", async () => {
         const mockUser = new User("user1", "First", "Last", Role.ADMIN, "Address", "1990-01-01");
         jest.spyOn(UserDAO.prototype, "deleteUser").mockRejectedValue(new Error("Database error"));
+        jest.spyOn(UserDAO.prototype, "getUserByUsername").mockResolvedValue(mockUser);
         const controller = new UserController();
         await expect(controller.deleteUser(mockUser, mockUser.username)).rejects.toThrow("Database error");
     });
@@ -271,23 +275,25 @@ describe('updateUserInfo', () => {
     };
 
     // Test successful update of user information
-    test("UserController.updateUserInfo should return true when the user information is successfully updated", async () => {
+    test("UserController.updateUserInfo should return the updated user when the user information is successfully updated", async () => {
         const user = new User("user1", "First", "Last", Role.CUSTOMER, "Address1", "1990-01-01");
+		const updated = new User("user1", "UpdatedFirst", "UpdatedLast", Role.CUSTOMER, "UpdatedAddress", "1990-01-01")
         await insertUser(user);
 
         jest.spyOn(UserDAO.prototype, "updateInfo").mockResolvedValue(true);
         const controller = new UserController();
         const result = await controller.updateUserInfo(user, "UpdatedFirst", "UpdatedLast", "UpdatedAddress", "1990-01-01", "user1");
-        expect(result).toBe(true);
+        expect(result).toEqual(updated);
     });
 
     // Test failed update when user does not exist
-    test("UserController.updateUserInfo should return false when the user does not exist", async () => {
+    test("UserController.updateUserInfo should reject(UserNotFoundError) when the user does not exist", async () => {
         const nonExistentUser = new User("nonexistentUser", "First", "Last", Role.CUSTOMER, "Address1", "1990-01-01");
 
         jest.spyOn(UserDAO.prototype, "updateInfo").mockResolvedValue(false);
+        jest.spyOn(UserController.prototype, "getUserByUsername").mockRejectedValue(new UserNotFoundError());
         const controller = new UserController();
-        const result = await controller.updateUserInfo(nonExistentUser, "UpdatedFirst", "UpdatedLast", "UpdatedAddress", "1990-01-01", "nonexistentUser");
-        expect(result).toBe(false);
+        const result = controller.updateUserInfo(nonExistentUser, "UpdatedFirst", "UpdatedLast", "UpdatedAddress", "1990-01-01", "nonexistentUser");
+        await expect(result).rejects.toBeInstanceOf(UserNotFoundError);
     });
 });

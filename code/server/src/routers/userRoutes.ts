@@ -4,6 +4,8 @@ import { body, param } from "express-validator";
 import { User } from "../components/user";
 import ErrorHandler from "../helper";
 import UserController from "../controllers/userController";
+import handleError from "../errors/genericErrorHandler";
+import { UserNotFoundError } from "../errors/userError";
 
 /**
  * Represents a class that defines the routes for handling users.
@@ -55,30 +57,17 @@ class UserRoutes {
 		 */
 		this.router.post(
 			"/",
-			body("username").exists(),
-			body("username").isString(),
-			body("username").notEmpty(),
-			body("name").exists(),
-			body("name").isString(),
-			body("name").notEmpty(),
-			body("surname").exists(),
-			body("surname").isString(),
-			body("surname").notEmpty(),
-			body("password").exists(),
-			body("password").isString(),
-			body("password").notEmpty(),
-			body("role").exists(),
-			body("role").isString(),
-			body("role").notEmpty(),
-			body("role").matches(new RegExp("(Manager)|(Customer)|(Admin)")),
+			body("username").exists().isString().notEmpty(),
+			body("name").exists().isString().notEmpty(),
+			body("surname").exists().isString().notEmpty(),
+			body("password").exists().isString().notEmpty(),
+			body("role").exists().isString().notEmpty().matches(new RegExp("(Manager)|(Customer)|(Admin)")),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.createUser(req.body.username, req.body.name, req.body.surname, req.body.password, req.body.role)
 					.then(() => res.status(200).end())
-					.catch((err) => {
-						next(err);
-					})
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -90,7 +79,7 @@ class UserRoutes {
 			this.controller
 				.getUsers()
 				.then((users: User[]) => res.status(200).json(users))
-				.catch((err) => next(err))
+				.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -103,16 +92,13 @@ class UserRoutes {
 			"/roles/:role",
 			this.authService.isLoggedIn,
 			this.authService.isAdmin,
-			param("role").exists(),
-			param("role").isString(),
-			param("role").notEmpty(),
-			param("role").matches(new RegExp("(Manager)|(Customer)|(Admin)")),
+			param("role").exists().isString().notEmpty().matches(new RegExp("(Manager)|(Customer)|(Admin)")),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.getUsersByRole(req.params.role)
 					.then((users: User[]) => res.status(200).json(users))
-					.catch((err) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -124,15 +110,13 @@ class UserRoutes {
 		this.router.get(
 			"/:username",
 			this.authService.isLoggedIn,
-			param("username").exists(),
-			param("username").isString(),
-			param("username").notEmpty(),
+			param("username").exists().isString().notEmpty(),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.getUserByUsername(req.user, req.params.username)
 					.then((user: User) => res.status(200).json(user))
-					.catch((err) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -144,15 +128,13 @@ class UserRoutes {
 		this.router.delete(
 			"/:username",
 			this.authService.isLoggedIn,
-			param("username").exists(),
-			param("username").isString(),
-			param("username").notEmpty(),
+			param("username").exists().isString().notEmpty(),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
 					.deleteUser(req.user, req.params.username)
-					.then(() => res.status(200).end())
-					.catch((err: any) => next(err))
+					.then((done) => (done ? res.status(200).end() : handleError(res, new UserNotFoundError(), next)))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -168,7 +150,7 @@ class UserRoutes {
 				this.controller
 					.deleteAll()
 					.then(() => res.status(200).end())
-					.catch((err: any) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -185,20 +167,11 @@ class UserRoutes {
 		this.router.patch(
 			"/:username",
 			this.authService.isLoggedIn,
-			param("username").exists(),
-			param("username").isString(),
-			param("username").notEmpty(),
-			body("name").exists(),
-			body("name").isString(),
-			body("name").notEmpty(),
-			body("surname").exists(),
-			body("surname").isString(),
-			body("surname").notEmpty(),
-			body("address").exists(),
-			body("address").isString(),
-			body("address").notEmpty(),
-			body("birthdate").exists(),
-			body("birthdate").isDate({ format: "YYYY-MM-DD" }),
+			param("username").exists().isString().notEmpty(),
+			body("name").exists().isString().notEmpty(),
+			body("surname").exists().isString().notEmpty(),
+			body("address").exists().isString().notEmpty(),
+			body("birthdate").exists().isDate({ format: "YYYY-MM-DD" }),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
@@ -210,8 +183,8 @@ class UserRoutes {
 						req.body.birthdate,
 						req.params.username
 					)
-					.then((user: User ) => res.status(200).json(user))
-					.catch((err: any) => next(err))
+					.then((user: User) => res.status(200).json(user))
+					.catch((err) => handleError(res, err, next))
 		);
 	}
 }
@@ -258,12 +231,8 @@ class AuthRoutes {
 		 */
 		this.router.post(
 			"/",
-			body("username").exists(),
-			body("username").isString(),
-			body("username").notEmpty(),
-			body("password").exists(),
-			body("password").isString(),
-			body("password").notEmpty(),
+			body("username").exists().isString().notEmpty(),
+			body("password").exists().isString().notEmpty(),
 			this.errorHandler.validateRequest,
 			(req, res, next) =>
 				this.authService
