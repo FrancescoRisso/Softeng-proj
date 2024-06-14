@@ -29,6 +29,8 @@ class UserController {
 		password: string,
 		role: string
 	): Promise<Boolean> {
+		if (!username || !name || !surname || !password || !role) return Promise.reject(new Error("Invalid input"));
+		if (!["Manager", "Customer", "Admin"].includes(role)) return Promise.reject(new Error("Invalid role"));
 		return this.dao.createUser(username, name, surname, password, role);
 	}
 
