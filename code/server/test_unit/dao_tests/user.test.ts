@@ -117,7 +117,7 @@ describe("getUsers", () => {
 				birthdate: "1992-02-02"
 			}
 		];
-		jest.spyOn(db, "all").mockImplementation((sql, callback) => {
+		jest.spyOn(db, "all").mockImplementation((sql, params, callback) => {
 			callback(null, userRows); // Ensure correct callback usage
 			return {} as Database;
 		});
@@ -130,7 +130,7 @@ describe("getUsers", () => {
 
 	// Test for handling database errors
 	test("UserDAO.getUsers should handle database errors", async () => {
-		jest.spyOn(db, "all").mockImplementation((sql, callback) => {
+		jest.spyOn(db, "all").mockImplementation((sql, params, callback) => {
 			callback(new Error("Failed to retrieve users"), null);
 			return {} as Database;
 		});
