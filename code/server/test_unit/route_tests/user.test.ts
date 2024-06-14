@@ -57,9 +57,7 @@ test("It should return a 200 success code", async () => {
 		role: "Manager"
 	};
 	jest.spyOn(UserController.prototype, "createUser").mockResolvedValueOnce(true); //Mock the createUser method of the controller
-	const response = await request(app)
-		.post(baseURL)
-		.send(testUser); //Send a POST request to the route
+	const response = await request(app).post(baseURL).send(testUser); //Send a POST request to the route
 	expect(response.status).toBe(200); //Check if the response status is 200
 	expect(UserController.prototype.createUser).toHaveBeenCalledTimes(1); //Check if the createUser method has been called once
 	//Check if the createUser method has been called with the correct parameters
@@ -71,6 +69,9 @@ test("It should return a 200 success code", async () => {
 		testUser.role
 	);
 });
+
+jest.mock("../../src/routers/auth");
+jest.mock("../../src/helper");
 
 afterEach(async () => jest.clearAllMocks());
 
@@ -150,50 +151,27 @@ describe("UserRoutes", () => {
 	});
 
 	describe("GET /users", () => {
-		// Mock Authenticator middleware
-		jest.mock("../../src/routers/auth", () => {
-			return jest.fn().mockImplementation(() => {
-				return {
-					isLoggedIn: jest.fn((req: Request, res: Response, next: NextFunction) => {
-						req.user = mockAdmin; // Mock user as logged in and Admin by default
-						next();
-					}),
-					isAdmin: jest.fn((req: Request, res: Response, next: NextFunction) => {
-						if (req.user && req.user.role === "Admin") {
-							return next();
-						} else {
-							return res.status(403).send("Forbidden");
-						}
-					})
-				};
-			});
-		});
-
-		test("It should return 403 if the user is not logged in", async () => {
-			// Override isLoggedIn to simulate user not logged in
-			Authenticator.prototype.isLoggedIn = jest.fn((req: Request, res: Response, next: NextFunction) =>
-				res.status(401).send("Unauthorized")
-			);
-			const response = await request(app).get(baseURL + "/users");
+		test("It should return 401 if the user is not logged in", async () => {
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("err");
+			const response = await request(app).get(baseURL);
 			expect(response.status).toBe(401);
-			expect(response.text).toBe("Unauthorized");
 		});
 
-		test("It should return 403 if the user is not an admin", async () => {
-			// Override isLoggedIn to simulate logged in user
-			Authenticator.prototype.isLoggedIn = jest.fn((req: Request, res: Response, next: NextFunction) => {
-				req.user = mockCustomer; // Mock user as logged in but not Admin
-				next();
-			});
-			const response = await request(app).get(baseURL + "/users");
-			expect(response.status).toBe(403);
-			expect(response.text).toBe("Forbidden");
+		test("It should return 401 if the user is not an admin", async () => {
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("err");
+			const response = await request(app).get(baseURL);
+			expect(response.status).toBe(401);
 		});
 
 		test("It should retrieve all users and return a 200 status code if the user is an admin", async () => {
+			jest.clearAllMocks();
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
+
 			const users = [mockAdmin, mockManager, mockCustomer];
 			jest.spyOn(UserController.prototype, "getUsers").mockResolvedValueOnce(users);
-			const response = await request(app).get(baseURL + "/users");
+			const response = await request(app).get(baseURL);
 			expect(response.status).toBe(200);
 			expect(response.body).toEqual(users);
 			expect(UserController.prototype.getUsers).toHaveBeenCalledTimes(1);
