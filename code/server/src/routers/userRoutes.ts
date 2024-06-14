@@ -4,6 +4,7 @@ import { body, param } from "express-validator";
 import { User } from "../components/user";
 import ErrorHandler from "../helper";
 import UserController from "../controllers/userController";
+import handleError from "../errors/genericErrorHandler";
 
 /**
  * Represents a class that defines the routes for handling users.
@@ -76,9 +77,7 @@ class UserRoutes {
 				this.controller
 					.createUser(req.body.username, req.body.name, req.body.surname, req.body.password, req.body.role)
 					.then(() => res.status(200).end())
-					.catch((err) => {
-						next(err);
-					})
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -210,7 +209,7 @@ class UserRoutes {
 						req.body.birthdate,
 						req.params.username
 					)
-					.then((user: User ) => res.status(200).json(user))
+					.then((user: User) => res.status(200).json(user))
 					.catch((err: any) => next(err))
 		);
 	}

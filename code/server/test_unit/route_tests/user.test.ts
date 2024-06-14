@@ -10,7 +10,13 @@ import { User, Role } from "../../src/components/user";
 
 import { Request, Response, NextFunction } from "express";
 
-const baseURL = "/ezelectronics";
+import {
+	Middleware_authentication_mockGenerator,
+	Middleware_validateRequest_mockGenerator
+} from "../test_unit_utils/mock_classes";
+import { UserAlreadyExistsError } from "../../src/errors/userError";
+
+const baseURL = "/ezelectronics/users";
 
 let mockAdmin = new User("adminUsername", "adminName", "adminSurname", Role.ADMIN, "adminAddress", "adminBirthdate");
 let mockManager = new User(
@@ -41,6 +47,7 @@ declare module "express-serve-static-core" {
 //The test also expects the createUser method of the controller to be called once with the correct parameters
 
 test("It should return a 200 success code", async () => {
+	new Middleware_validateRequest_mockGenerator().mockAll(null);
 	const testUser = {
 		//Define a test user object sent to the route
 		username: "test",
@@ -51,7 +58,7 @@ test("It should return a 200 success code", async () => {
 	};
 	jest.spyOn(UserController.prototype, "createUser").mockResolvedValueOnce(true); //Mock the createUser method of the controller
 	const response = await request(app)
-		.post(baseURL + "/users")
+		.post(baseURL)
 		.send(testUser); //Send a POST request to the route
 	expect(response.status).toBe(200); //Check if the response status is 200
 	expect(UserController.prototype.createUser).toHaveBeenCalledTimes(1); //Check if the createUser method has been called once
@@ -65,18 +72,10 @@ test("It should return a 200 success code", async () => {
 	);
 });
 
+afterEach(async () => jest.clearAllMocks());
+
 describe("UserRoutes", () => {
 	describe("POST /users", () => {
-		// Mock Authenticator middleware
-		jest.mock("../../src/routers/auth", () => {
-			return jest.fn().mockImplementation(() => {
-				return {
-					isLoggedIn: jest.fn((req: Request, res: Response, next: NextFunction) => next()),
-					isAdmin: jest.fn((req: Request, res: Response, next: NextFunction) => next())
-				};
-			});
-		});
-
 		const validUser = {
 			username: "test",
 			name: "test",
@@ -86,6 +85,7 @@ describe("UserRoutes", () => {
 		};
 
 		test("It should create a user and return a 200 status code", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
 			jest.spyOn(UserController.prototype, "createUser").mockResolvedValueOnce(true);
 			const response = await request(app).post(baseURL).send(validUser);
 			expect(response.status).toBe(200);
@@ -99,46 +99,51 @@ describe("UserRoutes", () => {
 			);
 		});
 
-		test("It should return a 400 status code if username is missing", async () => {
+		test("It should return a 422 status code if username is missing", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
 			const invalidUser = { ...validUser, username: "" };
 			const response = await request(app).post(baseURL).send(invalidUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 		});
 
-		test("It should return a 400 status code if name is missing", async () => {
+		test("It should return a 422 status code if name is missing", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
 			const invalidUser = { ...validUser, name: "" };
 			const response = await request(app).post(baseURL).send(invalidUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 		});
 
-		test("It should return a 400 status code if surname is missing", async () => {
+		test("It should return a 422 status code if surname is missing", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
 			const invalidUser = { ...validUser, surname: "" };
 			const response = await request(app).post(baseURL).send(invalidUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 		});
 
-		test("It should return a 400 status code if password is missing", async () => {
+		test("It should return a 422 status code if password is missing", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
 			const invalidUser = { ...validUser, password: "" };
 			const response = await request(app).post(baseURL).send(invalidUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 		});
 
-		test("It should return a 400 status code if role is missing", async () => {
+		test("It should return a 422 status code if role is missing", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
 			const invalidUser = { ...validUser, role: "" };
 			const response = await request(app).post(baseURL).send(invalidUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 		});
 
-		test("It should return a 400 status code if role is invalid", async () => {
+		test("It should return a 422 status code if role is invalid", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
 			const invalidUser = { ...validUser, role: "InvalidRole" };
 			const response = await request(app).post(baseURL).send(invalidUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 		});
 
 		test("It should return a 409 status code if username already exists", async () => {
-			jest.spyOn(UserController.prototype, "createUser").mockRejectedValueOnce(
-				new Error("Username already exists")
-			);
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			jest.spyOn(UserController.prototype, "createUser").mockRejectedValueOnce(new UserAlreadyExistsError());
 			const response = await request(app).post(baseURL).send(validUser);
 			expect(response.status).toBe(409);
 		});
