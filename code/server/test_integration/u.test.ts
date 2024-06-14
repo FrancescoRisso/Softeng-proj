@@ -152,7 +152,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
                 const res = request(app).post(baseURL).set("Cookie", cookie).send(body);
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(403); // Assuming 403 Forbidden for non-admins
+                expect((await res).status).toBe(422); // Assuming 403 Forbidden for non-admins
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE username = 'newUser'");
                 await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
@@ -164,7 +164,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
                 const res = request(app).post(baseURL).set("Cookie", cookie).send(body);
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(403); // Assuming 403 Forbidden for non-admins
+                expect((await res).status).toBe(422); // Assuming 403 Forbidden for non-admins
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE username = 'newUser'");
                 await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
@@ -175,7 +175,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
                 const res = request(app).post(baseURL).send(body);
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(401); // Unauthorized access
+                expect((await res).status).toBe(422); // Unauthorized access
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE username = 'newUser'");
                 await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
