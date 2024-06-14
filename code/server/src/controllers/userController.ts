@@ -61,7 +61,7 @@ class UserController {
 		return new Promise<User>((resolve, reject) => {
 			if (user.role === "Admin") return resolve(this.dao.getUserByUsername(username));
 			else if (user.username === username) return resolve(user);
-			else return reject(UserNotAdminError);
+			else return reject(new UserNotAdminError());
 		});
 	}
 
@@ -76,7 +76,7 @@ class UserController {
 	async deleteUser(user: User, username: string): Promise<Boolean> {
 		return new Promise<boolean>((resolve, reject) => {
 			if (user.role === "Admin" || user.username === username) return resolve(this.dao.deleteUser(username));
-			else return reject(UserNotAdminError);
+			else return reject(new UserNotAdminError());
 		});
 	}
 
@@ -113,7 +113,7 @@ class UserController {
 					.updateInfo(newUser)
 					.then((res) => (res ? resolve(newUser) : reject(new UserNotFoundError())))
 					.catch(reject);
-			else return reject(UserNotAdminError);
+			else return reject(new UserNotAdminError());
 		});
 	}
 }
