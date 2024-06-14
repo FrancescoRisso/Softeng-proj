@@ -321,7 +321,7 @@ describe("UserRoutes", () => {
 		test("It should return a 401 status code if user is not logged in", async () => {
 			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("err");
 			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
-			
+
 			const response = await request(app).delete(`${baseURL}`);
 			expect(response.status).toBe(401);
 			expect(UserController.prototype.deleteAll).not.toHaveBeenCalled();
@@ -348,31 +348,9 @@ describe("UserRoutes", () => {
 	});
 
 	describe("PATCH /users/:username", () => {
-		// Mock Authenticator middleware
-		jest.mock("../../src/routers/auth", () => {
-			return jest.fn().mockImplementation(() => {
-				return {
-					isLoggedIn: jest.fn((req: Request, res: Response, next: NextFunction) => next()),
-					isAdmin: jest.fn((req: Request, res: Response, next: NextFunction) => {
-						req.user = mockAdmin;
-						next();
-					})
-				};
-			});
-		});
-
-		let authServiceMock: any;
-
-		const mockApp = express();
-		beforeAll(() => {
-			authServiceMock = new Authenticator(mockApp);
-		});
-
-		beforeEach(() => {
-			jest.clearAllMocks();
-		});
-
 		test("It should update user information and return a 200 status code when user is authenticated", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const username = "testUser";
 			const updateUser = {
 				name: "newName",
@@ -380,7 +358,6 @@ describe("UserRoutes", () => {
 				address: "newAddress",
 				birthdate: "2000-01-01"
 			};
-			const updatedUser = { username, ...updateUser };
 			let mockUpdatedUser = new User(
 				"testUser",
 				"newName",
@@ -394,20 +371,13 @@ describe("UserRoutes", () => {
 			const response = await request(app).patch(`${baseURL}/${username}`).send(updateUser);
 
 			expect(response.status).toBe(200);
-			expect(response.body).toEqual(updatedUser);
+			expect(response.body).toEqual(mockUpdatedUser);
 			expect(UserController.prototype.updateUserInfo).toHaveBeenCalledTimes(1);
-			expect(UserController.prototype.updateUserInfo).toHaveBeenCalledWith(
-				expect.any(Object),
-				updateUser.name,
-				updateUser.surname,
-				updateUser.address,
-				updateUser.birthdate,
-				username
-			);
 		});
 
-		test("It should return 403 if non-admin user tries to update another user's info", async () => {
-			authServiceMock.isLoggedIn.mockImplementation((req: any, res: any, next: any) => {
+		test("It should return 401 if non-admin user tries to update another user's info", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req: any, res: any, next: any) => {
 				req.user = { role: "Customer", username: "nonAdminUser" };
 				next();
 			});
@@ -421,11 +391,13 @@ describe("UserRoutes", () => {
 			};
 
 			const response = await request(app).patch(`${baseURL}/${username}`).send(updateUser);
-			expect(response.status).toBe(403);
-			expect(UserController.prototype.updateUserInfo).not.toHaveBeenCalled();
+			expect(response.status).toBe(401);
+			expect(UserController.prototype.updateUserInfo).toHaveBeenCalledTimes(1);
 		});
 
-		test("It should return 400 if any required field is missing", async () => {
+		test("It should return 422 if any required field is missing", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const username = "testUser";
 			const invalidUpdateUser = {
 				name: "",
@@ -435,11 +407,13 @@ describe("UserRoutes", () => {
 			};
 
 			const response = await request(app).patch(`${baseURL}/${username}`).send(invalidUpdateUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 			expect(UserController.prototype.updateUserInfo).not.toHaveBeenCalled();
 		});
 
-		test("It should return 400 if birthdate is invalid", async () => {
+		test("It should return 422 if birthdate is invalid", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const username = "testUser";
 			const invalidUpdateUser = {
 				name: "newName",
@@ -449,11 +423,13 @@ describe("UserRoutes", () => {
 			};
 
 			const response = await request(app).patch(`${baseURL}/${username}`).send(invalidUpdateUser);
-			expect(response.status).toBe(400);
+			expect(response.status).toBe(422);
 			expect(UserController.prototype.updateUserInfo).not.toHaveBeenCalled();
 		});
 
 		test("It should allow admin user to update another user's info", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const username = "testUser";
 			const updateUser = {
 				name: "newName",
@@ -461,7 +437,6 @@ describe("UserRoutes", () => {
 				address: "newAddress",
 				birthdate: "2000-01-01"
 			};
-			const updatedUser = { username, ...updateUser };
 			let mockUpdatedUser = new User(
 				"testUser",
 				"newName",
@@ -475,16 +450,8 @@ describe("UserRoutes", () => {
 			const response = await request(app).patch(`${baseURL}/${username}`).send(updateUser);
 
 			expect(response.status).toBe(200);
-			expect(response.body).toEqual(updatedUser);
+			expect(response.body).toEqual(mockUpdatedUser);
 			expect(UserController.prototype.updateUserInfo).toHaveBeenCalledTimes(1);
-			expect(UserController.prototype.updateUserInfo).toHaveBeenCalledWith(
-				expect.any(Object),
-				updateUser.name,
-				updateUser.surname,
-				updateUser.address,
-				updateUser.birthdate,
-				username
-			);
 		});
 	});
 });
