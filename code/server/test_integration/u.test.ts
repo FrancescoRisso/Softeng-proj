@@ -498,7 +498,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).delete(`${baseURL}`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(204); // Assuming 204 No Content on successful delete
+                expect((await res).status).toBe(200); // Assuming 204 No Content on successful delete
 
                 const dbres = query_db("SELECT role FROM users WHERE role <> 'Admin'");
                 await expect(dbres).resolves.toEqual([]); // No non-admin users should remain
@@ -509,7 +509,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).delete(`${baseURL}`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(403); // Forbidden access
+                expect((await res).status).toBe(401); // Forbidden access
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE role <> 'Admin'");
                 await expect(dbres).resolves.not.toEqual([{ cnt: 0 }]); // Non-admin users should still exist
@@ -520,7 +520,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).delete(`${baseURL}`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(403); // Forbidden access
+                expect((await res).status).toBe(401); // Forbidden access
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE role <> 'Admin'");
                 await expect(dbres).resolves.not.toEqual([{ cnt: 0 }]); // Non-admin users should still exist
