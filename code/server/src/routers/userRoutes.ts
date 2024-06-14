@@ -5,6 +5,7 @@ import { User } from "../components/user";
 import ErrorHandler from "../helper";
 import UserController from "../controllers/userController";
 import handleError from "../errors/genericErrorHandler";
+import { UserNotFoundError } from "../errors/userError";
 
 /**
  * Represents a class that defines the routes for handling users.
@@ -132,7 +133,7 @@ class UserRoutes {
 			(req: any, res: any, next: any) =>
 				this.controller
 					.deleteUser(req.user, req.params.username)
-					.then(() => res.status(200).end())
+					.then((done) => (done ? res.status(200).end() : handleError(res, new UserNotFoundError(), next)))
 					.catch((err) => handleError(res, err, next))
 		);
 
