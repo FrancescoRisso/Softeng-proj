@@ -178,31 +178,26 @@ describe("UserRoutes", () => {
 	});
 
 	describe("GET /users/roles/:role", () => {
-		// Mock Authenticator middleware
-		jest.mock("../../src/routers/auth", () => {
-			return jest.fn().mockImplementation(() => {
-				return {
-					isLoggedIn: jest.fn((req: Request, res: Response, next: NextFunction) => next()),
-					isAdmin: jest.fn((req: Request, res: Response, next: NextFunction) => next())
-				};
-			});
-		});
-
 		test("It should validate the role parameter", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(new Error());
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
 			const invalidRoles = ["InvalidRole", "", null];
 
 			for (const role of invalidRoles) {
-				const response = await request(app).get(`${baseURL}/users/roles/${role}`);
-				expect(response.status).toBe(400);
+				const response = await request(app).get(`${baseURL}/roles/${role}`);
+				expect(response.status).toBe(422);
 			}
 		});
 
 		test("It should retrieve users by role and return a 200 status code", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
 			const role = "Manager";
-			const users = [mockAdmin, mockManager, mockCustomer];
-			jest.spyOn(UserController.prototype, "getUsersByRole").mockResolvedValueOnce(users);
+			jest.spyOn(UserController.prototype, "getUsersByRole").mockResolvedValueOnce([mockManager]);
 
-			const response = await request(app).get(`${baseURL}/users/roles/${role}`);
+			const response = await request(app).get(`${baseURL}/roles/${role}`);
 			expect(response.status).toBe(200);
 			expect(response.body).toEqual([mockManager]);
 			expect(UserController.prototype.getUsersByRole).toHaveBeenCalledTimes(1);
@@ -210,10 +205,13 @@ describe("UserRoutes", () => {
 		});
 
 		test("It should return an empty array if no users with the specified role are found", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
 			const role = "Manager";
 			jest.spyOn(UserController.prototype, "getUsersByRole").mockResolvedValueOnce([]);
 
-			const response = await request(app).get(`${baseURL}/users/roles/${role}`);
+			const response = await request(app).get(`${baseURL}/roles/${role}`);
 			expect(response.status).toBe(200);
 			expect(response.body).toEqual([]);
 			expect(UserController.prototype.getUsersByRole).toHaveBeenCalledTimes(1);
