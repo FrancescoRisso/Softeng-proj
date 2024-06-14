@@ -1,4 +1,4 @@
-import { describe, test, expect, beforeAll, afterAll, jest } from "@jest/globals";
+import { describe, test, expect, beforeAll, afterAll, jest, afterEach } from "@jest/globals";
 
 import { User, Role } from "../../src/components/user";
 import UserController from "../../src/controllers/userController";
@@ -10,6 +10,8 @@ import { UserNotFoundError } from "../../src/errors/userError";
 
 jest.mock("crypto");
 jest.mock("../../src/db/db.ts");
+
+afterEach(async () => jest.clearAllMocks());
 
 describe("createUser", () => {
 	//Example of unit test for the createUser method
@@ -72,6 +74,8 @@ describe("createUser", () => {
 	// Test for data integrity
 	test("UserDAO.createUser should ensure data integrity", async () => {
 		const userDAO = new UserDAO();
+		jest.spyOn(crypto, "randomBytes").mockImplementation((_) => 1);
+		jest.spyOn(crypto, "scryptSync").mockImplementation((_, __, ___) => Buffer.from("password"));
 		const mockDBRun = jest.spyOn(db, "run").mockImplementation((sql, params, callback) => {
 			// Check if all necessary parameters are provided and properly formatted
 			const hasAllParams = params.every((param: any) => param !== null && param !== undefined);
@@ -85,14 +89,7 @@ describe("createUser", () => {
 		});
 		const result = await userDAO.createUser("username", "name", "surname", "password", "role");
 		expect(result).toBe(true);
-		expect(mockDBRun.mock.calls[0][1]).toEqual([
-			"username",
-			"name",
-			"surname",
-			"password",
-			expect.anything(),
-			"role"
-		]);
+		expect(mockDBRun.mock.calls[0][1]).toEqual(["username", "name", "surname", "role", Buffer.from("password"), 1]);
 	});
 });
 
