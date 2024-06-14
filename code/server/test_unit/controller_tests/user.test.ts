@@ -291,6 +291,7 @@ describe('updateUserInfo', () => {
         const nonExistentUser = new User("nonexistentUser", "First", "Last", Role.CUSTOMER, "Address1", "1990-01-01");
 
         jest.spyOn(UserDAO.prototype, "updateInfo").mockResolvedValue(false);
+        jest.spyOn(UserController.prototype, "getUserByUsername").mockRejectedValue(new UserNotFoundError());
         const controller = new UserController();
         const result = controller.updateUserInfo(nonExistentUser, "UpdatedFirst", "UpdatedLast", "UpdatedAddress", "1990-01-01", "nonexistentUser");
         await expect(result).rejects.toBeInstanceOf(UserNotFoundError);
