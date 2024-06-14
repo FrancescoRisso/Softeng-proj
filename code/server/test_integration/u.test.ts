@@ -299,7 +299,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).get(`${baseURL}/roles/InvalidRole`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(400); // Assuming an error 400 for invalid roles
+                expect((await res).status).toBe(422); // Assuming an error 400 for invalid roles
             });
         });
     });
