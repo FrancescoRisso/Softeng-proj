@@ -309,50 +309,39 @@ describe("UserRoutes", () => {
 	});
 
 	describe("DELETE /users", () => {
-		// Mock Authenticator middleware
-		jest.mock("../../src/routers/auth", () => {
-			return jest.fn().mockImplementation(() => {
-				return {
-					isLoggedIn: jest.fn((req: Request, res: Response, next: NextFunction) => next()),
-					isAdmin: jest.fn((req: Request, res: Response, next: NextFunction) => next())
-				};
-			});
-		});
-
 		test("It should delete all users and return a 200 status code if user is logged in and admin", async () => {
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
 			jest.spyOn(UserController.prototype, "deleteAll").mockResolvedValueOnce(true);
-			const response = await request(app).delete(`${baseURL}/users`);
+			const response = await request(app).delete(`${baseURL}`);
 			expect(response.status).toBe(200);
 			expect(UserController.prototype.deleteAll).toHaveBeenCalledTimes(1);
 		});
 
 		test("It should return a 401 status code if user is not logged in", async () => {
-			const mockAuthenticator = require("../../src/routers/auth");
-			mockAuthenticator.isLoggedIn.mockImplementationOnce((req: any, res: any, next: any) => {
-				res.status(401).send("Not logged in");
-			});
-
-			const response = await request(app).delete(`${baseURL}/users`);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("err");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
+			
+			const response = await request(app).delete(`${baseURL}`);
 			expect(response.status).toBe(401);
-			expect(response.text).toBe("Not logged in");
 			expect(UserController.prototype.deleteAll).not.toHaveBeenCalled();
 		});
 
-		test("It should return a 403 status code if user is not an admin", async () => {
-			const mockAuthenticator = require("../../src/routers/auth");
-			mockAuthenticator.isAdmin.mockImplementationOnce((req: any, res: any, next: any) => {
-				res.status(403).send("Not an admin");
-			});
+		test("It should return a 401 status code if user is not an admin", async () => {
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("err");
 
-			const response = await request(app).delete(`${baseURL}/users`);
-			expect(response.status).toBe(403);
-			expect(response.text).toBe("Not an admin");
+			const response = await request(app).delete(`${baseURL}`);
+			expect(response.status).toBe(401);
 			expect(UserController.prototype.deleteAll).not.toHaveBeenCalled();
 		});
 
 		test("It should handle errors gracefully", async () => {
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
+			new Middleware_authentication_mockGenerator("isAdmin").mockAll("ok");
+
 			jest.spyOn(UserController.prototype, "deleteAll").mockRejectedValueOnce(new Error("Deletion failed"));
-			const response = await request(app).delete(`${baseURL}/users`);
+			const response = await request(app).delete(`${baseURL}`);
 			expect(response.status).toBe(500);
 			expect(response.text).toContain("Deletion failed");
 		});
