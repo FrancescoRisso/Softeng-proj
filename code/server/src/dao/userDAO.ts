@@ -109,16 +109,13 @@ class UserDAO {
 			try {
 				const sql = "SELECT * FROM users ";
 				db.all(sql, [], (err: Error | null, rows: any[]) => {
-					if (err) {
-						reject(err);
-						return;
-					}
-					if (!rows) {
-						reject(new UserNotFoundError());
-						return;
-					}
-					let resault = [];
+					if (err) return reject(err);
+					if (!rows) return reject(new UserNotFoundError());
+
+					let result = [];
 					for (const row of rows) {
+						if (!row.username || !row.name || !row.surname || !row.role)
+							return reject(new Error("Data format error"));
 						const user: User = new User(
 							row.username,
 							row.name,
@@ -127,9 +124,9 @@ class UserDAO {
 							row.address,
 							row.birthdate
 						);
-						resault.push(user);
+						result.push(user);
 					}
-					resolve(resault);
+					resolve(result);
 				});
 			} catch (error) {
 				reject(error);

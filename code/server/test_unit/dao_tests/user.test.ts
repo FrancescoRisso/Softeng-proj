@@ -143,7 +143,7 @@ describe("getUsers", () => {
 		const incorrectData: { username: string; name: string | null; surname: string }[] = [
 			{ username: "user1", name: null, surname: "Last" }
 		];
-		jest.spyOn(db, "all").mockImplementation((sql, callback) => {
+		jest.spyOn(db, "all").mockImplementation((sql, params, callback) => {
 			callback(null, incorrectData);
 			return {} as Database;
 		});
