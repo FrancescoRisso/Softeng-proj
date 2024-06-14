@@ -6,7 +6,7 @@ import UserDAO from "../../src/dao/userDAO";
 import crypto from "crypto";
 import db from "../../src/db/db";
 import { Database } from "sqlite3";
-import { UserNotFoundError } from "../../src/errors/userError";
+import { UserAlreadyExistsError, UserNotFoundError } from "../../src/errors/userError";
 
 jest.mock("crypto");
 jest.mock("../../src/db/db.ts");
@@ -66,9 +66,9 @@ describe("createUser", () => {
 			callback(new Error("UNIQUE constraint failed: users.username"));
 			return {} as Database;
 		});
-		await expect(userDAO.createUser("existingusername", "name", "surname", "password", "role")).rejects.toThrow(
-			"UNIQUE constraint failed: users.username"
-		);
+		await expect(
+			userDAO.createUser("existingusername", "name", "surname", "password", "role")
+		).rejects.toBeInstanceOf(UserAlreadyExistsError);
 	});
 
 	// Test for data integrity
