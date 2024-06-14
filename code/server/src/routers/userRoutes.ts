@@ -89,7 +89,7 @@ class UserRoutes {
 			this.controller
 				.getUsers()
 				.then((users: User[]) => res.status(200).json(users))
-				.catch((err) => next(err))
+				.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -111,7 +111,7 @@ class UserRoutes {
 				this.controller
 					.getUsersByRole(req.params.role)
 					.then((users: User[]) => res.status(200).json(users))
-					.catch((err) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -131,7 +131,7 @@ class UserRoutes {
 				this.controller
 					.getUserByUsername(req.user, req.params.username)
 					.then((user: User) => res.status(200).json(user))
-					.catch((err) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -151,7 +151,7 @@ class UserRoutes {
 				this.controller
 					.deleteUser(req.user, req.params.username)
 					.then(() => res.status(200).end())
-					.catch((err: any) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -167,7 +167,7 @@ class UserRoutes {
 				this.controller
 					.deleteAll()
 					.then(() => res.status(200).end())
-					.catch((err: any) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 
 		/**
@@ -210,7 +210,7 @@ class UserRoutes {
 						req.params.username
 					)
 					.then((user: User) => res.status(200).json(user))
-					.catch((err: any) => next(err))
+					.catch((err) => handleError(res, err, next))
 		);
 	}
 }
