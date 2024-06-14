@@ -42,7 +42,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).post(baseURL).send(body);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(400);
+                expect((await res).status).toBe(422);
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE username = 'John'");
                 await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
@@ -60,7 +60,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).post(baseURL).send(body);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(400);
+                expect((await res).status).toBe(422);
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE username = ''");
                 await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
@@ -78,7 +78,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                 const res = request(app).post(baseURL).send(body);
 
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(400);
+                expect((await res).status).toBe(422);
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users WHERE username = 'johndoe'");
                 await expect(dbres).resolves.toEqual([{ cnt: 0 }]);
@@ -191,7 +191,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
                 const res = request(app).post(baseURL).set("Cookie", cookie);
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(400); // Bad request due to missing body
+                expect((await res).status).toBe(422); // Bad request due to missing body
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users");
                 await expect(dbres).resolves.toBeTruthy();
@@ -203,7 +203,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
                 const res = request(app).post(baseURL).set("Cookie", cookie).send(body);
                 await expect(res).resolves.toBeDefined();
-                expect((await res).status).toBe(400); // Bad request due to empty array
+                expect((await res).status).toBe(422); // Bad request due to empty array
 
                 const dbres = query_db("SELECT COUNT(*) AS cnt FROM users");
                 await expect(dbres).resolves.toBeTruthy();
