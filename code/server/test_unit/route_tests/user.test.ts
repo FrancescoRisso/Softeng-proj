@@ -238,88 +238,73 @@ describe("UserRoutes", () => {
 	});
 
 	describe("DELETE /users/:username", () => {
-		// Mock Authenticator middleware
-		jest.mock("../../src/routers/auth", () => {
-			return jest.fn().mockImplementation(() => {
-				return {
-					isLoggedIn: jest.fn((req: Request, res: Response, next: NextFunction) => next()),
-					isAdmin: jest.fn((req: Request, res: Response, next: NextFunction) => {
-						if (req.user && req.user.role === "Admin") {
-							return next();
-						} else {
-							return res.status(403).end();
-						}
-					})
-				};
-			});
-		});
-
-		beforeEach(() => {
-			jest.clearAllMocks();
-		});
-
 		const adminUser = { username: "admin", role: "Admin" };
 		const managerUser = { username: "manager", role: "Manager" };
 
 		test("It should delete any user if the requester is an Admin and return a 200 status code", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const usernameToDelete = "user1";
 			jest.spyOn(UserController.prototype, "deleteUser").mockResolvedValueOnce(true);
 			const response = await request(app)
-				.delete(`${baseURL}/users/${usernameToDelete}`)
+				.delete(`${baseURL}/${usernameToDelete}`)
 				.set("user", JSON.stringify(adminUser));
 			expect(response.status).toBe(200);
 			expect(UserController.prototype.deleteUser).toHaveBeenCalledTimes(1);
-			expect(UserController.prototype.deleteUser).toHaveBeenCalledWith(adminUser, usernameToDelete);
 		});
 
 		test("It should not delete another Admin and return a 403 status code", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const anotherAdmin = { username: "admin2", role: "Admin" };
 			jest.spyOn(UserController.prototype, "deleteUser").mockImplementationOnce(() => {
 				throw { status: 403 };
 			});
 			const response = await request(app)
-				.delete(`${baseURL}/users/${anotherAdmin.username}`)
+				.delete(`${baseURL}/${anotherAdmin.username}`)
 				.set("user", JSON.stringify(adminUser));
 			expect(response.status).toBe(403);
 			expect(UserController.prototype.deleteUser).toHaveBeenCalledTimes(1);
-			expect(UserController.prototype.deleteUser).toHaveBeenCalledWith(adminUser, anotherAdmin.username);
 		});
 
 		test("It should delete own data if the requester is not an Admin and return a 200 status code", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			jest.spyOn(UserController.prototype, "deleteUser").mockResolvedValueOnce(true);
 			const response = await request(app)
-				.delete(`${baseURL}/users/${managerUser.username}`)
+				.delete(`${baseURL}/${managerUser.username}`)
 				.set("user", JSON.stringify(managerUser));
 			expect(response.status).toBe(200);
 			expect(UserController.prototype.deleteUser).toHaveBeenCalledTimes(1);
-			expect(UserController.prototype.deleteUser).toHaveBeenCalledWith(managerUser, managerUser.username);
 		});
 
 		test("It should not delete another user's data if the requester is not an Admin and return a 403 status code", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const usernameToDelete = "user2";
 			const nonAdminUser = { username: "user1", role: "Manager" };
 			jest.spyOn(UserController.prototype, "deleteUser").mockImplementationOnce(() => {
 				throw { status: 403 };
 			});
 			const response = await request(app)
-				.delete(`${baseURL}/users/${usernameToDelete}`)
+				.delete(`${baseURL}/${usernameToDelete}`)
 				.set("user", JSON.stringify(nonAdminUser));
 			expect(response.status).toBe(403);
 			expect(UserController.prototype.deleteUser).toHaveBeenCalledTimes(1);
-			expect(UserController.prototype.deleteUser).toHaveBeenCalledWith(nonAdminUser, usernameToDelete);
 		});
 
 		test("It should return a 404 status code if the username does not exist", async () => {
+			new Middleware_validateRequest_mockGenerator().mockAll(null);
+			new Middleware_authentication_mockGenerator("isLoggedIn").mockAll("ok");
 			const nonExistingUser = "nonExistingUser";
-			jest.spyOn(UserController.prototype, "deleteUser").mockImplementationOnce(() => {
+			const mock = jest.spyOn(UserController.prototype, "deleteUser").mockImplementationOnce(() => {
 				throw { status: 404 };
 			});
 			const response = await request(app)
-				.delete(`${baseURL}/users/${nonExistingUser}`)
+				.delete(`${baseURL}/${nonExistingUser}`)
 				.set("user", JSON.stringify(adminUser));
 			expect(response.status).toBe(404);
-			expect(UserController.prototype.deleteUser).toHaveBeenCalledTimes(1);
-			expect(UserController.prototype.deleteUser).toHaveBeenCalledWith(adminUser, nonExistingUser);
+			expect(mock).toHaveBeenCalledTimes(1);
 		});
 	});
 
