@@ -19,13 +19,9 @@
 
 # Integration approach
 
-    <Write here the integration sequence you adopted, in general terms (top down, bottom up, mixed) and as sequence
+For the product component the approach used was a bottom up, by integrating first DAO and database, then adding the controller, and finally testing the whole API.
 
-    (ex: step1: unit A, step 2: unit A+B, step 3: unit A+B+C, etc)>
-
-    <Some steps may  correspond to unit testing (ex step1 in ex above)>
-
-    <One step will  correspond to API testing, or testing unit route.js>
+For the other components, due to time constraints, the integration tests were just done on the whole API.
 
 # Tests
 
