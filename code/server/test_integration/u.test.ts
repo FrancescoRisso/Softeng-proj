@@ -131,7 +131,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("As admin", async () => {
                 const cookie = await loginAs("Admin");
-                const body = [{ username: "newUser", name: "New", surname: "User", role: "Customer", address: "123 New Street", birthdate: "1990-01-01" }];
+                const body = { username: "newUser", name: "New", surname: "User", role: "Customer", password: "pwd" };
 
                 const res = request(app).post(baseURL).set("Cookie", cookie).send(body);
                 await expect(res).resolves.toBeDefined();
@@ -150,7 +150,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("As manager", async () => {
                 const cookie = await loginAs("Manager");
-                const body = [{ username: "newUser", name: "New", surname: "User", role: "Customer", address: "123 New Street", birthdate: "1990-01-01" }];
+                const body = { username: "newUser", name: "New", surname: "User", role: "Customer" };
 
                 const res = request(app).post(baseURL).set("Cookie", cookie).send(body);
                 await expect(res).resolves.toBeDefined();
@@ -162,7 +162,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("As customer", async () => {
                 const cookie = await loginAs("Customer");
-                const body = [{ username: "newUser", name: "New", surname: "User", role: "Customer", address: "123 New Street", birthdate: "1990-01-01" }];
+                const body = { username: "newUser", name: "New", surname: "User", role: "Customer" };
 
                 const res = request(app).post(baseURL).set("Cookie", cookie).send(body);
                 await expect(res).resolves.toBeDefined();
@@ -173,7 +173,7 @@ describe("userRoutes + userController + userDAO + db", () => {
             });
 
             test("Not authenticated", async () => {
-                const body = [{ username: "newUser", name: "New", surname: "User", role: "Customer", address: "123 New Street", birthdate: "1990-01-01" }];
+                const body = { username: "newUser", name: "New", surname: "User", role: "Customer" };
 
                 const res = request(app).post(baseURL).send(body);
                 await expect(res).resolves.toBeDefined();
