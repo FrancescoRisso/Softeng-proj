@@ -287,9 +287,10 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("Missing role", async () => {
                 const cookie = await loginAs("Admin");
-                const res = request(app).get(`${baseURL}`).set("Cookie", cookie);
+                const res = request(app).get(`${baseURL}/roles/`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
+				// It becomes a different, non-existing route
                 expect((await res).status).toBe(404);
             });
 
