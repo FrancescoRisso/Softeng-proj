@@ -250,17 +250,18 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("As admin", async () => {
                 const cookie = await loginAs("Admin");
-                const res = request(app).get(`${baseURL}/Customer`).set("Cookie", cookie);
+                const res = request(app).get(`${baseURL}/roles/Customer`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
                 expect((await res).status).toBe(200);
+
                 const dbres = query_db("SELECT * FROM users WHERE role = 'Customer'");
                 await expect(dbres).resolves.toEqual((await res).body);
             });
 
             test("As manager", async () => {
                 const cookie = await loginAs("Manager");
-                const res = request(app).get(`${baseURL}/Customer`).set("Cookie", cookie);
+                const res = request(app).get(`${baseURL}/roles/Customer`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
                 expect((await res).status).toBe(403);
@@ -268,14 +269,14 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("As customer", async () => {
                 const cookie = await loginAs("Customer");
-                const res = request(app).get(`${baseURL}/Customer`).set("Cookie", cookie);
+                const res = request(app).get(`${baseURL}/roles/Customer`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
                 expect((await res).status).toBe(403);
             });
 
             test("Not authenticated", async () => {
-                const res = request(app).get(`${baseURL}/Customer`);
+                const res = request(app).get(`${baseURL}/roles/Customer`);
 
                 await expect(res).resolves.toBeDefined();
                 expect((await res).status).toBe(401);
@@ -294,7 +295,7 @@ describe("userRoutes + userController + userDAO + db", () => {
 
             test("Invalid role", async () => {
                 const cookie = await loginAs("Admin");
-                const res = request(app).get(`${baseURL}/InvalidRole`).set("Cookie", cookie);
+                const res = request(app).get(`${baseURL}/roles/InvalidRole`).set("Cookie", cookie);
 
                 await expect(res).resolves.toBeDefined();
                 expect((await res).status).toBe(400); // Assuming an error 400 for invalid roles
