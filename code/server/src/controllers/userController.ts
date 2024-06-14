@@ -1,4 +1,4 @@
-import { UserNotAdminError } from "../errors/userError";
+import { UserNotAdminError, UserNotFoundError } from "../errors/userError";
 import { User } from "../components/user";
 import UserDAO from "../dao/userDAO";
 
@@ -111,7 +111,7 @@ class UserController {
 			if (user.username === username || user.role === "Admin")
 				this.dao
 					.updateInfo(newUser)
-					.then(() => resolve(newUser))
+					.then((res) => (res ? resolve(newUser) : reject(new UserNotFoundError())))
 					.catch(reject);
 			else return reject(UserNotAdminError);
 		});

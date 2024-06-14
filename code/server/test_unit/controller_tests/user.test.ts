@@ -2,6 +2,7 @@ import { describe, test, expect, jest } from "@jest/globals"
 import { User, Role } from "../../src/components/user";
 import UserController from "../../src/controllers/userController"
 import UserDAO from "../../src/dao/userDAO"
+import { UserNotFoundError } from "../../src/errors/userError";
 
 jest.mock("../../src/dao/userDAO")
 
@@ -282,12 +283,12 @@ describe('updateUserInfo', () => {
     });
 
     // Test failed update when user does not exist
-    test("UserController.updateUserInfo should return false when the user does not exist", async () => {
+    test("UserController.updateUserInfo should reject(UserNotFoundError) when the user does not exist", async () => {
         const nonExistentUser = new User("nonexistentUser", "First", "Last", Role.CUSTOMER, "Address1", "1990-01-01");
 
         jest.spyOn(UserDAO.prototype, "updateInfo").mockResolvedValue(false);
         const controller = new UserController();
-        const result = await controller.updateUserInfo(nonExistentUser, "UpdatedFirst", "UpdatedLast", "UpdatedAddress", "1990-01-01", "nonexistentUser");
-        expect(result).toBe(false);
+        const result = controller.updateUserInfo(nonExistentUser, "UpdatedFirst", "UpdatedLast", "UpdatedAddress", "1990-01-01", "nonexistentUser");
+        await expect(result).rejects.toBeInstanceOf(UserNotFoundError);
     });
 });
