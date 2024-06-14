@@ -130,7 +130,7 @@ beforeEach(async () => {
 })
 
 describe("POST /carts", () => {
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -149,7 +149,7 @@ describe("POST /carts", () => {
         expect(responseProduct).toBeDefined()
         expect(responseProduct.quantity).toBe(1)
     })
-    test("409", async () => {
+    test("Should return status code 409 when product stock is zero", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(productWithOneQuantity)
@@ -165,7 +165,7 @@ describe("POST /carts", () => {
 })
 
 describe("PATCH /carts", () => {
-    test("200 - add one item", async () => {
+    test("Should return status code 200 when adding one item", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -184,7 +184,7 @@ describe("PATCH /carts", () => {
         expect(responseProduct).toBeDefined()
         expect(responseProduct.quantity).toBe(1)
     })
-    test("200 - add two item", async () => {
+    test("Should return status code 200 when adding two items", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -205,7 +205,7 @@ describe("PATCH /carts", () => {
         expect(responseProduct).toBeDefined()
         expect(responseProduct.quantity).toBe(2)
     })
-    test("404 - no cart to be paid", async () => {
+    test("Should return status code 404 when there is no cart to be paid", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -215,7 +215,7 @@ describe("PATCH /carts", () => {
         const checkoutResponse = await checkoutCart(customerCookie)
         expect(checkoutResponse.status).toBe(404)
     })
-    test("409 - one product in the cart whose quantity is higher than the available quantity", async () => {
+    test("Should return status code 409 when there is one product in the cart which its quantity is higher than the available quantity", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -231,7 +231,7 @@ describe("PATCH /carts", () => {
 })
 
 describe("DELETE /carts/products/:model", () => {
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -251,7 +251,7 @@ describe("DELETE /carts/products/:model", () => {
         expect(responseProduct).toBeDefined()
         expect(responseProduct.quantity).toBe(1)
     })
-    test("404 - no product in cart", async () => {
+    test("Should return status code 404 when there is no product in the cart", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -261,7 +261,7 @@ describe("DELETE /carts/products/:model", () => {
         const response = await deleteFromCart(customerCookie, product.model)
         expect(response.status).toBe(404)
     })
-    test("404 - product model not found", async () => {
+    test("Should return status code 404 when product model not found", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -274,7 +274,7 @@ describe("DELETE /carts/products/:model", () => {
 })
 
 describe("DELETE /carts/current", () => {
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
@@ -290,7 +290,7 @@ describe("DELETE /carts/current", () => {
 })
 
 describe("GET /carts/all", () => {
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         await postUser(admin)
         adminCookie = await login(admin)
         await postProduct(product)
