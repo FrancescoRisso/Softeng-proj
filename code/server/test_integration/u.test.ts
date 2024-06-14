@@ -569,7 +569,7 @@ describe("userRoutes + userController + userDAO + db", () => {
                     .send(body);
 
                 expect(res.status).toBe(200);
-                expect(res.body).toEqual({ username: "existingUser1", name: "admin", surname: "admin", role: "Admin", address: "Corso Duca degli Abruzzi 129, Torino", birthdate: "1970-01-01" });
+                expect(res.body).toEqual({ username: "existingUser1", name: "admin", surname: "admin", role: "Customer", address: "Corso Duca degli Abruzzi 129, Torino", birthdate: "1970-01-01" });
             });
 
             test("Not authenticated", async () => {
