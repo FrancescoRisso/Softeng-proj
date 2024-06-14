@@ -21,6 +21,8 @@ import {
 
 const baseURL = "/ezelectronics/users";
 
+beforeEach(insertDefaultUsers)
+
 afterEach(async () => await emptyDB());
 
 describe("userRoutes + userController + userDAO + db", () => {
