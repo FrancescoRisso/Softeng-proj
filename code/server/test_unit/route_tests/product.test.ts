@@ -16,7 +16,7 @@ import { Category, Product } from "../../src/components/product";
 
 const baseURL = "/ezelectronics";
 
-jest.mock("../../src/controllers/ProductController");
+jest.mock("../../src/controllers/productController");
 jest.mock("../../src/routers/auth");
 jest.mock("../../src/helper");
 

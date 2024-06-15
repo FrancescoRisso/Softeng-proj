@@ -14,7 +14,7 @@ import ErrorHandler from "../../src/helper";
 import Authenticator from "../../src/routers/auth";
 import request from "supertest";
 import { app } from "../../index";
-jest.mock("../../src/controllers/ReviewController");
+jest.mock("../../src/controllers/reviewController");
 jest.mock("../../src/routers/auth");
 jest.mock("../../src/helper");
 

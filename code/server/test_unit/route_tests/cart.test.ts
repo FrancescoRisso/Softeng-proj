@@ -10,7 +10,7 @@ import {Cart} from "../../src/components/cart";
 const baseURL = "/ezelectronics"
 
 
-jest.mock("../../src/controllers/ProductController")
+jest.mock("../../src/controllers/productController")
 jest.mock("../../src/routers/auth")
 
 afterEach(() => {
