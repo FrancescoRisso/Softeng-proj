@@ -65,7 +65,7 @@ class ProductController {
         if (changeDate) {
             const today = new Date().toISOString().split("T")[0];
             if (changeDate > today) {
-                return Promise.reject(new Error("Change date cannot be in the future"));
+                return Promise.reject(new ArrivalDateIsInTheFutureError());
             }
         }
 
