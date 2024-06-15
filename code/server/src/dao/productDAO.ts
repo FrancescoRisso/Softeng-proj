@@ -84,8 +84,8 @@ class ProductDAO {
      * @param quantity The quantity to sell
      * @returns A Promise that resolves on successful sale or rejects with an error
      */
-    async sellProduct(model: string, quantity: number): Promise<void> {
-        return new Promise<void>((resolve, reject) => {
+    async sellProduct(model: string, quantity: number): Promise<number> {
+        return new Promise<number>((resolve, reject) => {
             if (quantity <= 0) {
                 return reject(new InvalidQuantityError);
             }
@@ -104,9 +104,8 @@ class ProductDAO {
                     return reject(new LowProductStockError());
                 }
 
-                const newQuantity = res.quantity - quantity;
-                await db.run("UPDATE products SET quantity = ? WHERE model = ?", [newQuantity, model],
-                    (error) => error ? reject(error) : resolve());
+                await db.run("UPDATE products SET quantity = quantity - ? WHERE model = ?", [quantity, model],
+                    (error) => error ? reject(error) : resolve(res.quantity - quantity));
             });
         });
     }

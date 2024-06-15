@@ -167,7 +167,7 @@ describe("ProductController", () => {
 	describe("sellProduct", () => {
 		test("Correctly sell a product", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(5, null).getMock();
 			const today = new Date().toISOString().split("T")[0];
 
 			// assuming the current product quantity is 10
@@ -179,7 +179,7 @@ describe("ProductController", () => {
 
 		test("Sell a non-existing product", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(false, new ProductNotFoundError()).getMock();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(0, new ProductNotFoundError()).getMock();
 			const today = new Date().toISOString().split("T")[0];
 
 			const res = controller.sellProduct("model", 10, today);
@@ -190,7 +190,7 @@ describe("ProductController", () => {
 
 		test("Sell more than the available quantity", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(false, new LowProductStockError()).getMock();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(0, new LowProductStockError()).getMock();
 			const today = new Date().toISOString().split("T")[0];
 
 			const res = controller.sellProduct("model", 10, today);
@@ -201,7 +201,7 @@ describe("ProductController", () => {
 
 		test("Date is not present", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
+			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(5, null).getMock();
 
 			// assuming there is 15 in stock
 			const res = controller.sellProduct("model", 10, null);

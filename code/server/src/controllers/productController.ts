@@ -92,33 +92,14 @@ class ProductController {
     async sellProduct(model: string, quantity: number, sellingDate: string | null): Promise<number> {
         // Validate the date
         if (sellingDate) {
-            const today = new Date().toISOString().split("T")[0];
+			const today = new Date().toISOString().split("T")[0];
             if (sellingDate > today) {
-                return Promise.reject(new Error("Change date cannot be in the future"));
+				return Promise.reject(new Error("Change date cannot be in the future"));
             }
         }
 
-        // Retrieve the product from the DAO
-        const product = await this.dao.getProductByModel(model);
-        if (!product) {
-            //throw new Error(`Product with model ${model} not found.`);
-            throw new ProductNotFoundError();
-        }
-
-        // Check if the stock over 0
-        if (product.quantity <= 0) {
-            throw new EmptyProductStockError();
-        }
-
-        // Check if the stock is sufficient
-        if (product.quantity < quantity) {
-            throw new LowProductStockError();
-        }
-
         // Decrease the quantity and update the product in the DAO
-        await this.dao.sellProduct(model, quantity);
-
-        return product.quantity - quantity;
+        return this.dao.sellProduct(model, quantity);
      }
 
     /**
