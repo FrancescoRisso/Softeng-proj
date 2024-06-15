@@ -36,7 +36,7 @@ class ReviewRoutes {
          */
         this.router.post(
             "/:model",
-            body("score").isNumeric().isLength({ min: 1 }),
+            body("score").isInt({min:1, max:5}).isLength({ min: 1 }),
             body("comment").isString().isLength({ min: 1 }),
             this.errorHandler.validateRequest,
             this.authenticator.isCustomer,

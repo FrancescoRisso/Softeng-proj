@@ -479,7 +479,7 @@ describe("ReviewRoutes + ReviewController + ReviewDAO + db", () => {
 
 		describe("Additional constraints", () => {
 			test("Non existing product", async () => {
-				const cookie = await loginAs("Customer");
+				const cookie = await loginAs("Admin");
 				const res = request(app).delete(`${baseURL}/prod_invalid/all`).set("Cookie", cookie);
 
 				await expect(res).resolves.toBeDefined();
