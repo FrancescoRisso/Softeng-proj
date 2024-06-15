@@ -214,25 +214,33 @@ class ProductRoutes {
 		this.router.get(
 			"/available",
 			this.authenticator.isLoggedIn,
-			query("grouping").optional().isString().isIn(["category", "model"]),
+			query("grouping")
+				.optional()
+				.isString()
+				.isIn(["category", "model"])
+				.custom((val, { req }) => {
+					if (val === "category")
+						return (
+							["Smartphone", "Laptop", "Applicance"].includes(req.query.category) &&
+							req.query.model === undefined
+						);
+					else if (val === "model") return req.query.model && req.query.category === undefined;
+					else return req.query.category === undefined && req.query.model === undefined;
+				}),
 			query("category")
-				.if(query("grouping").equals("category"))
-				.exists({ checkFalsy: true })
+				.optional()
 				.isString()
 				.isIn(["Smartphone", "Laptop", "Applicance"])
-				.custom((value, { req }) => {
-					if (req.query.grouping !== "category") {
-						req.invalidQuery = true;
-					}
+				.custom((val, { req }) => {
+					if (!req.query.grouping && val) return false;
+					return true;
 				}),
 			query("model")
-				.if(query("grouping").equals("model"))
-				.exists({ checkFalsy: true })
+				.optional()
 				.isString()
-				.custom((value, { req }) => {
-					if (req.query.grouping !== "model") {
-						req.invalidQuery = true;
-					}
+				.custom((val, { req }) => {
+					if (!req.query.grouping && val) return false;
+					return true;
 				}),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) => {

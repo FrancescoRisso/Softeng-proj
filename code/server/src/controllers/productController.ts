@@ -157,32 +157,32 @@ class ProductController {
 		category: string | null,
 		model: string | null
 	): Promise<Product[]> {
-		// Validate the grouping parameter
-		if (grouping && grouping !== "category" && grouping !== "model") {
-			throw new Error("Invalid grouping parameter. It must be either 'category' or 'model'.");
-		}
+		return new Promise<Product[]>((resolve, reject) => {
+			if (grouping && grouping !== "category" && grouping !== "model") {
+				return reject(new Error("Invalid grouping parameter"));
+			}
 
-		// Validate the category parameter if grouping is "category"
-		if (grouping === "category" && category && !Object.values(Category).includes(category as Category)) {
-			throw new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'.");
-		}
+			if (grouping === "category" && category && !Object.values(Category).includes(category as Category)) {
+				reject(new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'."));
+			}
 
-		// Validate the model parameter if grouping is "model"
-		if (grouping === "model" && (!model || model.trim() === "")) {
-			throw new Error("Invalid model parameter. It must be a non-empty string.");
-		}
+			if (grouping === "model" && (!model || model.trim() === "")) {
+				reject(new Error("Invalid model parameter. It must be a non-empty string."));
+			}
 
-		let products: Product[];
-		if (grouping === "category") {
-			products = await this.dao.getAvailableProducts(grouping, category, null);
-		} else if (grouping === "model") {
-			products = await this.dao.getAvailableProducts(grouping, null, model);
-		} else {
-			products = await this.dao.getAvailableProducts();
-		}
-
-		// Return the filtered products
-		return products;
+			if (grouping === "category") {
+				this.dao.getAvailableProducts(grouping, category, null).then(resolve).catch(reject);
+			} else if (grouping === "model") {
+				this.dao
+					.getAvailableProducts(grouping, null, model)
+					.then((prod) => {
+						prod.length === 0 ? reject(new ProductNotFoundError()) : resolve(prod);
+					})
+					.catch(reject);
+			} else {
+				return this.dao.getAvailableProducts().then(resolve).catch(reject);
+			}
+		});
 	}
 
 	/**
