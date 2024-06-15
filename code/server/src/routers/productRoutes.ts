@@ -72,20 +72,7 @@ class ProductRoutes {
             body('model')
                 .exists()
                 .notEmpty()
-                .isString()
-                .custom(model => {
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT model FROM products WHERE model = ?", [model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error checking model uniqueness'));
-                            } else if (res) {
-                                reject(new ProductAlreadyExistsError());
-                            } else {
-                                resolve(true);
-                            }
-                        });
-                    });
-                }),
+                .isString(),
             body('category')
                 .exists()
                 .notEmpty()
@@ -132,20 +119,7 @@ class ProductRoutes {
             param('model')
                 .exists()
                 .notEmpty()
-                .isString()
-                .custom(model => {
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT model FROM products WHERE model = ?", [model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error checking model existence'));
-                            } else if (!res) {
-                                reject(new Error('Model does not exist in the database'));
-                            } else {
-                                resolve(true);
-                            }
-                        });
-                    });
-                }),
+                .isString(),
             body('quantity')
                 .exists()
                 .notEmpty()
@@ -153,28 +127,7 @@ class ProductRoutes {
                 .custom(value => value > 0),
             body('changeDate')
                 .optional()
-                .isISO8601()
-                .custom((changeDate, { req }) => {
-                    const today = new Date().toISOString().slice(0, 10); // Get today's date in YYYY-MM-DD format
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT arrivalDate FROM products WHERE model = ?", [req.params.model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error while fetching arrival date'));
-                            } else if (!res) {
-                                reject(new Error('Product data not found'));
-                            } else {
-                                const product = res as { arrivalDate: string }; // Type assertion
-                                if (new Date(changeDate) > new Date(today)) {
-                                    reject(new Error('Change date cannot be after today'));
-                                } else if (new Date(changeDate) < new Date(product.arrivalDate)) {
-                                    reject(new Error('Change date cannot be before the product\'s arrival date'));
-                                } else {
-                                    resolve(true);
-                                }
-                            }
-                        });
-                    });
-                }),
+                .isISO8601(),
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller
@@ -199,67 +152,15 @@ class ProductRoutes {
             param('model')
                 .exists()
                 .notEmpty()
-                .isString()
-                .custom(model => {
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT model FROM products WHERE model = ?", [model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error checking model existence'));
-                            } else if (!res) {
-                                reject(new Error('Model does not exist in the database'));
-                            } else {
-                                resolve(true);
-                            }
-                        });
-                    });
-                }),
+                .isString(),
             body('quantity')
                 .exists()
                 .notEmpty()
                 .isInt()
-                .custom(value => value > 0)
-                .custom((quantity, { req }) => {
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT quantity FROM products WHERE model = ?", [req.params.model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error while fetching product quantity'));
-                            } else if (!res) {
-                                reject(new Error('Product data not found'));
-                            } else {
-                                const product = res as { quantity: number }; // Type assertion
-                                if (quantity > product.quantity) {
-                                    reject(new Error('Selling quantity exceeds available stock'));
-                                } else {
-                                    resolve(true);
-                                }
-                            }
-                        });
-                    });
-                }),
+                .custom(value => value > 0),
             body('changeDate')
                 .optional()
-                .isISO8601()
-                .custom((changeDate, { req }) => {
-                    const today = new Date().toISOString().slice(0, 10); // Get today's date in YYYY-MM-DD format
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT arrivalDate FROM products WHERE model = ?", [req.params.model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error while fetching arrival date'));
-                            } else if (!res) {
-                                reject(new Error('Product data not found'));
-                            } else {
-                                const product = res as { arrivalDate: string }; // Type assertion
-                                if (new Date(changeDate) > new Date(today)) {
-                                    reject(new Error('Change date cannot be after today'));
-                                } else if (new Date(changeDate) < new Date(product.arrivalDate)) {
-                                    reject(new Error('Change date cannot be before the product\'s arrival date'));
-                                } else {
-                                    resolve(true);
-                                }
-                            }
-                        });
-                    });
-                }),
+                .isISO8601(),
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller
@@ -293,20 +194,7 @@ class ProductRoutes {
             query('model')
                 .if(query('grouping').equals('model'))
                 .exists({ checkFalsy: true })
-                .isString()
-                .custom(model => {
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT model FROM products WHERE model = ? AND quantity > 0", [model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error checking model existence'));
-                            } else if (!res) {
-                                reject(new Error('Model does not exist in the database'));
-                            } else {
-                                resolve(true);
-                            }
-                        });
-                    });
-                }),
+                .isString(),
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller
@@ -349,21 +237,6 @@ class ProductRoutes {
                     if (req.query.grouping !== 'model') {
                         req.invalidQuery = true;
                     }
-                })
-                .custom((model, {req}) => {
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT model FROM products WHERE model = ? AND quantity > 0", [model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error checking model existence'));
-                            } else if (!res) {
-                                //reject(new Error('Model does not exist in the database'));
-                                req.modelNotFoundError = true;
-                                resolve(false);
-                            } else {
-                                resolve(true);
-                            }
-                        });
-                    });
                 }),
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => {
@@ -410,23 +283,7 @@ class ProductRoutes {
             param('model')
                 .exists()
                 .notEmpty()
-                .isString()
-                .custom((model, {req}) => {
-                    return new Promise((resolve, reject) => {
-                        db.get("SELECT model FROM products WHERE model = ?", [model], (err, res) => {
-                            if (err) {
-                                reject(new Error('Database error checking model existence'));
-                            } else if (!res) {
-                                //reject(new Error('Model does not exist in the database'));
-                                //reject(new ProductNotFoundError());
-                                req.modelNotFoundError = true;
-                                resolve(false);
-                            } else {
-                                resolve(true);
-                            }
-                        });
-                    });
-                }),
+                .isString(),
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => {
                 this.controller
