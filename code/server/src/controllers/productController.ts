@@ -69,14 +69,7 @@ class ProductController {
         }
 
         try {
-            const currentProduct = await this.dao.getProductByModel(model);
-            if (!currentProduct) {
-                return Promise.reject(new Error("Product does not exist"));
-            }
-
-            const newTotalQuantity = currentProduct.quantity + newQuantity;
-            await this.dao.changeProductQuantity(model, newQuantity);
-            return newTotalQuantity;
+            return this.dao.changeProductQuantity(model, newQuantity);
         } catch (error) {
             return Promise.reject(error);
         }

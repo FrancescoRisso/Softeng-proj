@@ -120,7 +120,7 @@ describe("ProductController", () => {
 	describe("changeProductQuantity", () => {
 		test("Change quantity correctly", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(15, null).getMock();
 			const today = new Date().toISOString().split("T")[0];
 
 			// assuming the current product quantity is 5
@@ -132,7 +132,7 @@ describe("ProductController", () => {
 
 		test("Change quantity of a non-existing product", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(false, Error()).getMock();
+			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(0, Error()).getMock();
 			const today = new Date().toISOString().split("T")[0];
 
 			const res = controller.changeProductQuantity("model", 10, today);
@@ -143,7 +143,7 @@ describe("ProductController", () => {
 
 		test("Date is not present", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(15, null).getMock();
 
 			// assuming the current product quantity is 5
 			const res = controller.changeProductQuantity("model", 10, null);
@@ -154,7 +154,7 @@ describe("ProductController", () => {
 
 		test("Date is in the future", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(15, null).getMock();
 			const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split("T")[0];
 
 			const res = controller.changeProductQuantity("model", 10, tomorrow);
@@ -212,7 +212,7 @@ describe("ProductController", () => {
 
 		test("Date is in the future", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(15, null).getMock();
 			const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split("T")[0];
 
 			const res = controller.changeProductQuantity("model", 10, tomorrow);

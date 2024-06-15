@@ -49,8 +49,8 @@ class ProductDAO {
      * @param quantity The new quantity
      * @returns A Promise that resolves on successful update or rejects with an error
      */
-    async changeProductQuantity(model: string, quantity: number): Promise<void> {
-        return new Promise<void>((resolve, reject) => {
+    async changeProductQuantity(model: string, quantity: number): Promise<number> {
+        return new Promise<number>((resolve, reject) => {
             db.get("SELECT quantity FROM products WHERE model = ?", [model], (err, row) => {
                 if (err) {
                     return reject(err);
@@ -72,7 +72,7 @@ class ProductDAO {
                     if (err) {
                         return reject(err);
                     }
-                    resolve();
+                    resolve(newQuantity);
                 });
             });
         });

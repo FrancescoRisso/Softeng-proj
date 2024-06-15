@@ -147,15 +147,15 @@ export class ProdDAO_deleteProduct_MockGenerator extends mockGenerator<
 }
 
 export class ProdDAO_changeProductQuantity_MockGenerator extends mockGenerator<
-	(ok: boolean, rej: Error | null) => (model: string, quantity: number) => Promise<void>
+	(ok: number, rej: Error | null) => (model: string, quantity: number) => Promise<number>
 > {
 	constructor() {
 		super(
 			ProductDAO.prototype,
 			"changeProductQuantity",
-			(ok: boolean, rej: Error | null) => (model: string, quantity: number) =>
-				new Promise<void>((resolve, reject) => {
-					if (ok) resolve();
+			(ok: number, rej: Error | null) => (model: string, quantity: number) =>
+				new Promise<number>((resolve, reject) => {
+					if (rej === null) resolve(ok);
 					else reject(rej);
 				})
 		);
