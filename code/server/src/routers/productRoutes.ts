@@ -12,6 +12,7 @@ import {
     LowProductStockError,
     ProductNotFoundError
 } from "../errors/productError";
+import handleError from "../errors/genericErrorHandler"
 
 /**
  * Represents a class that defines the routes for handling proposals.
@@ -112,7 +113,7 @@ class ProductRoutes {
                 this.controller
                     .registerProducts(req.body.model, req.body.category, req.body.quantity, req.body.details, req.body.sellingPrice, req.body.arrivalDate)
                     .then(() => res.status(200).end())
-                    .catch((err) => next(err))
+                    .catch((err) => handleError(res, err, next))
         )
 
         /**
@@ -179,7 +180,7 @@ class ProductRoutes {
                 this.controller
                     .changeProductQuantity(req.params.model, req.body.quantity, req.body.changeDate)
                     .then((quantity: any /**number */) => res.status(200).json({ quantity: quantity }))
-                    .catch((err) => next(err))
+                    .catch((err) => handleError(res, err, next))
         )
 
         /**
@@ -264,10 +265,7 @@ class ProductRoutes {
                 this.controller
                     .sellProduct(req.params.model, req.body.quantity, req.body.sellingDate)
                     .then((quantity: any /**number */) => res.status(200).json({ quantity: quantity }))
-                    .catch((err) => {
-                        //console.log(err)
-                        next(err)
-                    })
+                    .catch((err) => handleError(res, err, next))
         )
 
         /**
@@ -314,10 +312,7 @@ class ProductRoutes {
                 this.controller
                     .getProducts(req.query.grouping, req.query.category, req.query.model)
                     .then((products: any /*Product[]*/) => res.status(200).json(products))
-                    .catch((err) => {
-                        //console.log(err)
-                        next(err)
-                    })
+                    .catch((err) => handleError(res, err, next))
         )
 
         /**
@@ -381,7 +376,7 @@ class ProductRoutes {
                 this.controller
                     .getAvailableProducts(req.query.grouping, req.query.category, req.query.model)
                     .then((products: any/*Product[]*/) => res.status(200).json(products))
-                    .catch((err) => next(err))
+                    .catch((err) => handleError(res, err, next))
             }
         )
 
@@ -399,7 +394,7 @@ class ProductRoutes {
                 this.controller
                     .deleteAllProducts()
                     .then(() => res.status(200).end())
-                    .catch((err: any) => next(err))
+                    .catch((err: any) => handleError(res, err, next))
         )
 
         /**
@@ -437,7 +432,7 @@ class ProductRoutes {
                 this.controller
                     .deleteProduct(req.params.model)
                     .then(() => res.status(200).end())
-                    .catch((err: any) => next(err))
+                    .catch((err: any) => handleError(res, err, next))
             }
         )
 
