@@ -93,8 +93,7 @@ class ProductRoutes {
                 .custom(value => value > 0),
             body('arrivalDate')
                 .optional()
-                .isISO8601()
-                .custom(value => new Date(value) <= new Date()),
+                .isISO8601(),
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller

@@ -5,7 +5,8 @@ import {
     ProductSoldError,
     EmptyProductStockError,
     LowProductStockError,
-    ProductNotFoundError
+    ProductNotFoundError,
+	ArrivalDateIsInTheFutureError
 } from "../errors/productError";
 
 /**
@@ -46,7 +47,7 @@ class ProductController {
         if (arrivalDate) {
             const today = new Date().toISOString().split("T")[0];
             if (arrivalDate > today) {
-                throw new Error("Arrival date cannot be in the future");
+                throw new ArrivalDateIsInTheFutureError();
             }
         }
         const product = new Product(sellingPrice, model, category as Category, arrivalDate, details, quantity);

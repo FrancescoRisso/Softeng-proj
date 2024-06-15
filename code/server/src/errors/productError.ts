@@ -79,13 +79,25 @@ class InvalidQuantityError extends Error {
 	}
 }
 
+class ArrivalDateIsInTheFutureError extends Error {
+	customMessage: string;
+	customCode: number;
+
+	constructor() {
+		super();
+		this.customMessage = "Arrival date cannot be after the current date";
+		this.customCode = 400;
+	}
+}
+
 type ProductError =
 	| ProductNotFoundError
 	| ProductAlreadyExistsError
 	| ProductSoldError
 	| EmptyProductStockError
 	| LowProductStockError
-	| InvalidQuantityError;
+	| InvalidQuantityError
+	| ArrivalDateIsInTheFutureError;
 
 export const isProductError = (err: Error): err is ProductError => {
 	return (
@@ -94,7 +106,8 @@ export const isProductError = (err: Error): err is ProductError => {
 		err instanceof ProductSoldError ||
 		err instanceof EmptyProductStockError ||
 		err instanceof LowProductStockError ||
-		err instanceof InvalidQuantityError
+		err instanceof InvalidQuantityError ||
+		err instanceof ArrivalDateIsInTheFutureError
 	);
 };
 
@@ -108,5 +121,6 @@ export {
 	ProductSoldError,
 	EmptyProductStockError,
 	LowProductStockError,
-	InvalidQuantityError
+	InvalidQuantityError,
+	ArrivalDateIsInTheFutureError
 };
