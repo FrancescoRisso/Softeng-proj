@@ -173,7 +173,7 @@ describe("ProductDAO", () => {
 			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res = dao.sellProduct("model", 5);
-			await expect(res).resolves.toBeUndefined();
+			await expect(res).resolves.toBe(5);
 
 			expect(dbRunMock).toHaveBeenCalledTimes(1);
 			expect(dbGetMock).toHaveBeenCalledTimes(1);
