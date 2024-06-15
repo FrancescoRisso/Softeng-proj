@@ -24,6 +24,8 @@ class ReviewController {
      */
     async addReview(model: string, user: User, score: number, comment: string) :Promise<void>  {
         try {
+			if(score < 1 || score > 5) return Promise.reject(new Error("Invalid score"));
+			
             await this.productDAO.getProductByModel(model)
             if (await this.dao.userHasReview(model, user.username)){
                 return Promise.reject(new ExistingReviewError());

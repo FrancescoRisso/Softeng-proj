@@ -86,9 +86,9 @@ describe("ReviewController ", () => {
         "its really good buy it plz "
       );
       await expect(result).rejects.toBeDefined();
-      expect(mock).toBeCalledTimes(1);
-      expect(mock2).toBeCalledTimes(1);
-      expect(mock3).toBeCalledTimes(1);
+      expect(mock).toBeCalledTimes(0);
+      expect(mock2).toBeCalledTimes(0);
+      expect(mock3).toBeCalledTimes(0);
     });
   });
 
