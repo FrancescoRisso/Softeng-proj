@@ -1,7 +1,8 @@
-import {describe, test, expect, beforeAll, afterAll} from "@jest/globals"
+import {describe, test, expect, beforeAll, afterAll, afterEach} from "@jest/globals"
 import request from 'supertest'
 import {app} from "../index"
 import db from "../src/db/db";
+import { emptyDB } from "./utils";
 
 const routePath = "/ezelectronics"
 
@@ -102,32 +103,7 @@ const deleteAllFromCart = async (customerCookie: string) => {
         .set("Cookie", customerCookie)
 }
 
-beforeEach(async () => {
-    return await new Promise<void>((resolve, reject) => {
-        db.run('DELETE FROM productincart', (err) => {
-            if (err) {
-                reject(err)
-            }
-            db.run('DELETE FROM cart', (err) => {
-                if (err) {
-                    reject(err)
-                }
-                db.run('DELETE FROM products', (err) => {
-                    if (err) {
-                        reject(err)
-                    }
-                    db.run('DELETE FROM users', (err) => {
-                        if (err) {
-                            reject(err)
-                        }
-                        // console.log("called")
-                        resolve()
-                    });
-                })
-            })
-        })
-    })
-})
+afterEach(async () => await emptyDB());
 
 describe("POST /carts", () => {
     test("Should return status code 200", async () => {
