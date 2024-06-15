@@ -298,7 +298,7 @@ describe("ProductController + ProductDAO + db", () => {
 				const controller = new ProductController();
 
 				const res = controller.getProducts("model", null, "model");
-				await expect(res).resolves.toEqual([]);
+				await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 
 				const dbRes = query_db("SELECT model FROM products ORDER BY model");
 				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
@@ -402,7 +402,7 @@ describe("ProductController + ProductDAO + db", () => {
 				const controller = new ProductController();
 
 				const res = controller.getAvailableProducts("model", null, "model");
-				await expect(res).resolves.toEqual([]);
+				await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 			});
 
 			test("Filter by model (with non-null category)", async () => {
