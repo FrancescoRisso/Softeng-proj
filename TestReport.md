@@ -184,6 +184,10 @@ For the other components, due to time constraints, the integration tests were ju
 
 # Coverage
 
+## Coverage white box
+
+Report here the screenshot of coverage values obtained with jest-- coverage
+
 ## Coverage of FR
 
 <table>
@@ -561,7 +565,3 @@ For the other components, due to time constraints, the integration tests were ju
 		</tr>
 	</tbody>
 
-
-## Coverage white box
-
-Report here the screenshot of coverage values obtained with jest-- coverage
