@@ -155,15 +155,18 @@ class ProductDAO {
      */
     async getAvailableProducts(grouping?: string, category?: string, model?: string): Promise<Product[]> {
         let query = "SELECT * FROM products WHERE quantity > 0";
+		let params: string[] = [];
 
         if (grouping === 'category' && category) {
-            query += ` AND category = '${category}'`;
+            query += ` AND category = ?`;
+			params.push(category);
         } else if (grouping === 'model' && model) {
-            query += ` AND model = '${model}'`;
+            query += ` AND model = ?`;
+			params.push(model)
         }
 
         return new Promise<Product[]>((resolve, reject) => {
-            db.all(query, (err, rows: any[]) => {
+            db.all(query, params, (err, rows: any[]) => {
                 if (err) {
                     reject(err);
                 } else {
