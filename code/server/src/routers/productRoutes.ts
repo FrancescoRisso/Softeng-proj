@@ -111,7 +111,7 @@ class ProductRoutes {
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => 
                 this.controller
-                    .registerProducts(req.body.model, req.body.category, req.body.quantity, req.body.details, req.body.sellingPrice, req.body.arrivalDate)
+                    .registerProducts(req.body.model, req.body.category, req.body.quantity, req.body.details, req.body.sellingPrice, req.body.arrivalDate ?? new Date().toISOString().split("T")[0])
                     .then(() => res.status(200).end())
                     .catch((err) => handleError(res, err, next))
         )
