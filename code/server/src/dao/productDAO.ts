@@ -56,18 +56,14 @@ class ProductDAO {
                     return reject(err);
                 }
                 if (!row) {
-                    return reject(new Error("Product does not exist"));
+                    return reject(new ProductNotFoundError());
                 }
                 
                 // Assert that row has a quantity property of type number
                 const currentQuantity = (row as { quantity: number }).quantity;
                 
-                if (isNaN(currentQuantity)) {
-                    return reject(new Error("Invalid quantity value"));
-                }
-                
-                if (quantity < 0 && currentQuantity + quantity < 0) {
-                    return reject(new Error("Insufficient stock"));
+                if (quantity < 0 || currentQuantity + quantity < 0) {
+                    return reject(new InvalidQuantityError());
                 }
                 
                 const newQuantity = currentQuantity + quantity;
