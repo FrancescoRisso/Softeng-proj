@@ -178,11 +178,11 @@ class ProductController {
 
         let products: Product[];
         if (grouping === "category") {
-            products = await this.dao.getProducts(grouping, category, null);
+            products = await this.dao.getAvailableProducts(grouping, category, null);
         } else if (grouping === "model") {
-            products = await this.dao.getProducts(grouping, null, model);
+            products = await this.dao.getAvailableProducts(grouping, null, model);
         } else {
-            products = await this.dao.getProducts();
+            products = await this.dao.getAvailableProducts();
         }
 
         // Return the filtered products
