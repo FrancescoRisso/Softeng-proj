@@ -2,7 +2,7 @@ import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductDAO from "../../src/dao/productDAO";
 import { Product, Category } from "../../src/components/product";
 import db from "../../src/db/db";
-import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
+import { InvalidQuantityError, LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
 import { DBmockGenerator } from "../test_unit_utils/mock_classes";
 import { getRandomProduct, getRandomProductObj, productObjToClass } from "../test_unit_utils/product_utils";
 
@@ -148,10 +148,10 @@ describe("ProductDAO", () => {
 			const dbRunMock = new DBmockGenerator(db, "run").mockAll(null, null).getMock();
 
 			const res = dao.sellProduct("model", -5);
-			await expect(res).rejects.toBeUndefined();
+			await expect(res).rejects.toBeInstanceOf(InvalidQuantityError);
 
-			expect(dbRunMock).toHaveBeenCalledTimes(1);
-			expect(dbGetMock).toHaveBeenCalledTimes(1);
+			expect(dbRunMock).toHaveBeenCalledTimes(0);
+			expect(dbGetMock).toHaveBeenCalledTimes(0);
 		});
 
 		test("Sell an amount of an existing product, greater than the available quantity", async () => {

@@ -9,7 +9,8 @@ import {
     ProductSoldError,
     EmptyProductStockError,
     LowProductStockError,
-	ProductNotFoundError
+	ProductNotFoundError,
+	InvalidQuantityError
 } from "../errors/productError";
 import { Product, Category } from "../components/product";
 
@@ -90,7 +91,7 @@ class ProductDAO {
     async sellProduct(model: string, quantity: number): Promise<void> {
         return new Promise<void>((resolve, reject) => {
             if (quantity <= 0) {
-                return reject(new Error("Invalid quantity to sell."));
+                return reject(new InvalidQuantityError);
             }
 
             db.get("SELECT quantity FROM products WHERE model = ?", [model], async (err, res: any) => {

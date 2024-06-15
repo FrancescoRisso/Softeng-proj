@@ -68,12 +68,24 @@ class LowProductStockError extends Error {
 	}
 }
 
+class InvalidQuantityError extends Error {
+	customMessage: string;
+	customCode: number;
+
+	constructor() {
+		super();
+		this.customMessage = "Quantity cannot be negative";
+		this.customCode = 400;
+	}
+}
+
 type ProductError =
 	| ProductNotFoundError
 	| ProductAlreadyExistsError
 	| ProductSoldError
 	| EmptyProductStockError
-	| LowProductStockError;
+	| LowProductStockError
+	| InvalidQuantityError;
 
 export const isProductError = (err: Error): err is ProductError => {
 	return (
@@ -81,7 +93,8 @@ export const isProductError = (err: Error): err is ProductError => {
 		err instanceof ProductAlreadyExistsError ||
 		err instanceof ProductSoldError ||
 		err instanceof EmptyProductStockError ||
-		err instanceof LowProductStockError
+		err instanceof LowProductStockError ||
+		err instanceof InvalidQuantityError
 	);
 };
 
@@ -94,5 +107,6 @@ export {
 	ProductAlreadyExistsError,
 	ProductSoldError,
 	EmptyProductStockError,
-	LowProductStockError
+	LowProductStockError,
+	InvalidQuantityError
 };
