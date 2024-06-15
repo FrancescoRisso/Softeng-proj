@@ -68,12 +68,48 @@ class LowProductStockError extends Error {
 	}
 }
 
+class InvalidQuantityError extends Error {
+	customMessage: string;
+	customCode: number;
+
+	constructor() {
+		super();
+		this.customMessage = "Quantity cannot be negative";
+		this.customCode = 400;
+	}
+}
+
+class ArrivalDateIsInTheFutureError extends Error {
+	customMessage: string;
+	customCode: number;
+
+	constructor() {
+		super();
+		this.customMessage = "Arrival date cannot be after the current date";
+		this.customCode = 400;
+	}
+}
+
+class ChangeDateIsBeforeArrivaldate extends Error {
+	customMessage: string;
+	customCode: number;
+
+	constructor() {
+		super();
+		this.customMessage = "Change date cannot be before the arrival date";
+		this.customCode = 400;
+	}
+}
+
 type ProductError =
 	| ProductNotFoundError
 	| ProductAlreadyExistsError
 	| ProductSoldError
 	| EmptyProductStockError
-	| LowProductStockError;
+	| LowProductStockError
+	| InvalidQuantityError
+	| ArrivalDateIsInTheFutureError
+	| ChangeDateIsBeforeArrivaldate;
 
 export const isProductError = (err: Error): err is ProductError => {
 	return (
@@ -81,7 +117,10 @@ export const isProductError = (err: Error): err is ProductError => {
 		err instanceof ProductAlreadyExistsError ||
 		err instanceof ProductSoldError ||
 		err instanceof EmptyProductStockError ||
-		err instanceof LowProductStockError
+		err instanceof LowProductStockError ||
+		err instanceof InvalidQuantityError ||
+		err instanceof ArrivalDateIsInTheFutureError ||
+		err instanceof ChangeDateIsBeforeArrivaldate
 	);
 };
 
@@ -94,5 +133,8 @@ export {
 	ProductAlreadyExistsError,
 	ProductSoldError,
 	EmptyProductStockError,
-	LowProductStockError
+	LowProductStockError,
+	InvalidQuantityError,
+	ArrivalDateIsInTheFutureError,
+	ChangeDateIsBeforeArrivaldate
 };

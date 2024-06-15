@@ -2,8 +2,9 @@ import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
 import ProductDAO from "../src/dao/productDAO";
 import { Product, Category } from "../src/components/product";
 import db from "../src/db/db";
-import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../src/errors/productError";
+import { InvalidQuantityError, LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../src/errors/productError";
 import { emptyDB, getDefaultProduct, insertDefaultProduct, query_db } from "./utils";
+import { NegativeQuantityError } from "../src/errors/cartError";
 
 beforeEach(insertDefaultProduct);
 afterEach(async () => await emptyDB());
@@ -42,9 +43,9 @@ describe("ProductDAO + db", () => {
 			const dao = new ProductDAO();
 
 			const res1 = dao.registerProduct(prod1);
-			const res2 = dao.registerProduct(prod2);
-
 			await expect(res1).resolves.toBeUndefined();
+			
+			const res2 = dao.registerProduct(prod2);
 			await expect(res2).rejects.toBeInstanceOf(ProductAlreadyExistsError);
 
 			const dbRes = query_db("SELECT model FROM products ORDER BY MODEL");
@@ -57,10 +58,10 @@ describe("ProductDAO + db", () => {
 			const dao = new ProductDAO();
 
 			const res = dao.changeProductQuantity("prod", 20);
-			await expect(res).resolves.toBeUndefined();
+			await expect(res).resolves.toBe(30);
 
 			const dbRes = query_db("SELECT quantity FROM products");
-			await expect(dbRes).resolves.toEqual([{ quantity: 20 }]);
+			await expect(dbRes).resolves.toEqual([{ quantity: 30 }]);
 		});
 
 		test("Change quantity of non existing product", async () => {
@@ -89,7 +90,7 @@ describe("ProductDAO + db", () => {
 			const dao = new ProductDAO();
 
 			const res = dao.sellProduct("prod", 5);
-			await expect(res).resolves.toBeUndefined();
+			await expect(res).resolves.toBe(5);
 
 			const dbRes = query_db("SELECT quantity FROM products");
 			await expect(dbRes).resolves.toEqual([{ quantity: 5 }]);
@@ -99,7 +100,7 @@ describe("ProductDAO + db", () => {
 			const dao = new ProductDAO();
 
 			const res = dao.sellProduct("prod", -5);
-			await expect(res).rejects.toBeUndefined();
+			await expect(res).rejects.toBeInstanceOf(InvalidQuantityError);
 
 			const dbRes = query_db("SELECT quantity FROM products");
 			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);

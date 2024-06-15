@@ -5,14 +5,16 @@ import {
 	ProdDAO_getProducts_MockGenerator,
 	ProdDAO_getAvailableProducts_MockGenerator,
 	ProdDAO_deleteAllProducts_MockGenerator,
-	ProdDAO_deleteProduct_MockGenerator
+	ProdDAO_deleteProduct_MockGenerator,
+	ProdDAO_getProductByModel_MockGenerator
 } from "../test_unit_utils/mock_classes";
 import { describe, test, expect, jest, afterEach } from "@jest/globals";
 import ProductController from "../../src/controllers/productController";
 import ProductDAO from "../../src/dao/productDAO";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../../src/errors/productError";
-import { Category } from "../../src/components/product";
+import { Category, Product } from "../../src/components/product";
 import { getRandomProduct, getRandomProductObj, productObjToClass } from "../test_unit_utils/product_utils";
+import { error } from "console";
 
 test("", () => {
 	expect(1).toEqual(1);
@@ -120,41 +122,52 @@ describe("ProductController", () => {
 	describe("changeProductQuantity", () => {
 		test("Change quantity correctly", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const prod = new Product(1, "prod", Category.APPLIANCE, "", "", 10);
+			
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator().mockAll(prod, null).getMock();
+			const mock2 = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(15, null).getMock();
 			const today = new Date().toISOString().split("T")[0];
 
 			// assuming the current product quantity is 5
 			const res = controller.changeProductQuantity("model", 10, today);
 			await expect(res).resolves.toBe(15);
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock1).toHaveBeenCalledTimes(1);
+			expect(mock2).toHaveBeenCalledTimes(1);
 		});
 
 		test("Change quantity of a non-existing product", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(false, Error()).getMock();
+			
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator().mockAll(null, Error()).getMock();
+			const mock2 = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(0, Error()).getMock();
 			const today = new Date().toISOString().split("T")[0];
 
 			const res = controller.changeProductQuantity("model", 10, today);
 			await expect(res).rejects.toBeDefined();
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock1).toHaveBeenCalledTimes(1);
+			expect(mock2).toHaveBeenCalledTimes(0);
 		});
 
 		test("Date is not present", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const prod = new Product(1, "prod", Category.APPLIANCE, "", "", 10);
+			
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator().mockAll(prod, null).getMock();
+			const mock2 = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(15, null).getMock();
 
 			// assuming the current product quantity is 5
 			const res = controller.changeProductQuantity("model", 10, null);
 			await expect(res).resolves.toBe(15);
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock1).toHaveBeenCalledTimes(1);
+			expect(mock2).toHaveBeenCalledTimes(1);
 		});
 
 		test("Date is in the future", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(15, null).getMock();
 			const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split("T")[0];
 
 			const res = controller.changeProductQuantity("model", 10, tomorrow);
@@ -167,58 +180,78 @@ describe("ProductController", () => {
 	describe("sellProduct", () => {
 		test("Correctly sell a product", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
-			const today = new Date().toISOString().split("T")[0];
+			const prod = new Product(1, "prod", Category.APPLIANCE, "", "", 10);
 
-			// assuming the current product quantity is 10
-			const res = controller.sellProduct("model", 5, today);
-			await expect(res).resolves.toBe(5);
-
-			expect(mock).toHaveBeenCalledTimes(1);
-		});
-
-		test("Sell a non-existing product", async () => {
-			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(false, new ProductNotFoundError()).getMock();
-			const today = new Date().toISOString().split("T")[0];
-
-			const res = controller.sellProduct("model", 10, today);
-			await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
-
-			expect(mock).toHaveBeenCalledTimes(1);
-		});
-
-		test("Sell more than the available quantity", async () => {
-			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(false, new LowProductStockError()).getMock();
-			const today = new Date().toISOString().split("T")[0];
-
-			const res = controller.sellProduct("model", 10, today);
-			await expect(res).rejects.toBeInstanceOf(LowProductStockError);
-
-			expect(mock).toHaveBeenCalledTimes(1);
-		});
-
-		test("Date is not present", async () => {
-			const controller = new ProductController();
-			const mock = new ProdDAO_sellProduct_MockGenerator().mockAll(true, null).getMock();
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator().mockAll(prod, null).getMock();
+			const mock2 = new ProdDAO_sellProduct_MockGenerator().mockAll(5, null).getMock();
 
 			// assuming there is 15 in stock
 			const res = controller.sellProduct("model", 10, null);
 			await expect(res).resolves.toBe(5);
 
-			expect(mock).toHaveBeenCalledTimes(1);
+			expect(mock1).toHaveBeenCalledTimes(1);
+			expect(mock2).toHaveBeenCalledTimes(1);
+		});
+
+		test("Sell a non-existing product", async () => {
+			const controller = new ProductController();
+
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator()
+				.mockAll(null, new ProductNotFoundError())
+				.getMock();
+			const mock2 = new ProdDAO_sellProduct_MockGenerator().mockAll(5, null).getMock();
+
+			const res = controller.sellProduct("model", 10, null);
+			await expect(res).rejects.toBeDefined();
+
+			expect(mock1).toHaveBeenCalledTimes(1);
+			expect(mock2).toHaveBeenCalledTimes(0);
+		});
+
+		test("Sell more than the available quantity", async () => {
+			const controller = new ProductController();
+			const prod = new Product(1, "prod", Category.APPLIANCE, "", "", 10);
+
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator().mockAll(prod, null).getMock();
+			const mock2 = new ProdDAO_sellProduct_MockGenerator().mockAll(0, new LowProductStockError()).getMock();
+
+			// assuming there is 15 in stock
+			const res = controller.sellProduct("model", 10, null);
+			await expect(res).rejects.toBeInstanceOf(LowProductStockError);
+
+			expect(mock1).toHaveBeenCalledTimes(1);
+			expect(mock2).toHaveBeenCalledTimes(1);
+		});
+
+		test("Date is not present", async () => {
+			const controller = new ProductController();
+			const prod = new Product(1, "prod", Category.APPLIANCE, "", "", 10);
+
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator().mockAll(prod, null).getMock();
+			const mock2 = new ProdDAO_sellProduct_MockGenerator().mockAll(5, null).getMock();
+
+			// assuming there is 15 in stock
+			const res = controller.sellProduct("model", 10, null);
+			await expect(res).resolves.toBe(5);
+
+			expect(mock1).toHaveBeenCalledTimes(1);
+			expect(mock2).toHaveBeenCalledTimes(1);
 		});
 
 		test("Date is in the future", async () => {
 			const controller = new ProductController();
-			const mock = new ProdDAO_changeProductQuantity_MockGenerator().mockAll(true, null).getMock();
+			const prod = new Product(1, "prod", Category.APPLIANCE, "", "", 10);
 			const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split("T")[0];
 
-			const res = controller.changeProductQuantity("model", 10, tomorrow);
+			const mock1 = new ProdDAO_getProductByModel_MockGenerator().mockAll(prod, null).getMock();
+			const mock2 = new ProdDAO_sellProduct_MockGenerator().mockAll(15, null).getMock();
+
+			// assuming there is 15 in stock
+			const res = controller.sellProduct("model", 10, tomorrow);
 			await expect(res).rejects.toBeDefined();
 
-			expect(mock).toHaveBeenCalledTimes(0);
+			expect(mock1).toHaveBeenCalledTimes(0);
+			expect(mock2).toHaveBeenCalledTimes(0);
 		});
 	});
 
@@ -262,7 +295,12 @@ describe("ProductController", () => {
 			test("Filter by category", async () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProduct);
-				const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getProducts_MockGenerator()
+					.mockAll(
+						array.filter((prod) => prod.category === Category.LAPTOP),
+						null
+					)
+					.getMock();
 
 				const res = controller.getProducts("category", "Laptop", null);
 				await expect(res).resolves.toEqual(array.filter((prod) => prod.category === Category.LAPTOP));
@@ -273,7 +311,12 @@ describe("ProductController", () => {
 			test("Filter by category (with non-null model)", async () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProduct);
-				const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getProducts_MockGenerator()
+					.mockAll(
+						array.filter((prod) => prod.category === Category.LAPTOP),
+						null
+					)
+					.getMock();
 
 				const res = controller.getProducts("category", "Laptop", "model");
 				await expect(res).resolves.toEqual(array.filter((prod) => prod.category === Category.LAPTOP));
@@ -299,7 +342,7 @@ describe("ProductController", () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProductObj);
 				const mock = new ProdDAO_getProducts_MockGenerator()
-					.mockAll(array.map(productObjToClass), null)
+					.mockAll([productObjToClass(array[0])], null)
 					.getMock();
 
 				const res = controller.getProducts("model", null, array[0].model);
@@ -310,11 +353,10 @@ describe("ProductController", () => {
 
 			test("Filter (without results) by model", async () => {
 				const controller = new ProductController();
-				const array = new Array(5).fill(0).map(getRandomProduct);
-				const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getProducts_MockGenerator().mockAll([], null).getMock();
 
 				const res = controller.getProducts("model", null, "model");
-				await expect(res).resolves.toEqual([]);
+				await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 
 				expect(mock).toHaveBeenCalledTimes(1);
 			});
@@ -323,7 +365,7 @@ describe("ProductController", () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProductObj);
 				const mock = new ProdDAO_getProducts_MockGenerator()
-					.mockAll(array.map(productObjToClass), null)
+					.mockAll([productObjToClass(array[0])], null)
 					.getMock();
 
 				const res = controller.getProducts("model", "category", array[0].model);
@@ -403,7 +445,7 @@ describe("ProductController", () => {
 				const array = new Array(5)
 					.fill(0)
 					.map(getRandomProduct)
-					.filter((prod) => prod.quantity > 0);
+					.filter((prod) => prod.quantity > 0 && prod.category === Category.LAPTOP);
 
 				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
 
@@ -419,7 +461,7 @@ describe("ProductController", () => {
 				const array = new Array(5)
 					.fill(0)
 					.map(getRandomProduct)
-					.filter((prod) => prod.quantity > 0);
+					.filter((prod) => prod.quantity > 0 && prod.category === Category.LAPTOP);
 
 				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
 
@@ -455,7 +497,7 @@ describe("ProductController", () => {
 					.map(getRandomProduct)
 					.filter((prod) => prod.quantity > 0);
 
-				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll([array[0]], null).getMock();
 
 				const res = controller.getAvailableProducts("model", null, array[0].model);
 				await expect(res).resolves.toEqual([array[0]]);
@@ -465,16 +507,10 @@ describe("ProductController", () => {
 
 			test("Filter (without results) by model", async () => {
 				const controller = new ProductController();
-
-				const array = new Array(5)
-					.fill(0)
-					.map(getRandomProduct)
-					.filter((prod) => prod.quantity > 0);
-
-				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll([], null).getMock();
 
 				const res = controller.getAvailableProducts("model", null, "model");
-				await expect(res).resolves.toEqual([]);
+				await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 
 				expect(mock).toHaveBeenCalledTimes(1);
 			});
@@ -487,7 +523,7 @@ describe("ProductController", () => {
 					.map(getRandomProduct)
 					.filter((prod) => prod.quantity > 0);
 
-				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll([array[0]], null).getMock();
 
 				const res = controller.getAvailableProducts("model", "category", array[0].model);
 				await expect(res).resolves.toEqual([array[0]]);

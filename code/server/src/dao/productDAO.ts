@@ -9,7 +9,8 @@ import {
     ProductSoldError,
     EmptyProductStockError,
     LowProductStockError,
-	ProductNotFoundError
+	ProductNotFoundError,
+	InvalidQuantityError
 } from "../errors/productError";
 import { Product, Category } from "../components/product";
 
@@ -48,25 +49,21 @@ class ProductDAO {
      * @param quantity The new quantity
      * @returns A Promise that resolves on successful update or rejects with an error
      */
-    async changeProductQuantity(model: string, quantity: number): Promise<void> {
-        return new Promise<void>((resolve, reject) => {
+    async changeProductQuantity(model: string, quantity: number): Promise<number> {
+        return new Promise<number>((resolve, reject) => {
             db.get("SELECT quantity FROM products WHERE model = ?", [model], (err, row) => {
                 if (err) {
                     return reject(err);
                 }
                 if (!row) {
-                    return reject(new Error("Product does not exist"));
+                    return reject(new ProductNotFoundError());
                 }
                 
                 // Assert that row has a quantity property of type number
                 const currentQuantity = (row as { quantity: number }).quantity;
                 
-                if (isNaN(currentQuantity)) {
-                    return reject(new Error("Invalid quantity value"));
-                }
-                
-                if (quantity < 0 && currentQuantity + quantity < 0) {
-                    return reject(new Error("Insufficient stock"));
+                if (quantity < 0 || currentQuantity + quantity < 0) {
+                    return reject(new InvalidQuantityError());
                 }
                 
                 const newQuantity = currentQuantity + quantity;
@@ -75,7 +72,7 @@ class ProductDAO {
                     if (err) {
                         return reject(err);
                     }
-                    resolve();
+                    resolve(newQuantity);
                 });
             });
         });
@@ -87,10 +84,10 @@ class ProductDAO {
      * @param quantity The quantity to sell
      * @returns A Promise that resolves on successful sale or rejects with an error
      */
-    async sellProduct(model: string, quantity: number): Promise<void> {
-        return new Promise<void>((resolve, reject) => {
+    async sellProduct(model: string, quantity: number): Promise<number> {
+        return new Promise<number>((resolve, reject) => {
             if (quantity <= 0) {
-                return reject(new Error("Invalid quantity to sell."));
+                return reject(new InvalidQuantityError);
             }
 
             db.get("SELECT quantity FROM products WHERE model = ?", [model], async (err, res: any) => {
@@ -99,16 +96,16 @@ class ProductDAO {
                 }
 
                 if (!res) {
-                    return reject(new Error("Product not found"));
+                    //return reject(new Error("Product not found"));
+                    return reject(new ProductNotFoundError());
                 }
 
                 if (res.quantity < quantity) {
                     return reject(new LowProductStockError());
                 }
 
-                const newQuantity = res.quantity - quantity;
-                await db.run("UPDATE products SET quantity = ? WHERE model = ?", [newQuantity, model],
-                    (error) => error ? reject(error) : resolve());
+                await db.run("UPDATE products SET quantity = quantity - ? WHERE model = ?", [quantity, model],
+                    (error) => error ? reject(error) : resolve(res.quantity - quantity));
             });
         });
     }
@@ -154,15 +151,18 @@ class ProductDAO {
      */
     async getAvailableProducts(grouping?: string, category?: string, model?: string): Promise<Product[]> {
         let query = "SELECT * FROM products WHERE quantity > 0";
+		let params: string[] = [];
 
         if (grouping === 'category' && category) {
-            query += ` AND category = '${category}'`;
+            query += ` AND category = ?`;
+			params.push(category);
         } else if (grouping === 'model' && model) {
-            query += ` AND model = '${model}'`;
+            query += ` AND model = ?`;
+			params.push(model)
         }
 
         return new Promise<Product[]>((resolve, reject) => {
-            db.all(query, (err, rows: any[]) => {
+            db.all(query, params, (err, rows: any[]) => {
                 if (err) {
                     reject(err);
                 } else {
@@ -211,7 +211,8 @@ class ProductDAO {
                 }
 
                 if (!row) {
-                    reject(new Error(`Product with model ${model} not found`));
+                    //reject(new Error(`Product with model ${model} not found`));
+                    reject(new ProductNotFoundError());
                     return;
                 }
 

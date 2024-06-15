@@ -148,7 +148,7 @@ describe("ProductController + ProductDAO + db", () => {
 			await expect(res).rejects.toBeDefined();
 
 			const dbRes = query_db("SELECT quantity FROM products");
-			await expect(dbRes).resolves.toEqual([{ quantity: 20 }]);
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
 		});
 	});
 
@@ -298,7 +298,7 @@ describe("ProductController + ProductDAO + db", () => {
 				const controller = new ProductController();
 
 				const res = controller.getProducts("model", null, "model");
-				await expect(res).resolves.toEqual([]);
+				await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 
 				const dbRes = query_db("SELECT model FROM products ORDER BY model");
 				await expect(dbRes).resolves.toEqual([{ model: "prod" }]);
@@ -402,7 +402,7 @@ describe("ProductController + ProductDAO + db", () => {
 				const controller = new ProductController();
 
 				const res = controller.getAvailableProducts("model", null, "model");
-				await expect(res).resolves.toEqual([]);
+				await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
 			});
 
 			test("Filter by model (with non-null category)", async () => {
@@ -437,7 +437,7 @@ describe("ProductController + ProductDAO + db", () => {
 		test("Successfully delete an existing product", async () => {
 			const controller = new ProductController();
 
-			const res = controller.deleteProduct("test");
+			const res = controller.deleteProduct("prod");
 			await expect(res).resolves.toBe(true);
 
 			const dbRes = query_db("SELECT model FROM products ORDER BY model");
