@@ -8,7 +8,8 @@ import {
 	NdaysAgo,
 	query_db,
 	today,
-	tomorrow
+	tomorrow,
+	yesterday
 } from "./utils";
 import request from "supertest";
 import { app } from "..";
@@ -492,11 +493,8 @@ describe("ProductRoutes + ProductController + ProductDAO + db", () => {
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(200);
 
-				const dbres = query_db("SELECT model FROM products ORDER BY model");
-				await expect(dbres).resolves.toEqual([{ model: "prod" }, { model: "prod1" }]);
-
-				const dbres2 = query_db("SELECT arrivalDate FROM products ORDER BY arrivalDate");
-				await expect(dbres2).resolves.toEqual([{ model: today() }, { model: today() }]);
+				const dbres = query_db("SELECT model, arrivalDate FROM products ORDER BY model");
+				await expect(dbres).resolves.toEqual([{ model: "prod", arrivalDate: yesterday() }, { model: "prod1", arrivalDate: today() }]);
 			});
 
 			test("Empty field", async () => {
