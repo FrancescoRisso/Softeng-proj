@@ -434,9 +434,6 @@ class ProductRoutes {
                 }),
 			this.errorHandler.validateRequest,
             (req: any, res: any, next: any) => {
-                if (req.modelNotFoundError) {
-                    return res.status(404).send('Model does not exist');
-                }
                 this.controller
                     .deleteProduct(req.params.model)
                     .then(() => res.status(200).end())
