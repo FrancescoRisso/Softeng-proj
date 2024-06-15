@@ -21,7 +21,7 @@ test("", () => {
 });
 
 jest.mock("../../src/db/db.ts");
-jest.mock("../../src/DAO/productDAO");
+jest.mock("../../src/dao/productDAO");
 
 afterEach(() => {
 	jest.clearAllMocks();
