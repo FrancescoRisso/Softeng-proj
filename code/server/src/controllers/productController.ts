@@ -78,7 +78,7 @@ class ProductController {
 				.getProductByModel(model)
 				.then((prod) => {
 					if (changeDate && prod.arrivalDate > changeDate) return reject(new ChangeDateIsBeforeArrivaldate());
-					
+
 					this.dao.changeProductQuantity(model, newQuantity).then(resolve).catch(reject);
 				})
 				.catch(reject);
@@ -93,16 +93,20 @@ class ProductController {
 	 * @returns A Promise that resolves to the new available quantity of the product.
 	 */
 	async sellProduct(model: string, quantity: number, sellingDate: string | null): Promise<number> {
-		// Validate the date
-		if (sellingDate) {
+		return new Promise<number>((resolve, reject) => {
 			const today = new Date().toISOString().split("T")[0];
-			if (sellingDate > today) {
-				return Promise.reject(new Error("Change date cannot be in the future"));
-			}
-		}
+			if (sellingDate && sellingDate > today) return reject(new ArrivalDateIsInTheFutureError());
 
-		// Decrease the quantity and update the product in the DAO
-		return this.dao.sellProduct(model, quantity);
+			this.dao
+				.getProductByModel(model)
+				.then((prod) => {
+					if (sellingDate && prod.arrivalDate > sellingDate)
+						return reject(new ChangeDateIsBeforeArrivaldate());
+
+					this.dao.sellProduct(model, quantity).then(resolve).catch(reject);
+				})
+				.catch(reject);
+		});
 	}
 
 	/**
