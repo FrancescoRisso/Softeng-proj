@@ -604,7 +604,7 @@ describe("ProductRoutes + ProductController + ProductDAO + db", () => {
 			test("Date is today", async () => {
 				const cookie = await loginAs("Manager");
 				const body = {
-					model: "prod",
+					model: "prod1",
 					category: Category.SMARTPHONE,
 					quantity: 10,
 					details: "details",
