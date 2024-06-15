@@ -123,11 +123,11 @@ class ProductController {
 			}
 
 			if (grouping === "category" && category && !Object.values(Category).includes(category as Category)) {
-				reject(new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'."));
+				return reject(new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'."));
 			}
 
 			if (grouping === "model" && (!model || model.trim() === "")) {
-				reject(new Error("Invalid model parameter. It must be a non-empty string."));
+				return reject(new Error("Invalid model parameter. It must be a non-empty string."));
 			}
 
 			if (grouping === "category") {
@@ -163,11 +163,11 @@ class ProductController {
 			}
 
 			if (grouping === "category" && category && !Object.values(Category).includes(category as Category)) {
-				reject(new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'."));
+				return reject(new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'."));
 			}
 
 			if (grouping === "model" && (!model || model.trim() === "")) {
-				reject(new Error("Invalid model parameter. It must be a non-empty string."));
+				return reject(new Error("Invalid model parameter. It must be a non-empty string."));
 			}
 
 			if (grouping === "category") {

@@ -163,13 +163,13 @@ export class ProdDAO_changeProductQuantity_MockGenerator extends mockGenerator<
 }
 
 export class ProdDAO_getProductByModel_MockGenerator extends mockGenerator<
-	(ok: Product, rej: Error | null) => (model: string) => Promise<Product>
+	(ok: Product | null, rej: Error | null) => (model: string) => Promise<Product>
 > {
 	constructor() {
 		super(
 			ProductDAO.prototype,
 			"getProductByModel",
-			(ok: Product, rej: Error | null) => (model: string) =>
+			(ok: Product | null, rej: Error | null) => (model: string) =>
 				new Promise<Product>((resolve, reject) => {
 					if (ok) resolve(ok);
 					else reject(rej);
