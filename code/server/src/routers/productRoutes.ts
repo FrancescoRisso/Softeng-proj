@@ -157,7 +157,7 @@ class ProductRoutes {
                 .notEmpty()
                 .isInt()
                 .custom(value => value > 0),
-            body('changeDate')
+            body('sellingDate')
                 .optional()
                 .isISO8601(),
 			this.errorHandler.validateRequest,
