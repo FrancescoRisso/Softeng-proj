@@ -1,5 +1,10 @@
-import { UserNotAdminError } from "../errors/userError";
-import { User } from "../components/user";
+import {
+	CannotDeleteOtherAdminError,
+	FutureBirthdateError,
+	UserNotAdminError,
+	UserNotFoundError
+} from "../errors/userError";
+import { Role, User } from "../components/user";
 import UserDAO from "../dao/userDAO";
 
 /**
@@ -29,6 +34,8 @@ class UserController {
 		password: string,
 		role: string
 	): Promise<Boolean> {
+		if (!username || !name || !surname || !password || !role) return Promise.reject(new Error("Invalid input"));
+		if (!["Manager", "Customer", "Admin"].includes(role)) return Promise.reject(new Error("Invalid role"));
 		return this.dao.createUser(username, name, surname, password, role);
 	}
 
@@ -61,7 +68,7 @@ class UserController {
 		return new Promise<User>((resolve, reject) => {
 			if (user.role === "Admin") return resolve(this.dao.getUserByUsername(username));
 			else if (user.username === username) return resolve(user);
-			else return reject(UserNotAdminError);
+			else return reject(new UserNotAdminError());
 		});
 	}
 
@@ -75,8 +82,16 @@ class UserController {
 	 */
 	async deleteUser(user: User, username: string): Promise<Boolean> {
 		return new Promise<boolean>((resolve, reject) => {
-			if (user.role === "Admin" || user.username === username) return resolve(this.dao.deleteUser(username));
-			else return reject(UserNotAdminError);
+			if (user.role !== Role.ADMIN && user.username !== username) return reject(new UserNotAdminError());
+
+			this.dao
+				.getUserByUsername(username)
+				.then((userToDelete) => {
+					if (userToDelete.role === Role.ADMIN && user.username !== userToDelete.username)
+						return reject(new CannotDeleteOtherAdminError());
+					return resolve(this.dao.deleteUser(username));
+				})
+				.catch((err) => (err instanceof UserNotFoundError ? resolve(false) : reject(err)));
 		});
 	}
 
@@ -107,13 +122,19 @@ class UserController {
 		username: string
 	): Promise<User> {
 		return new Promise<User>((resolve, reject) => {
-			const newUser = new User(username, name, surname, user.role, address, birthdate);
-			if (user.username === username || user.role === "Admin")
-				this.dao
-					.updateInfo(newUser)
-					.then(() => resolve(newUser))
-					.catch(reject);
-			else return reject(UserNotAdminError);
+			if (Date.parse(birthdate) > Date.now()) return reject(new FutureBirthdateError());
+
+			this.getUserByUsername(user, username)
+				.then((oldUser) => {
+					const newUser = new User(username, name, surname, oldUser.role, address, birthdate);
+					if (oldUser.username !== user.username && oldUser.role === Role.ADMIN)
+						return reject(new CannotDeleteOtherAdminError());
+					this.dao
+						.updateInfo(newUser)
+						.then(() => resolve(newUser))
+						.catch(reject);
+				})
+				.catch(reject);
 		});
 	}
 }

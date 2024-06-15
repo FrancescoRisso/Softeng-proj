@@ -36,7 +36,7 @@ class ReviewRoutes {
          */
         this.router.post(
             "/:model",
-            body("score").isNumeric().isLength({ min: 1 }),
+            body("score").isInt({min:1, max:5}).isLength({ min: 1 }),
             body("comment").isString().isLength({ min: 1 }),
             this.errorHandler.validateRequest,
             this.authenticator.isCustomer,
@@ -44,7 +44,6 @@ class ReviewRoutes {
                 this.controller.addReview(req.params.model, req.user, req.body.score, req.body.comment)
                 .then(() => res.status(200).send())
                 .catch((err: Error) => {
-                    // console.log(err)
                     next(err)
                 })
         )
@@ -75,7 +74,6 @@ class ReviewRoutes {
             (req: any, res: any, next: any) => this.controller.deleteReview(req.params.model, req.user)
                 .then(() => res.status(200).send())
                 .catch((err: Error) => {
-                    console.log(err)
                     next(err)
                 })
         )

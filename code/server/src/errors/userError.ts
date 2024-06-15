@@ -95,6 +95,70 @@ class UnauthorizedUserError extends Error {
 	}
 }
 
+class CannotDeleteOtherAdminError extends Error {
+	customMessage: String;
+	customCode: Number;
+
+	constructor() {
+		super();
+		this.customMessage = "An admin cannot delete another admin";
+		this.customCode = 401;
+	}
+}
+
+class CannotEditOtherAdminError extends Error {
+	customMessage: String;
+	customCode: Number;
+
+	constructor() {
+		super();
+		this.customMessage = "An admin cannot edit another admin";
+		this.customCode = 401;
+	}
+}
+
+class FutureBirthdateError extends Error {
+	customMessage: String;
+	customCode: Number;
+
+	constructor() {
+		super();
+		this.customMessage = "Birthdate is in the future";
+		this.customCode = 400;
+	}
+}
+
+type UserError =
+	| UserNotFoundError
+	| UserNotManagerError
+	| UserNotCustomerError
+	| UserAlreadyExistsError
+	| UserNotAdminError
+	| UserIsAdminError
+	| UnauthorizedUserError
+	| CannotDeleteOtherAdminError
+	| CannotEditOtherAdminError
+	| FutureBirthdateError;
+
+export const isUserError = (err: Error): err is UserError => {
+	return (
+		err instanceof UserNotFoundError ||
+		err instanceof UserNotManagerError ||
+		err instanceof UserNotCustomerError ||
+		err instanceof UserAlreadyExistsError ||
+		err instanceof UserNotAdminError ||
+		err instanceof UserIsAdminError ||
+		err instanceof UnauthorizedUserError ||
+		err instanceof CannotDeleteOtherAdminError ||
+		err instanceof CannotEditOtherAdminError ||
+		err instanceof FutureBirthdateError
+	);
+};
+
+export const handleUserError = (res: any, err: Error | null, next: (_: any) => any) => {
+	if (isUserError(err)) res.status(err.customCode).json(err.customMessage);
+};
+
 export {
 	UserNotFoundError,
 	UserNotManagerError,
@@ -102,5 +166,8 @@ export {
 	UserAlreadyExistsError,
 	UserNotAdminError,
 	UserIsAdminError,
-	UnauthorizedUserError
+	UnauthorizedUserError,
+	CannotDeleteOtherAdminError,
+	CannotEditOtherAdminError,
+	FutureBirthdateError
 };
