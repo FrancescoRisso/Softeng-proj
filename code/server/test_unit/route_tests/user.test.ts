@@ -344,7 +344,7 @@ describe("UserRoutes", () => {
 				Promise.reject(new Error("Deletion failed"))
 			);
 			const response = await request(app).delete(`${baseURL}`);
-			expect(response.status).toBe(500);
+			expect(response.status).toBe(503);
 			expect(response.text).toContain("Deletion failed");
 		});
 	});
