@@ -102,7 +102,7 @@ class ProductRoutes {
             body('sellingPrice')
                 .exists()
                 .notEmpty()
-                .isInt()
+                .isNumeric()
                 .custom(value => value > 0),
             body('arrivalDate')
                 .optional()
