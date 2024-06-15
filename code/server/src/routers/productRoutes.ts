@@ -94,7 +94,7 @@ class ProductRoutes {
             body('quantity')
                 .exists()
                 .notEmpty()
-                .isNumeric()
+                .isInt()
                 .custom(value => value > 0),
             body('details')
                 .optional()
@@ -102,7 +102,7 @@ class ProductRoutes {
             body('sellingPrice')
                 .exists()
                 .notEmpty()
-                .isNumeric()
+                .isInt()
                 .custom(value => value > 0),
             body('arrivalDate')
                 .optional()
@@ -149,7 +149,7 @@ class ProductRoutes {
             body('quantity')
                 .exists()
                 .notEmpty()
-                .isNumeric()
+                .isInt()
                 .custom(value => value > 0),
             body('changeDate')
                 .optional()
@@ -216,7 +216,7 @@ class ProductRoutes {
             body('quantity')
                 .exists()
                 .notEmpty()
-                .isNumeric()
+                .isInt()
                 .custom(value => value > 0)
                 .custom((quantity, { req }) => {
                     return new Promise((resolve, reject) => {
