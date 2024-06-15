@@ -117,28 +117,32 @@ class ProductController {
 	 * @returns A Promise that resolves to an array of Product objects.
 	 */
 	async getProducts(grouping: string | null, category: string | null, model: string | null): Promise<Product[]> {
-		if (grouping && grouping !== "category" && grouping !== "model") {
-			return Promise.reject(new Error("Invalid grouping parameter"));
-		}
+		return new Promise<Product[]>((resolve, reject) => {
+			if (grouping && grouping !== "category" && grouping !== "model") {
+				return reject(new Error("Invalid grouping parameter"));
+			}
 
-		if (grouping === "category" && category && !Object.values(Category).includes(category as Category)) {
-			throw new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'.");
-		}
+			if (grouping === "category" && category && !Object.values(Category).includes(category as Category)) {
+				reject(new Error("Invalid category parameter. It must be one of 'Smartphone', 'Laptop', 'Appliance'."));
+			}
 
-		if (grouping === "model" && (!model || model.trim() === "")) {
-			throw new Error("Invalid model parameter. It must be a non-empty string.");
-		}
+			if (grouping === "model" && (!model || model.trim() === "")) {
+				reject(new Error("Invalid model parameter. It must be a non-empty string."));
+			}
 
-		let products: Product[];
-		if (grouping === "category") {
-			products = await this.dao.getProducts(grouping, category, null);
-		} else if (grouping === "model") {
-			products = await this.dao.getProducts(grouping, null, model);
-		} else {
-			products = await this.dao.getProducts();
-		}
-
-		return products;
+			if (grouping === "category") {
+				this.dao.getProducts(grouping, category, null).then(resolve).catch(reject);
+			} else if (grouping === "model") {
+				this.dao
+					.getProducts(grouping, null, model)
+					.then((prod) => {
+						prod.length === 0 ? reject(new ProductNotFoundError()) : resolve(prod);
+					})
+					.catch(reject);
+			} else {
+				return this.dao.getProducts().then(resolve).catch(reject);
+			}
+		});
 	}
 
 	/**

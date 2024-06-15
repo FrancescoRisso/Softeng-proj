@@ -176,15 +176,24 @@ class ProductRoutes {
 							["Smartphone", "Laptop", "Applicance"].includes(req.query.category) &&
 							req.query.model === undefined
 						);
-					else if (val === "model") return req.query.model !== undefined && req.query.category === undefined;
+					else if (val === "model") return req.query.model && req.query.category === undefined;
 					else return req.query.category === undefined && req.query.model === undefined;
 				}),
 			query("category")
-				.if(query("grouping").equals("category"))
-				.exists({ checkFalsy: true })
+				.optional()
 				.isString()
-				.isIn(["Smartphone", "Laptop", "Applicance"]),
-			query("model").if(query("grouping").equals("model")).exists({ checkFalsy: true }).isString(),
+				.isIn(["Smartphone", "Laptop", "Applicance"])
+				.custom((val, { req }) => {
+					if (!req.query.grouping && val) return false;
+					return true;
+				}),
+			query("model")
+				.optional()
+				.isString()
+				.custom((val, { req }) => {
+					if (!req.query.grouping && val) return false;
+					return true;
+				}),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller

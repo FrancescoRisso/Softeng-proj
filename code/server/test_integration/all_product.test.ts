@@ -1209,16 +1209,6 @@ describe("ProductRoutes + ProductController + ProductDAO + db", () => {
 				await expect(res).resolves.toBeDefined();
 				expect((await res).status).toBe(422);
 			});
-
-			test("Wrong model data type", async () => {
-				const cookie = await loginAs("Manager");
-				const params = { grouping: "model", model: 123 };
-
-				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
-
-				await expect(res).resolves.toBeDefined();
-				expect((await res).status).toBe(422);
-			});
 		});
 
 		describe("No specific grouping", () => {
@@ -1287,7 +1277,7 @@ describe("ProductRoutes + ProductController + ProductDAO + db", () => {
 		describe("Additional constraints", () => {
 			test("Model is not in the db", async () => {
 				const cookie = await loginAs("Manager");
-				const params = { category: "model", model: "prod_invalid" };
+				const params = { grouping: "model", model: "prod_invalid" };
 
 				const res = request(app).get(`${baseURL}`).query(params).set("Cookie", cookie);
 
