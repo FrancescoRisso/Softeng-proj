@@ -66,20 +66,17 @@ ProductController + ProductDAO + db > deleteAllProducts > *,ProductController.de
 "ReviewRoutes + ReviewController + ReviewDAO + db > ""DELETE /:model"" > *",DELETE /ezelectronics/reviews/:model,API,BB/equal partitioning
 "ReviewRoutes + ReviewController + ReviewDAO + db > ""DELETE /:model/all"" > *",DELETE/ezelectronics/reviews/:model/all,API,BB/equal partitioning
 "ReviewRoutes + ReviewController + ReviewDAO + db > ""DELETE /"" > *",DELETE /ezelectronics/reviews/,API,BB/equal partitioning
-POST /carts > Should return status code 200,"POST `ezelectronics/carts` 
-GET `ezelectronics/carts`",Integration,BB/equal partitioning
-POST /carts > Should return status code 409 when product stock is zero,POST `ezelectronics/carts`,Integration,BB/equal partitioning
-PATCH /carts > Should return status code 200 when adding one item,"PATCH `ezelectronics/carts`
-GET `ezelectronics/carts/history`",Integration,BB/equal partitioning
-PATCH /carts > Should return status code 200 when adding two items,"PATCH `ezelectronics/carts`
-GET `ezelectronics/carts/history`",Integration,BB/equal partitioning
-PATCH /carts > Should return status code 404 when there is no cart to be paid,PATCH `ezelectronics/carts`,Integration,BB/equal partitioning
-PATCH /carts > Should return status code 409 when there is one product in the cart which its quantity is higher than the available quantity,PATCH `ezelectronics/carts`,Integration,BB/equal partitioning
-DELETE /carts/products/:model > Should return status code 200,DELETE `ezelectronics/carts/products/:model`,Integration,BB/equal partitioning
-DELETE /carts/products/:model > Should return status code 404 when there is no product in the cart,DELETE `ezelectronics/carts/products/:model`,Integration,BB/equal partitioning
-DELETE /carts/products/:model > Should return status code 404 when product model not found,DELETE `ezelectronics/carts/products/:model`,Integration,BB/equal partitioning
-DELETE /carts/current > Should return status code 200,DELETE `ezelectronics/carts/current`,Integration,BB/equal partitioning
-GET /carts/all > Should return status code 200,GET `ezelectronics/carts/all`,Integration,BB/equal partitioning
+POST /carts > Should return status code 200,"POST ezelectronics/carts, GET ezelectronics/carts",Integration,BB/equal partitioning
+POST /carts > Should return status code 409 when product stock is zero,POST ezelectronics/carts,Integration,BB/equal partitioning
+PATCH /carts > Should return status code 200 when adding one item,"PATCH ezelectronics/carts, GET ezelectronics/carts/history",Integration,BB/equal partitioning
+PATCH /carts > Should return status code 200 when adding two items,"PATCH ezelectronics/carts, GET ezelectronics/carts/history",Integration,BB/equal partitioning
+PATCH /carts > Should return status code 404 when there is no cart to be paid,PATCH ezelectronics/carts,Integration,BB/equal partitioning
+PATCH /carts > Should return status code 409 when there is one product in the cart which its quantity is higher than the available quantity,PATCH ezelectronics/carts,Integration,BB/equal partitioning
+DELETE /carts/products/:model > Should return status code 200,DELETE ezelectronics/carts/products/:model,Integration,BB/equal partitioning
+DELETE /carts/products/:model > Should return status code 404 when there is no product in the cart,DELETE ezelectronics/carts/products/:model,Integration,BB/equal partitioning
+DELETE /carts/products/:model > Should return status code 404 when product model not found,DELETE ezelectronics/carts/products/:model,Integration,BB/equal partitioning
+DELETE /carts/current > Should return status code 200,DELETE ezelectronics/carts/current,Integration,BB/equal partitioning
+GET /carts/all > Should return status code 200,GET ezelectronics/carts/all,Integration,BB/equal partitioning
 getCart > Should resolve,CartController.getCart,Unit,WB
 getCart > Should fail,CartController.getCart,Unit,WB
 getCartId > Should resolve,CartController.getCartId,Unit,WB
