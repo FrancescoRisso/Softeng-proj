@@ -1,13 +1,19 @@
-import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import { describe, test, expect, afterEach, beforeEach, beforeAll } from "@jest/globals";
 import ProductDAO from "../src/dao/productDAO";
 import { Product, Category } from "../src/components/product";
 import db from "../src/db/db";
-import { InvalidQuantityError, LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../src/errors/productError";
+import {
+	InvalidQuantityError,
+	LowProductStockError,
+	ProductAlreadyExistsError,
+	ProductNotFoundError
+} from "../src/errors/productError";
 import { emptyDB, getDefaultProduct, insertDefaultProduct, query_db } from "./utils";
 import { NegativeQuantityError } from "../src/errors/cartError";
 
 beforeEach(insertDefaultProduct);
-afterEach(async () => await emptyDB());
+afterEach(emptyDB);
+beforeAll(emptyDB);
 
 describe("ProductDAO + db", () => {
 	describe("registerProduct", () => {
@@ -44,7 +50,7 @@ describe("ProductDAO + db", () => {
 
 			const res1 = dao.registerProduct(prod1);
 			await expect(res1).resolves.toBeUndefined();
-			
+
 			const res2 = dao.registerProduct(prod2);
 			await expect(res2).rejects.toBeInstanceOf(ProductAlreadyExistsError);
 

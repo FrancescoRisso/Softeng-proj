@@ -1,4 +1,4 @@
-import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import { describe, test, expect, afterEach, beforeEach, beforeAll } from "@jest/globals";
 import { emptyDB, getDefaultProduct, insertDefaultProduct, query_db } from "./utils";
 import ProductController from "../src/controllers/productController";
 import { LowProductStockError, ProductAlreadyExistsError, ProductNotFoundError } from "../src/errors/productError";
@@ -6,7 +6,8 @@ import db from "../src/db/db";
 import { Category, Product } from "../src/components/product";
 
 beforeEach(insertDefaultProduct);
-afterEach(async () => await emptyDB());
+afterEach(emptyDB);
+beforeAll(emptyDB);
 
 const availableProducts = [
 	getDefaultProduct(),
