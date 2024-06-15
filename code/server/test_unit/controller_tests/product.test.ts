@@ -262,7 +262,12 @@ describe("ProductController", () => {
 			test("Filter by category", async () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProduct);
-				const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getProducts_MockGenerator()
+					.mockAll(
+						array.filter((prod) => prod.category === Category.LAPTOP),
+						null
+					)
+					.getMock();
 
 				const res = controller.getProducts("category", "Laptop", null);
 				await expect(res).resolves.toEqual(array.filter((prod) => prod.category === Category.LAPTOP));
@@ -273,7 +278,12 @@ describe("ProductController", () => {
 			test("Filter by category (with non-null model)", async () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProduct);
-				const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getProducts_MockGenerator()
+					.mockAll(
+						array.filter((prod) => prod.category === Category.LAPTOP),
+						null
+					)
+					.getMock();
 
 				const res = controller.getProducts("category", "Laptop", "model");
 				await expect(res).resolves.toEqual(array.filter((prod) => prod.category === Category.LAPTOP));
@@ -299,7 +309,7 @@ describe("ProductController", () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProductObj);
 				const mock = new ProdDAO_getProducts_MockGenerator()
-					.mockAll(array.map(productObjToClass), null)
+					.mockAll([productObjToClass(array[0])], null)
 					.getMock();
 
 				const res = controller.getProducts("model", null, array[0].model);
@@ -310,8 +320,7 @@ describe("ProductController", () => {
 
 			test("Filter (without results) by model", async () => {
 				const controller = new ProductController();
-				const array = new Array(5).fill(0).map(getRandomProduct);
-				const mock = new ProdDAO_getProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getProducts_MockGenerator().mockAll([], null).getMock();
 
 				const res = controller.getProducts("model", null, "model");
 				await expect(res).resolves.toEqual([]);
@@ -323,7 +332,7 @@ describe("ProductController", () => {
 				const controller = new ProductController();
 				const array = new Array(5).fill(0).map(getRandomProductObj);
 				const mock = new ProdDAO_getProducts_MockGenerator()
-					.mockAll(array.map(productObjToClass), null)
+					.mockAll([productObjToClass(array[0])], null)
 					.getMock();
 
 				const res = controller.getProducts("model", "category", array[0].model);
@@ -403,7 +412,7 @@ describe("ProductController", () => {
 				const array = new Array(5)
 					.fill(0)
 					.map(getRandomProduct)
-					.filter((prod) => prod.quantity > 0);
+					.filter((prod) => prod.quantity > 0 && prod.category === Category.LAPTOP);
 
 				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
 
@@ -419,7 +428,7 @@ describe("ProductController", () => {
 				const array = new Array(5)
 					.fill(0)
 					.map(getRandomProduct)
-					.filter((prod) => prod.quantity > 0);
+					.filter((prod) => prod.quantity > 0 && prod.category === Category.LAPTOP);
 
 				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
 
@@ -455,7 +464,7 @@ describe("ProductController", () => {
 					.map(getRandomProduct)
 					.filter((prod) => prod.quantity > 0);
 
-				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll([array[0]], null).getMock();
 
 				const res = controller.getAvailableProducts("model", null, array[0].model);
 				await expect(res).resolves.toEqual([array[0]]);
@@ -465,13 +474,7 @@ describe("ProductController", () => {
 
 			test("Filter (without results) by model", async () => {
 				const controller = new ProductController();
-
-				const array = new Array(5)
-					.fill(0)
-					.map(getRandomProduct)
-					.filter((prod) => prod.quantity > 0);
-
-				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll([], null).getMock();
 
 				const res = controller.getAvailableProducts("model", null, "model");
 				await expect(res).resolves.toEqual([]);
@@ -487,7 +490,7 @@ describe("ProductController", () => {
 					.map(getRandomProduct)
 					.filter((prod) => prod.quantity > 0);
 
-				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll(array, null).getMock();
+				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll([array[0]], null).getMock();
 
 				const res = controller.getAvailableProducts("model", "category", array[0].model);
 				await expect(res).resolves.toEqual([array[0]]);
