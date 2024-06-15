@@ -437,7 +437,7 @@ describe("ProductController + ProductDAO + db", () => {
 		test("Successfully delete an existing product", async () => {
 			const controller = new ProductController();
 
-			const res = controller.deleteProduct("test");
+			const res = controller.deleteProduct("prod");
 			await expect(res).resolves.toBe(true);
 
 			const dbRes = query_db("SELECT model FROM products ORDER BY model");
