@@ -90,6 +90,17 @@ class ArrivalDateIsInTheFutureError extends Error {
 	}
 }
 
+class ChangeDateIsBeforeArrivaldate extends Error {
+	customMessage: string;
+	customCode: number;
+
+	constructor() {
+		super();
+		this.customMessage = "Change date cannot be before the arrival date";
+		this.customCode = 400;
+	}
+}
+
 type ProductError =
 	| ProductNotFoundError
 	| ProductAlreadyExistsError
@@ -97,7 +108,8 @@ type ProductError =
 	| EmptyProductStockError
 	| LowProductStockError
 	| InvalidQuantityError
-	| ArrivalDateIsInTheFutureError;
+	| ArrivalDateIsInTheFutureError
+	| ChangeDateIsBeforeArrivaldate;
 
 export const isProductError = (err: Error): err is ProductError => {
 	return (
@@ -107,7 +119,8 @@ export const isProductError = (err: Error): err is ProductError => {
 		err instanceof EmptyProductStockError ||
 		err instanceof LowProductStockError ||
 		err instanceof InvalidQuantityError ||
-		err instanceof ArrivalDateIsInTheFutureError
+		err instanceof ArrivalDateIsInTheFutureError ||
+		err instanceof ChangeDateIsBeforeArrivaldate
 	);
 };
 
@@ -122,5 +135,6 @@ export {
 	EmptyProductStockError,
 	LowProductStockError,
 	InvalidQuantityError,
-	ArrivalDateIsInTheFutureError
+	ArrivalDateIsInTheFutureError,
+	ChangeDateIsBeforeArrivaldate
 };
