@@ -9,7 +9,8 @@ import {
     ProductAlreadyExistsError,
     ProductSoldError,
     EmptyProductStockError,
-    LowProductStockError
+    LowProductStockError,
+    ProductNotFoundError
 } from "../errors/productError";
 
 /**
@@ -264,7 +265,7 @@ class ProductRoutes {
                     .sellProduct(req.params.model, req.body.quantity, req.body.sellingDate)
                     .then((quantity: any /**number */) => res.status(200).json({ quantity: quantity }))
                     .catch((err) => {
-                        console.log(err)
+                        //console.log(err)
                         next(err)
                     })
         )
@@ -314,7 +315,7 @@ class ProductRoutes {
                     .getProducts(req.query.grouping, req.query.category, req.query.model)
                     .then((products: any /*Product[]*/) => res.status(200).json(products))
                     .catch((err) => {
-                        console.log(err)
+                        //console.log(err)
                         next(err)
                     })
         )
@@ -339,18 +340,30 @@ class ProductRoutes {
                 .if(query('grouping').equals('category'))
                 .exists({ checkFalsy: true })
                 .isString()
-                .isIn(['Smartphone', 'Laptop', 'Applicance']),
+                .isIn(['Smartphone', 'Laptop', 'Applicance'])
+                .custom((value, {req}) => {
+                    if (req.query.grouping !== 'category') {
+                        req.invalidQuery = true;
+                    }
+                }),
             query('model')
                 .if(query('grouping').equals('model'))
                 .exists({ checkFalsy: true })
                 .isString()
-                .custom(model => {
+                .custom((value, {req}) => {
+                    if (req.query.grouping !== 'model') {
+                        req.invalidQuery = true;
+                    }
+                })
+                .custom((model, {req}) => {
                     return new Promise((resolve, reject) => {
                         db.get("SELECT model FROM products WHERE model = ? AND quantity > 0", [model], (err, res) => {
                             if (err) {
                                 reject(new Error('Database error checking model existence'));
                             } else if (!res) {
-                                reject(new Error('Model does not exist in the database'));
+                                //reject(new Error('Model does not exist in the database'));
+                                req.modelNotFoundError = true;
+                                resolve(false);
                             } else {
                                 resolve(true);
                             }
@@ -358,11 +371,18 @@ class ProductRoutes {
                     });
                 }),
 			this.errorHandler.validateRequest,
-            (req: any, res: any, next: any) =>
+            (req: any, res: any, next: any) => {
+                if (req.invalidQuery) {
+                    return res.status(422).send('Invalid query');
+                }
+                if (req.modelNotFoundError) {
+                    return res.status(404).send('Model does not exist');
+                }
                 this.controller
                     .getAvailableProducts(req.query.grouping, req.query.category, req.query.model)
                     .then((products: any/*Product[]*/) => res.status(200).json(products))
                     .catch((err) => next(err))
+            }
         )
 
         /**
@@ -396,13 +416,16 @@ class ProductRoutes {
                 .exists()
                 .notEmpty()
                 .isString()
-                .custom(model => {
+                .custom((model, {req}) => {
                     return new Promise((resolve, reject) => {
                         db.get("SELECT model FROM products WHERE model = ?", [model], (err, res) => {
                             if (err) {
                                 reject(new Error('Database error checking model existence'));
                             } else if (!res) {
-                                reject(new Error('Model does not exist in the database'));
+                                //reject(new Error('Model does not exist in the database'));
+                                //reject(new ProductNotFoundError());
+                                req.modelNotFoundError = true;
+                                resolve(false);
                             } else {
                                 resolve(true);
                             }
@@ -410,11 +433,15 @@ class ProductRoutes {
                     });
                 }),
 			this.errorHandler.validateRequest,
-            (req: any, res: any, next: any) =>
+            (req: any, res: any, next: any) => {
+                if (req.modelNotFoundError) {
+                    return res.status(404).send('Model does not exist');
+                }
                 this.controller
                     .deleteProduct(req.params.model)
                     .then(() => res.status(200).end())
                     .catch((err: any) => next(err))
+            }
         )
 
 

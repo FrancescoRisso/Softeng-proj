@@ -99,7 +99,8 @@ class ProductDAO {
                 }
 
                 if (!res) {
-                    return reject(new Error("Product not found"));
+                    //return reject(new Error("Product not found"));
+                    return reject(new ProductNotFoundError());
                 }
 
                 if (res.quantity < quantity) {
@@ -211,7 +212,8 @@ class ProductDAO {
                 }
 
                 if (!row) {
-                    reject(new Error(`Product with model ${model} not found`));
+                    //reject(new Error(`Product with model ${model} not found`));
+                    reject(new ProductNotFoundError());
                     return;
                 }
 

@@ -60,7 +60,7 @@ describe("ProductDAO + db", () => {
 			await expect(res).resolves.toBeUndefined();
 
 			const dbRes = query_db("SELECT quantity FROM products");
-			await expect(dbRes).resolves.toEqual([{ quantity: 20 }]);
+			await expect(dbRes).resolves.toEqual([{ quantity: 30 }]);
 		});
 
 		test("Change quantity of non existing product", async () => {

@@ -4,7 +4,8 @@ import {
     ProductAlreadyExistsError,
     ProductSoldError,
     EmptyProductStockError,
-    LowProductStockError
+    LowProductStockError,
+    ProductNotFoundError
 } from "../errors/productError";
 
 /**
@@ -100,7 +101,8 @@ class ProductController {
         // Retrieve the product from the DAO
         const product = await this.dao.getProductByModel(model);
         if (!product) {
-            throw new Error(`Product with model ${model} not found.`);
+            //throw new Error(`Product with model ${model} not found.`);
+            throw new ProductNotFoundError();
         }
 
         // Check if the stock over 0
@@ -211,7 +213,8 @@ class ProductController {
             await this.dao.deleteProduct(model);
             return true;
         } catch (error) {
-            throw new Error("An unexpected error occurred while deleting the product");
+            //throw new Error("An unexpected error occurred while deleting the product");
+            throw error;
         }
      }
 
