@@ -1,6 +1,5 @@
 | Test case name | Object(s) tested | Test level | Technique used |
 | :------------- | :--------------- | :--------: | :------------: |
-| Test case name | Object(s) tested | Test level* | Technique used** |
 | ReviewRoutes > add a new review | POST ezelectronics/reviews/:model | Unit | WB |
 | ReviewRoutes > retrieving all reviews of a product | GET ezelectronics/reviews/:model | Unit | WB |
 | ReviewRoutes > deleting the review made by a user for one product | DELETE ezelectronics/reviews/:model | Unit | WB |
