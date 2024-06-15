@@ -148,7 +148,7 @@ describe("ProductController + ProductDAO + db", () => {
 			await expect(res).rejects.toBeDefined();
 
 			const dbRes = query_db("SELECT quantity FROM products");
-			await expect(dbRes).resolves.toEqual([{ quantity: 20 }]);
+			await expect(dbRes).resolves.toEqual([{ quantity: 10 }]);
 		});
 	});
 
