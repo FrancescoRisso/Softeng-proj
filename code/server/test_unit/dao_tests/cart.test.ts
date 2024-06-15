@@ -20,7 +20,7 @@ const cart = new Cart('', false, '', 1000, [productInCart])
 const username = 'test'
 
 describe("getCart", () => {
-    test("success", async () => {
+    test("Should resolve with cart", async () => {
         const cartId = 1
         jest.spyOn(db, "get").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, cart)
@@ -37,7 +37,7 @@ describe("getCart", () => {
 })
 
 describe("getUserCartId", () => {
-    test("success", async () => {
+    test("Should resolve with cart id", async () => {
         const cartId = 1
         jest.spyOn(db, "get").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {
@@ -54,7 +54,7 @@ describe("getUserCartId", () => {
 })
 
 describe("getCartProducts", () => {
-    test("success", async () => {
+    test("Should resolve with cart products", async () => {
         const cartId = 1
         jest.spyOn(db, "all").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, cart.products)
@@ -69,7 +69,7 @@ describe("getCartProducts", () => {
 })
 
 describe("createEmptyCart", () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
             return {} as Database
@@ -87,7 +87,7 @@ describe("createEmptyCart", () => {
 })
 
 describe("getProductInCart", () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         const cartId = 1
         jest.spyOn(db, "get").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, productInCart)
@@ -102,7 +102,7 @@ describe("getProductInCart", () => {
 })
 
 describe("increaseProductQuantityInCart", () => {
-    test("success", async () => {
+    test("Should resolve with null", async () => {
         const cartId = 1
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
@@ -117,7 +117,7 @@ describe("increaseProductQuantityInCart", () => {
 })
 
 describe("insertProductInCart", () => {
-    test("success", async () => {
+    test("Should resolve with true", async () => {
         const cartId = 1
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
@@ -143,7 +143,7 @@ describe("getUserAllPaidCarts", () => {
 })
 
 describe("decreaseProductQuantityInCart", () => {
-    test("success", async () => {
+    test("Should resolve with null", async () => {
         const cartId = 1
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
@@ -158,7 +158,7 @@ describe("decreaseProductQuantityInCart", () => {
 })
 
 describe("removeProductFromCart", () => {
-    test("success", async () => {
+    test("Should resolve with true", async () => {
         const cartId = 1
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
@@ -173,7 +173,7 @@ describe("removeProductFromCart", () => {
 })
 
 describe("getAllCarts", () => {
-    test("success", async () => {
+    test("Should resolve with empty array", async () => {
         jest.spyOn(db, "all").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, [])
             return {} as Database
@@ -187,7 +187,7 @@ describe("getAllCarts", () => {
 })
 
 describe("deleteAllCarts", () => {
-    test("success", async () => {
+    test("Should resolve with true", async () => {
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
             return {} as Database
@@ -201,7 +201,7 @@ describe("deleteAllCarts", () => {
 })
 
 describe("deleteAllProductsInCarts", () => {
-    test("success", async () => {
+    test("Should resolve with true", async () => {
         jest.spyOn(db, "run").mockImplementation((query: string, params: any, callback: (err: Error | null, res: any) => void) => {
             callback(null, {})
             return {} as Database

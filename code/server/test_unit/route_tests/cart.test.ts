@@ -19,7 +19,7 @@ afterEach(() => {
 
 const cart = new Cart('',false,'',1000,[])
 describe("POST /carts", () => {
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         const model = "test"
 
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
@@ -41,7 +41,7 @@ describe("POST /carts", () => {
         expect(CartController.prototype.addToCart).toHaveBeenCalledTimes(1)
 
     })
-    test("401", async () => {
+    test("Should return status code 401", async () => {
         const model = "test"
 
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
@@ -60,7 +60,7 @@ describe("POST /carts", () => {
 })
 
 describe("PATCH /carts/",()=>{
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -77,7 +77,7 @@ describe("PATCH /carts/",()=>{
         expect(response.status).toBe(200)
         expect(CartController.prototype.checkoutCart).toHaveBeenCalledTimes(1)
     })
-    test("503", async () => {
+    test("Should return status code 503", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -97,7 +97,7 @@ describe("PATCH /carts/",()=>{
 })
 
 describe("GET /carts/history", ()=>{
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -114,7 +114,7 @@ describe("GET /carts/history", ()=>{
         expect(response.status).toBe(200)
         expect(CartController.prototype.getCustomerCarts).toHaveBeenCalledTimes(1)
     })
-    test("503", async () => {
+    test("Should return status code 503", async () => {
 
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
@@ -133,7 +133,7 @@ describe("GET /carts/history", ()=>{
         expect(response.status).toBe(503)
         expect(CartController.prototype.getCustomerCarts).toHaveBeenCalledTimes(1)
     })
-    test("401", async () => {
+    test("Should return status code 401", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -153,7 +153,7 @@ describe("GET /carts/history", ()=>{
 })
 
 describe("GET /carts/all",()=>{
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -170,7 +170,7 @@ describe("GET /carts/all",()=>{
         expect(response.status).toBe(200)
         expect(CartController.prototype.getAllCarts).toHaveBeenCalledTimes(1)
     })
-    test("503", async () => {
+    test("Should return status code 503", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -187,7 +187,7 @@ describe("GET /carts/all",()=>{
         expect(response.status).toBe(503)
         expect(CartController.prototype.getAllCarts).toHaveBeenCalledTimes(1)
     })
-    test("401", async () => {
+    test("Should return status code 401", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -207,7 +207,7 @@ describe("GET /carts/all",()=>{
 })
 
 describe("GET /carts/",()=>{
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -224,7 +224,7 @@ describe("GET /carts/",()=>{
         expect(response.status).toBe(200)
         expect(CartController.prototype.getCart).toHaveBeenCalledTimes(1)
     })
-    test("503", async () => {
+    test("Should return status code 503", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -241,7 +241,7 @@ describe("GET /carts/",()=>{
         expect(response.status).toBe(503)
         expect(CartController.prototype.getCart).toHaveBeenCalledTimes(1)
     })
-    test("401", async () => {
+    test("Should return status code 401", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -261,7 +261,7 @@ describe("GET /carts/",()=>{
 })
 
 describe("DELETE /carts/products/:model",()=>{
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         const model = "test"
 
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
@@ -280,7 +280,7 @@ describe("DELETE /carts/products/:model",()=>{
         expect(response.status).toBe(200)
         expect(CartController.prototype.removeProductFromCart).toHaveBeenCalledTimes(1)
     })
-    test("503", async () => {
+    test("Should return status code 503", async () => {
         const model = "test"
 
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
@@ -302,7 +302,7 @@ describe("DELETE /carts/products/:model",()=>{
 })
 
 describe("DELETE /carts/current",()=>{
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -319,7 +319,7 @@ describe("DELETE /carts/current",()=>{
         expect(response.status).toBe(200)
         expect(CartController.prototype.clearCart).toHaveBeenCalledTimes(1)
     })
-    test("503", async () => {
+    test("Should return status code 503", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -339,7 +339,7 @@ describe("DELETE /carts/current",()=>{
 })
 
 describe("DELETE /carts/",()=>{
-    test("200", async () => {
+    test("Should return status code 200", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -356,7 +356,7 @@ describe("DELETE /carts/",()=>{
         expect(response.status).toBe(200)
         expect(CartController.prototype.deleteAllCarts).toHaveBeenCalledTimes(1)
     })
-    test("503", async () => {
+    test("Should return status code 503", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })
@@ -373,7 +373,7 @@ describe("DELETE /carts/",()=>{
         expect(response.status).toBe(503)
         expect(CartController.prototype.deleteAllCarts).toHaveBeenCalledTimes(1)
     })
-    test("401", async () => {
+    test("Should return status code 401", async () => {
         jest.spyOn(Authenticator.prototype, "isLoggedIn").mockImplementation((req, res, next) => {
             return next()
         })

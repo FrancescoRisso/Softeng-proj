@@ -25,7 +25,7 @@ describe('addToCart', () => {
 })
 
 describe('getCart', () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         const cartId = 1
         jest.spyOn(CartDAO.prototype, "getCart").mockResolvedValueOnce(cart)
         jest.spyOn(CartController.prototype, "getCartId").mockResolvedValueOnce(cartId)
@@ -38,7 +38,7 @@ describe('getCart', () => {
         expect(CartDAO.prototype.getCart).toHaveBeenCalledTimes(1)
         expect(CartDAO.prototype.getCart).toHaveBeenCalledWith(cartId)
     });
-    test("fail", async () => {
+    test("Should fail", async () => {
         jest.spyOn(CartDAO.prototype, "getCart")
         jest.spyOn(CartController.prototype, "getCartId").mockRejectedValueOnce(new Error());
 
@@ -56,7 +56,7 @@ describe('getCart', () => {
 })
 
 describe('getCartId', () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         const cartId = 1
 
         jest.spyOn(CartDAO.prototype, "getUserCartId").mockResolvedValueOnce(cartId);
@@ -67,7 +67,7 @@ describe('getCartId', () => {
         expect(CartDAO.prototype.getUserCartId).toHaveBeenCalledTimes(1)
         expect(CartDAO.prototype.getUserCartId).toHaveBeenCalledWith(user.username)
     });
-    test("CartNotFoundError", async () => {
+    test("Should fail with CartNotFoundError", async () => {
         const model = "test"
         const cartId = 1
 
@@ -87,7 +87,7 @@ describe('getCartId', () => {
 })
 
 describe('checkoutCart', () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         const cartId = 1;
         jest.spyOn(CartController.prototype, "getCartId").mockResolvedValueOnce(cartId);
         jest.spyOn(CartDAO.prototype, "checkoutCart").mockResolvedValueOnce(true);
@@ -100,7 +100,7 @@ describe('checkoutCart', () => {
 
         expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user, true)
     });
-    test("fail", async () => {
+    test("Should fail", async () => {
         jest.spyOn(CartController.prototype, "getCartId").mockRejectedValueOnce(new Error());
         jest.spyOn(CartDAO.prototype, "checkoutCart")
 
@@ -118,7 +118,7 @@ describe('checkoutCart', () => {
 })
 
 describe('getCustomerCarts', () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         jest.spyOn(CartDAO.prototype, "getUserAllPaidCarts").mockResolvedValueOnce([cart]);
 
         const cartController = new CartController();
@@ -127,7 +127,7 @@ describe('getCustomerCarts', () => {
         expect(CartDAO.prototype.getUserAllPaidCarts).toHaveBeenCalledTimes(1)
         expect(CartDAO.prototype.getUserAllPaidCarts).toHaveBeenCalledWith(user.username)
     });
-    test("fail", async () => {
+    test("Should fail", async () => {
         jest.spyOn(CartDAO.prototype, "getUserAllPaidCarts").mockRejectedValueOnce(new Error());
 
         const cartController = new CartController();
@@ -150,7 +150,7 @@ describe('removeProductFromCart', () => {
 })
 
 describe('clearCart', () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         const cartId = 1;
         jest.spyOn(CartController.prototype, "getCart").mockResolvedValueOnce(cart);
         jest.spyOn(CartController.prototype, "getCartId").mockResolvedValueOnce(cartId);
@@ -168,7 +168,7 @@ describe('clearCart', () => {
 
         expect(CartDAO.prototype.removeProductFromCart).toHaveBeenCalledTimes(0)
     });
-    test("fail", async () => {
+    test("Should fail", async () => {
         const cartId = 1;
         jest.spyOn(CartController.prototype, "getCart").mockRejectedValueOnce(new Error());
         jest.spyOn(CartController.prototype, "getCartId")
@@ -191,7 +191,7 @@ describe('clearCart', () => {
 })
 
 describe('deleteAllCarts', () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         jest.spyOn(CartDAO.prototype, "deleteAllProductsInCarts").mockResolvedValueOnce(true);
         jest.spyOn(CartDAO.prototype, "deleteAllCarts").mockResolvedValueOnce(true);
 
@@ -204,7 +204,7 @@ describe('deleteAllCarts', () => {
         expect(CartDAO.prototype.deleteAllCarts).toHaveBeenCalledTimes(1)
         expect(CartDAO.prototype.deleteAllCarts).toHaveBeenCalledWith()
     });
-    test("fail", async () => {
+    test("Should fail", async () => {
         jest.spyOn(CartDAO.prototype, "deleteAllProductsInCarts").mockRejectedValueOnce(new Error())
         jest.spyOn(CartDAO.prototype, "deleteAllCarts").mockResolvedValueOnce(true)
 
@@ -223,7 +223,7 @@ describe('deleteAllCarts', () => {
 })
 
 describe('getAllCarts', () => {
-    test("success", async () => {
+    test("Should resolve", async () => {
         jest.spyOn(CartDAO.prototype, "getAllCarts").mockResolvedValueOnce([cart]);
 
         const cartController = new CartController();
@@ -231,7 +231,7 @@ describe('getAllCarts', () => {
 
         expect(CartDAO.prototype.getAllCarts).toHaveBeenCalledTimes(1)
     });
-    test("fail", async () => {
+    test("Should fail", async () => {
         jest.spyOn(CartDAO.prototype, "getAllCarts").mockRejectedValueOnce(new Error());
 
         const cartController = new CartController();
