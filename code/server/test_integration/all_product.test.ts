@@ -1,4 +1,4 @@
-import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import { describe, test, expect, afterEach, beforeEach, beforeAll } from "@jest/globals";
 import {
 	emptyDB,
 	getDefaultProduct,
@@ -25,7 +25,8 @@ beforeEach(() => {
 	});
 });
 
-afterEach(async () => await emptyDB());
+afterEach(emptyDB);
+beforeAll(emptyDB);
 
 const baseURL = "/ezelectronics/products";
 
@@ -494,7 +495,10 @@ describe("ProductRoutes + ProductController + ProductDAO + db", () => {
 				expect((await res).status).toBe(200);
 
 				const dbres = query_db("SELECT model, arrivalDate FROM products ORDER BY model");
-				await expect(dbres).resolves.toEqual([{ model: "prod", arrivalDate: yesterday() }, { model: "prod1", arrivalDate: today() }]);
+				await expect(dbres).resolves.toEqual([
+					{ model: "prod", arrivalDate: yesterday() },
+					{ model: "prod1", arrivalDate: today() }
+				]);
 			});
 
 			test("Empty field", async () => {
@@ -887,12 +891,12 @@ describe("ProductRoutes + ProductController + ProductDAO + db", () => {
 		describe("Errors in model parameter", () => {
 			test("Missing field", async () => {
 				// Becomes a different, existing route
-				expect("Untestable").toBe("Untestable")
+				expect("Untestable").toBe("Untestable");
 			});
 
 			test("Empty field", async () => {
 				// Becomes a different, existing route
-				expect("Untestable").toBe("Untestable")
+				expect("Untestable").toBe("Untestable");
 			});
 		});
 

@@ -1,4 +1,4 @@
-import { describe, test, expect, afterEach, beforeEach } from "@jest/globals";
+import { describe, test, expect, afterEach, beforeEach, beforeAll } from "@jest/globals";
 import {
 	emptyDB,
 	getDefaultReview,
@@ -27,7 +27,8 @@ beforeEach(async () => {
 	});
 });
 
-afterEach(async () => await emptyDB());
+afterEach(emptyDB);
+beforeAll(emptyDB);
 
 const baseURL = "/ezelectronics/reviews";
 

@@ -45,7 +45,7 @@ export const insertDefaultProduct = async () => {
 			VALUES
 			(1, "prod", "Laptop", ?, null, 10)`,
 			[yesterday()],
-			(err)=> err ? reject(err) : resolve()
+			(err) => (err ? reject(err) : resolve())
 		);
 	});
 };
@@ -71,14 +71,17 @@ export const insertDefaultProducts = async () => {
 
 export const getDefaultReview = () => new ProductReview("prod", "Customer", 3, yesterday(), "Ok");
 
-export const insertDefaultReview = async () => {
-	await db.run(
-		`INSERT INTO productreview
-		(model, user, score, date, comment)
-		VALUES
-		("prod", "Customer", 3, ?, "Ok")`,
-		[yesterday()]
-	);
+export const insertDefaultReview = () => {
+	return new Promise<void>((resolve, reject) => {
+		db.run(
+			`INSERT INTO productreview
+			(model, user, score, date, comment)
+			VALUES
+			("prod", "Customer", 3, ?, "Ok")`,
+			[yesterday()],
+			(err) => (err ? reject(err) : resolve())
+		);
+	});
 };
 
 export const insertDefaultUsers = async () => {

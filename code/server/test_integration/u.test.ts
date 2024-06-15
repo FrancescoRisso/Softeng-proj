@@ -23,7 +23,8 @@ const baseURL = "/ezelectronics/users";
 
 beforeEach(insertDefaultUsers)
 
-afterEach(async () => await emptyDB());
+afterEach(emptyDB);
+beforeAll(emptyDB);
 
 describe("userRoutes + userController + userDAO + db", () => {
 
