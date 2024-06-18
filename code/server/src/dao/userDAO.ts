@@ -145,7 +145,7 @@ class UserDAO {
 
 	updateInfo(user: User): Promise<boolean> {
 		return new Promise<boolean>((resolve, reject) => {
-			this.getUserByUsername(user.name)
+			this.getUserByUsername(user.username)
 				.then(() => {
 					const sql = "UPDATE users SET name=?, surname=?, address=?, birthdate=? WHERE username=?";
 					db.run(
