@@ -126,7 +126,7 @@ class UserController {
 
 			this.getUserByUsername(user, username)
 				.then((oldUser) => {
-					const newUser = new User(user.username, name, surname, oldUser.role, address, birthdate);
+					const newUser = new User(username, name, surname, oldUser.role, address, birthdate);
 					if (oldUser.username !== user.username && oldUser.role === Role.ADMIN)
 						return reject(new CannotDeleteOtherAdminError());
 					this.dao
