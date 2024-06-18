@@ -2,7 +2,7 @@ import { Product } from "../components/product";
 import { Cart } from "../components/cart";
 import { User } from "../components/user";
 import CartDAO from "../dao/cartDAO";
-import { CartNotFoundError, ProductNotInCartError, NegativeQuantityError } from "../errors/cartError";
+import { CartNotFoundError, ProductNotInCartError, NegativeQuantityError, EmptyCartError } from "../errors/cartError";
 import ProductController from "./productController";
 import ProductDAO from "../dao/productDAO";
 
@@ -96,7 +96,12 @@ class CartController {
 	async checkoutCart(user: User): Promise<Boolean> {
 		return new Promise<boolean>(async (resolve, reject) => {
 			this.getCartId(user, true)
-				.then((cart) => this.dao.checkoutCart(cart).then(resolve).catch(reject))
+				.then((cartID) => {
+					this.getCart(user).then((cart) => {
+						if (cart.products.length === 0) return reject(new EmptyCartError());
+						this.dao.checkoutCart(cartID).then(resolve).catch(reject);
+					});
+				})
 				.catch(reject);
 		});
 	}
