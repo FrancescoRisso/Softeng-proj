@@ -59,9 +59,11 @@ class CartController {
 	 */
 	async getCart(user: User): Promise<Cart> {
 		return new Promise<Cart>(async (resolve, reject) => {
-			this.getCartId(user)
+			this.getCartId(user, true)
 				.then((id) => this.dao.getCart(id).then(resolve).catch(reject))
-				.catch(reject);
+				.catch((err) =>
+					err instanceof CartNotFoundError ? resolve(new Cart(user.username, false, "", 0, [])) : reject(err)
+				);
 		});
 	}
 
@@ -130,7 +132,7 @@ class CartController {
 			let product: Product;
 
 			try {
-				id = await this.getCartId(user);
+				id = await this.getCartId(user, true);
 				product = await new ProductDAO().getProductByModel(model);
 
 				const productInCart = await this.dao.getProductInCart(product, id);
