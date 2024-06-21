@@ -352,7 +352,7 @@ describe("ProductDAO", () => {
 			const res = dao.getAvailableProducts("model", undefined, prod_asObj.model);
 			await expect(res).resolves.toEqual([prod_asProd]);
 
-			expect(dbAllMock).toHaveBeenCalledTimes(1);
+			expect(dbAllMock).toHaveBeenCalledTimes(2);
 		});
 
 		test("Error in the db during db.all", async () => {

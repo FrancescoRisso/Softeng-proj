@@ -157,12 +157,12 @@ class ProductDAO {
             query += ` AND category = ?`;
 			params.push(category);
         } else if (grouping === 'model' && model) {
-            const checkModelExists = `SELECT COUNT(*) AS count FROM products WHERE model = ?`;
+            const checkModelExists = `SELECT * FROM products WHERE model = ?`;
             const modelExistence = await new Promise<boolean>((resolve, reject) => {
-                db.get(checkModelExists, [model], (err, result: {count: number}) => {
+                db.all(checkModelExists, [model], (err, result: Product[]) => {
                     if (err) {
                         reject(err);
-                    } else if (result.count > 0) {
+                    } else if (result.length > 0) {
                         resolve(true);
                     } else {
                         resolve(false);
