@@ -46,6 +46,7 @@ class ReviewController {
      */
     async getProductReviews(model: string) /**:Promise<ProductReview[]> */ {
         try {
+            await this.productDAO.getProductByModel(model)
             const reviews = await this.dao.getReviews(model);
             return Promise.resolve(reviews);
         } catch (error) {
