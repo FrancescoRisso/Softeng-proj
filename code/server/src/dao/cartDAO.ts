@@ -31,7 +31,17 @@ class CartDAO {
 				if (!res) return reject(new CartNotFoundError());
 
 				this.getCartProducts(id)
-					.then((vec) => resolve(new Cart(res.customer, res.paid, res.paymentDate, res.total, vec)))
+					.then((vec) =>
+						resolve(
+							new Cart(
+								res.customer,
+								res.paid,
+								res.paymentDate === "" ? null : res.paymentDate,
+								res.total,
+								vec
+							)
+						)
+					)
 					.catch(reject);
 			});
 		});

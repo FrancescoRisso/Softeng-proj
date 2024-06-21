@@ -2,7 +2,7 @@ import { Product } from "../components/product";
 import { Cart } from "../components/cart";
 import { User } from "../components/user";
 import CartDAO from "../dao/cartDAO";
-import { CartNotFoundError, ProductNotInCartError, NegativeQuantityError } from "../errors/cartError";
+import { CartNotFoundError, ProductNotInCartError, NegativeQuantityError, EmptyCartError } from "../errors/cartError";
 import ProductController from "./productController";
 import ProductDAO from "../dao/productDAO";
 
@@ -59,9 +59,11 @@ class CartController {
 	 */
 	async getCart(user: User): Promise<Cart> {
 		return new Promise<Cart>(async (resolve, reject) => {
-			this.getCartId(user)
+			this.getCartId(user, true)
 				.then((id) => this.dao.getCart(id).then(resolve).catch(reject))
-				.catch(reject);
+				.catch((err) =>
+					err instanceof CartNotFoundError ? resolve(new Cart(user.username, false, "", 0, [])) : reject(err)
+				);
 		});
 	}
 
@@ -96,7 +98,12 @@ class CartController {
 	async checkoutCart(user: User): Promise<Boolean> {
 		return new Promise<boolean>(async (resolve, reject) => {
 			this.getCartId(user, true)
-				.then((cart) => this.dao.checkoutCart(cart).then(resolve).catch(reject))
+				.then((cartID) => {
+					this.getCart(user).then((cart) => {
+						if (cart.products.length === 0) return reject(new EmptyCartError());
+						this.dao.checkoutCart(cartID).then(resolve).catch(reject);
+					});
+				})
 				.catch(reject);
 		});
 	}
@@ -125,11 +132,11 @@ class CartController {
 			let product: Product;
 
 			try {
-				id = await this.getCartId(user);
+				id = await this.getCartId(user, true);
 				product = await new ProductDAO().getProductByModel(model);
 
 				const productInCart = await this.dao.getProductInCart(product, id);
-				if (productInCart.quantity <= 1) this.dao.removeProductFromCart(product.category, id);
+				if (productInCart.quantity <= 1) this.dao.removeProductFromCart(product.model, id);
 				else this.dao.decreaseProductQuantityInCart(product.model, id);
 			} catch (e) {
 				return reject(e);

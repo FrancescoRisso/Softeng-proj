@@ -16,7 +16,7 @@ afterEach(() => {
 
 const product = new Product(1000, 'iphon13', Category.SMARTPHONE, '2024-01-01', '', 10)
 const productInCart = new ProductInCart(product.model, product.quantity, product.category, product.sellingPrice)
-const cart = new Cart('', false, '', 1000, [productInCart])
+const cart = new Cart('', false, null, 1000, [productInCart])
 const username = 'test'
 
 describe("getCart", () => {

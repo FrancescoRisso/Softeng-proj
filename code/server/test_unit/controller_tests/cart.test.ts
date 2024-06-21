@@ -5,7 +5,8 @@ import CartDAO from "../../src/dao/cartDAO";
 import CartController from "../../src/controllers/cartController";
 import {Role, User} from "../../src/components/user";
 import {CartNotFoundError} from "../../src/errors/cartError";
-import {Cart} from "../../src/components/cart";
+import {Cart, ProductInCart} from "../../src/components/cart";
+import { Category } from "../../src/components/product";
 
 jest.mock("../../src/dao/userDAO")
 
@@ -34,7 +35,7 @@ describe('getCart', () => {
         await cartController.getCart(user)
 
         expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
-        expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user)
+        expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user, true)
         expect(CartDAO.prototype.getCart).toHaveBeenCalledTimes(1)
         expect(CartDAO.prototype.getCart).toHaveBeenCalledWith(cartId)
     });
@@ -48,7 +49,7 @@ describe('getCart', () => {
             fail()
         } catch (err) {
             expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
-            expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user)
+            expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user, true)
 
             expect(CartDAO.prototype.getCart).toHaveBeenCalledTimes(0)
         }
@@ -89,7 +90,9 @@ describe('getCartId', () => {
 describe('checkoutCart', () => {
     test("Should resolve", async () => {
         const cartId = 1;
+		const cart = new Cart("customer", false, "", 100, [ new ProductInCart("prod", 1, Category.APPLIANCE, 100) ])
         jest.spyOn(CartController.prototype, "getCartId").mockResolvedValueOnce(cartId);
+        jest.spyOn(CartController.prototype, "getCart").mockResolvedValueOnce(cart);
         jest.spyOn(CartDAO.prototype, "checkoutCart").mockResolvedValueOnce(true);
 
         const cartController = new CartController();
@@ -97,6 +100,7 @@ describe('checkoutCart', () => {
 
         expect(CartDAO.prototype.checkoutCart).toHaveBeenCalledTimes(1)
         expect(CartController.prototype.getCartId).toHaveBeenCalledTimes(1)
+        expect(CartController.prototype.getCart).toHaveBeenCalledTimes(1)
 
         expect(CartController.prototype.getCartId).toHaveBeenCalledWith(user, true)
     });
