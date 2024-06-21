@@ -27,7 +27,7 @@ class ProductReview {
     }
 
     setReviewDate(){
-        this.date  = moment().format('YYYY-MM-DD');
+        this.date  = new Date().toISOString().split("T")[0]
     }
 }
 
