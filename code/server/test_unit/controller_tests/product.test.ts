@@ -509,8 +509,8 @@ describe("ProductController", () => {
 				const controller = new ProductController();
 				const mock = new ProdDAO_getAvailableProducts_MockGenerator().mockAll([], null).getMock();
 
-				const res = controller.getAvailableProducts("model", null, "model");
-				await expect(res).rejects.toBeInstanceOf(ProductNotFoundError);
+				const res = await controller.getAvailableProducts("model", null, "model");
+				await expect(res).toEqual([]);
 
 				expect(mock).toHaveBeenCalledTimes(1);
 			});
