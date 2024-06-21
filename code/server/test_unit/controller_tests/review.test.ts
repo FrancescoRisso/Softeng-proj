@@ -99,11 +99,17 @@ describe("ReviewController ", () => {
         .mockImplementation((model: string): Promise<ProductReview[]> => {
           return Promise.resolve([]);
         });
+      const mockGetProductByModel = jest
+        .spyOn(ProductDAO.prototype, "getProductByModel")
+        .mockImplementation((model: string): Promise<Product> => {
+          return Promise.resolve(new Product(9, "8086", Category.SMARTPHONE, "", "", 9));
+        });
 
       const result = new ReviewController().getProductReviews("8086");
 
       await expect(result).resolves.toEqual([]);
       expect(mock).toBeCalledTimes(1);
+      expect(mockGetProductByModel).toBeCalledTimes(1);
     });
   });
 
