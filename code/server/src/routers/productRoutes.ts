@@ -173,7 +173,7 @@ class ProductRoutes {
 				.custom((val, { req }) => {
 					if (val === "category")
 						return (
-							["Smartphone", "Laptop", "Applicance"].includes(req.query.category) &&
+							["Smartphone", "Laptop", "Appliance"].includes(req.query.category) &&
 							req.query.model === undefined
 						);
 					else if (val === "model") return req.query.model && req.query.category === undefined;
@@ -182,7 +182,7 @@ class ProductRoutes {
 			query("category")
 				.optional()
 				.isString()
-				.isIn(["Smartphone", "Laptop", "Applicance"])
+				.isIn(["Smartphone", "Laptop", "Appliance"])
 				.custom((val, { req }) => {
 					if (!req.query.grouping && val) return false;
 					return true;
@@ -221,7 +221,7 @@ class ProductRoutes {
 				.custom((val, { req }) => {
 					if (val === "category")
 						return (
-							["Smartphone", "Laptop", "Applicance"].includes(req.query.category) &&
+							["Smartphone", "Laptop", "Appliance"].includes(req.query.category) &&
 							req.query.model === undefined
 						);
 					else if (val === "model") return req.query.model && req.query.category === undefined;
@@ -230,7 +230,7 @@ class ProductRoutes {
 			query("category")
 				.optional()
 				.isString()
-				.isIn(["Smartphone", "Laptop", "Applicance"])
+				.isIn(["Smartphone", "Laptop", "Appliance"])
 				.custom((val, { req }) => {
 					if (!req.query.grouping && val) return false;
 					return true;

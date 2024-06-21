@@ -157,6 +157,23 @@ class ProductDAO {
             query += ` AND category = ?`;
 			params.push(category);
         } else if (grouping === 'model' && model) {
+            const checkModelExists = `SELECT * FROM products WHERE model = ?`;
+            const modelExistence = await new Promise<boolean>((resolve, reject) => {
+                db.all(checkModelExists, [model], (err, result: Product[]) => {
+                    if (err) {
+                        reject(err);
+                    } else if (result.length > 0) {
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
+                });
+            });
+
+            if (!modelExistence) {
+                throw new ProductNotFoundError();
+            }
+
             query += ` AND model = ?`;
 			params.push(model)
         }

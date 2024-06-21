@@ -170,18 +170,9 @@ class ProductController {
 				return reject(new Error("Invalid model parameter. It must be a non-empty string."));
 			}
 
-			if (grouping === "category") {
-				this.dao.getAvailableProducts(grouping, category, null).then(resolve).catch(reject);
-			} else if (grouping === "model") {
-				this.dao
-					.getAvailableProducts(grouping, null, model)
-					.then((prod) => {
-						prod.length === 0 ? reject(new ProductNotFoundError()) : resolve(prod);
-					})
-					.catch(reject);
-			} else {
-				return this.dao.getAvailableProducts().then(resolve).catch(reject);
-			}
+			this.dao.getAvailableProducts(grouping, category, model)
+				.then(resolve)
+				.catch(reject);
 		});
 	}
 
