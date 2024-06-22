@@ -318,8 +318,7 @@ describe("ReviewRoutes + ReviewController + ReviewDAO + db", () => {
 				const res = request(app).get(`${baseURL}/prod_invalid`).set("Cookie", cookie);
 
 				await expect(res).resolves.toBeDefined();
-				expect((await res).status).toBe(200);
-				expect((await res).body).toEqual([]);
+				expect((await res).status).toBe(404);
 			});
 		});
 	});
