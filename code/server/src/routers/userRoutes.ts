@@ -171,7 +171,7 @@ class UserRoutes {
 			body("name").exists().isString().notEmpty(),
 			body("surname").exists().isString().notEmpty(),
 			body("address").exists().isString().notEmpty(),
-			body("birthdate").exists().isDate({ format: "YYYY-MM-DD" }),
+			body("birthdate").exists().isISO8601(),
 			this.errorHandler.validateRequest,
 			(req: any, res: any, next: any) =>
 				this.controller
